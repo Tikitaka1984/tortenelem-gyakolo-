@@ -61,6 +61,13 @@ const LESSONS=[
  practice:['m_terkep2','m_forras3','m_osszeh','m_szim']}
 ];
 
+
+/* borítók és képek a tananyagban (a Történelmi ATLASZ térképei; további képek később) */
+LESSONS[1].cover='img/kereszteny_terjedes.webp';
+LESSONS[1].steps[3].img={src:'img/kereszteny_terjedes.webp',cap:'A kereszténység elterjedése az 1–11. században'};
+LESSONS[2].cover='img/iszlam_terjedes.webp';
+LESSONS[2].steps[2].img={src:'img/iszlam_terjedes.webp',cap:'Az iszlám világ az első ezredfordulóig, 7–10. század'};
+
 const LEVELS={
  m_kicsoda:{t:'Ki volt ő?',g:'Ábrahámtól Mohamedig',type:'quiz',items:[
   q('A zsidó nép ősatyja; a három monoteista vallás közös eredetként tekint rá.',['Ábrahám','Mózes','Dávid','Pál apostol'],'Ábrahám elfogadta Isten meghívását.'),

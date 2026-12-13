@@ -62,6 +62,41 @@ textarea{width:100%;min-height:110px;border-radius:10px;border:1px solid var(--l
 .mapin{position:relative}.mapin img{display:block;width:100%;height:auto;cursor:crosshair;-webkit-user-drag:none}
 .mdot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:4px solid;pointer-events:none;box-sizing:border-box}
 .mdot.ok{border-color:#1b9e4b;background:rgba(27,158,75,.25)}.mdot.bad{border-color:#d0312d;background:rgba(208,49,45,.25)}
+/* ---- sötét téma, lime és rózsaszín kiemelés ---- */
+:root,:root{--bg:#0F1115;--panel:#1A1D24;--p2:#232731;--fg:#F2F4F7;--muted:#9AA3B2;--line:#2D323D;--ac:#C8F23A;--on:#10140A;--head:#FFFFFF;--gold:#F2B632;--ok:#7CE3A1;--bad:#FF8A8A;--okbg:#15341F;--badbg:#411C22;--amber:#F2B632;--pink:#FF4F8B}
+@media(prefers-color-scheme:light){:root{--bg:#0F1115;--panel:#1A1D24;--p2:#232731;--fg:#F2F4F7;--muted:#9AA3B2;--line:#2D323D;--ac:#C8F23A;--on:#10140A;--head:#FFFFFF;--gold:#F2B632;--ok:#7CE3A1;--bad:#FF8A8A;--okbg:#15341F;--badbg:#411C22}}
+body{font:16px/1.6 -apple-system,'Segoe UI',Roboto,Inter,Arial,sans-serif}
+h1,h2,h3{font-family:-apple-system,'Segoe UI',Roboto,Inter,Arial,sans-serif;font-weight:800;letter-spacing:-.01em}
+.brand{color:var(--ac);font:800 .95rem -apple-system,'Segoe UI',Arial,sans-serif}
+.pill{background:var(--ac);color:var(--on);font-weight:800}
+.btn{border-color:var(--line);color:var(--fg);border-radius:12px}
+.btn.primary{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:800}
+.hw{color:#1B1405;border-radius:14px}
+.card{border-radius:18px}
+.mono{font:600 .72rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tag{display:inline-block;background:#2A2460;color:#C9C2FF;border-radius:8px;padding:3px 9px;font:700 .72rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.lc{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:0;text-align:left;display:flex;flex-direction:column}
+.lc .cv{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,hsl(var(--h) 70% 38%),hsl(calc(var(--h) + 60) 70% 28%));overflow:hidden}
+.lc .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lc .cv b{position:absolute;left:10px;top:8px;width:30px;height:30px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font:800 .95rem Arial,sans-serif}
+.lc .tx{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.lc .tx h3{font-size:1.02rem}
+.lc .go{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+.arrow{width:34px;height:34px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-weight:800}
+.hubcv{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(135deg,hsl(var(--h) 70% 38%),hsl(calc(var(--h) + 60) 70% 28%));margin:12px 0}
+.hubcv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.route{display:flex;gap:12px;align-items:center;background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:12px;margin:10px 0;width:100%;text-align:left}
+.route:hover{border-color:var(--ac)}
+.route .ic{flex:0 0 44px;height:44px;border-radius:12px;background:var(--p2);display:grid;place-items:center;font-size:1.3rem}
+.route .tt{flex:1;min-width:0}.route .tt b{display:block}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.chip{min-width:30px;height:30px;padding:0 6px;border-radius:8px;background:var(--p2);color:var(--muted);display:grid;place-items:center;font:700 .8rem Arial,sans-serif}
+.chip.on{background:#fff;color:#111}.chip.done{background:var(--okbg);color:var(--ok)}.chip.boss{color:var(--gold)}
+.stat{display:flex;gap:8px;align-items:center;margin:6px 0}
+.stat .pill{font-size:.85rem}.stat .tm{background:var(--p2);color:var(--fg);font-weight:700}
+.limg{margin:0 0 12px}.limg img{display:block;width:100%;border-radius:14px;border:1px solid var(--line);background:#fff}
+.limg figcaption{font-size:.82rem;color:var(--muted);margin-top:4px}
 </style></head><body>
 <div class="bar"><div class="wrap"><button class="brand" id="home" type="button">TÖRTÉNELEM · GYAKORLÓ</button><span class="pill" id="xp">0 pont</span></div></div>
 <main class="wrap" id="app"></main>
@@ -107,16 +142,13 @@ function home(){
   let list=LESSONS;
   let h='<div class="hero"><h1>'+esc(PERIOD.title)+'</h1><p>'+esc(PERIOD.sub)+'. Válassz leckét: tanuld meg, majd gyakorolj. Az eredményeid csak ezen az eszközön tárolódnak.</p></div>';
   if(HW.length){h+='<div class="hw"><b>Házi feladat:</b> a tanárod ezeket a leckéket jelölte ki: '+HW.map(id=>LESSONS.find(l=>l.id===id).t).join('; ')+'. Végezd el a tanulást és a gyakorlást, majd a lecke végén másold ki az eredményed.</div>';}
-  h+=list.map((l,i)=>{
-    const hw=HW.includes(l.id);
-    return '<section class="card lcard"'+(hw?' style="border-color:var(--gold);border-width:2px"':'')+'><h3><span class="no">'+(i+1)+'</span>'+esc(l.t)+'</h3><div class="muted small">'+esc(l.per)+(hw?' · <b>házi feladat</b>':'')+'</div>'+
-      '<div style="margin-top:6px">'+starsHTML(S.stars['lecke-'+l.id]||0)+(S.learn[l.id]?' <span class="small muted">· lecke kész</span>':'')+'</div>'+
-      '<div class="row"><button class="btn primary" data-l="'+l.id+'" type="button">Tanulás</button><button class="btn" data-g="'+l.id+'" type="button">Gyakorlás</button></div></section>';
-  }).join('');
+  h+='<div class="grid2">'+list.map((l,i)=>{
+    const hw=HW.includes(l.id),np=l.practice.length;
+    return '<button class="lc" data-h="'+l.id+'" type="button"'+(hw?' style="border-color:var(--gold);border-width:2px"':'')+'><div class="cv" style="--h:'+(200+i*70)+'">'+(l.cover?'<img src="'+l.cover+'" alt="">':'')+'<b>'+(i+1)+'</b></div><div class="tx"><h3>'+esc(l.t)+'</h3><span class="mono">'+l.steps.length+' rész · '+np+' pálya'+(hw?' · házi feladat':'')+'</span><div class="go">'+starsHTML(S.stars['lecke-'+l.id]||0)+'<span class="arrow">→</span></div></div></button>';
+  }).join('')+'</div>';
   h+='<section class="card"><h3>Az egész témakörhöz</h3><div class="row"><button class="btn" data-lv="'+fogId()+'" type="button">Fogalomkártyák</button><button class="btn" data-z="1" type="button">Záró kvíz (12 kérdés)</button></div></section>'+(COURSES.length>1?'<div class="back"><button class="btn" id="cs" type="button">← Témakörök</button></div>':'');
   app.innerHTML=h;
-  app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>openLesson(b.dataset.l));
-  app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>practiceMenu(b.dataset.g));
+  app.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>practiceMenu(b.dataset.h));
   app.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>openLevel(b.dataset.lv,null));
   const z=app.querySelector('[data-z]');z.onclick=()=>finalQuiz();const cs=$('#cs');if(cs)cs.onclick=()=>{C=null;home()};
   top();window.scrollTo(0,0);
@@ -131,17 +163,21 @@ function openLesson(id){
 function renderLesson(){
   const L=LS.L,n=L.steps.length,st=L.steps[LS.step];
   keyH=e=>{if(e.key==='ArrowRight')lsGo(1);if(e.key==='ArrowLeft')lsGo(-1)};
-  let h='<div class="hero"><span class="pill">'+LESSONS.indexOf(L)+1+'. lecke · '+esc(L.per)+'</span><h2 style="margin-top:8px">'+esc(L.t)+'</h2></div>'+
+  let h='<div class="hero"><span class="tag">'+(LESSONS.indexOf(L)+1)+'. lecke · '+esc(L.per)+'</span><h2 style="margin-top:8px">'+esc(L.t)+'</h2></div>'+
    '<div class="pmeta"><span>'+(LS.step+1)+'. rész / '+n+'</span><span>a végén: gyors ellenőrzés</span></div><div class="pbar"><span style="width:'+((LS.step+1)/(n+1)*100)+'%"></span></div>';
   if(LS.step===0)h+='<div class="goals"><h3>Ebben a leckében megtanulod</h3><ul>'+L.goals.map(g=>'<li>'+g+'</li>').join('')+'</ul></div>';
-  h+='<article class="card lscard"><h3>'+esc(st.h)+'</h3>'+st.html+(st.terms?'<div class="terms">'+st.terms.map(t=>'<div class="term"><b>'+esc(t[0])+':</b> '+esc(t[1])+'</div>').join('')+'</div>':'')+'</article>'+
+  h+='<article class="card lscard"><h3>'+esc(st.h)+'</h3>'+(st.img?'<figure class="limg"><a href="'+st.img.src+'" target="_blank" rel="noopener"><img src="'+st.img.src+'" alt="'+esc(st.img.cap||'')+'"></a>'+(st.img.cap?'<figcaption>'+esc(st.img.cap)+' (koppintásra nagyítható)</figcaption>':'')+'</figure>':'')+st.html+(st.terms?'<div class="terms">'+st.terms.map(t=>'<div class="term"><b>'+esc(t[0])+':</b> '+esc(t[1])+'</div>').join('')+'</div>':'')+'</article>'+
    '<div class="row"><button class="btn" id="pv"'+(LS.step===0?' disabled':'')+' type="button">← Vissza</button><button class="btn primary" id="nx" type="button">'+(LS.step===n-1?'Gyors ellenőrzés →':'Tovább →')+'</button></div>';
   app.innerHTML=h;$('#pv').onclick=()=>lsGo(-1);$('#nx').onclick=()=>lsGo(1);window.scrollTo(0,0);
 }
 function lsGo(d){const n=LS.L.steps.length,s=LS.step+d;if(s<0)return;if(s>=n){lsCheck();return}LS.step=s;renderLesson()}
 let G=null;
+function newG(){return {ok:0,total:0,xp:0,t0:Date.now()}}
+function fmtT(ms){const t=Math.floor(ms/1000);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+setInterval(()=>{const e=$('#tm');if(e&&G)e.textContent=fmtT(Date.now()-G.t0)},1000);
+function head(idx,len){let c='';for(let i=0;i<len;i++)c+='<span class="chip '+(i<idx?'done':i===idx?'on':'')+'">'+(i+1)+'</span>';return '<div class="stat"><span class="pill tm">⏱ <span id="tm">'+fmtT(Date.now()-G.t0)+'</span></span><span class="pill">'+G.xp+' pont</span></div><div class="chips">'+c+'</div>'}
 function lsCheck(){
-  const L=LS.L;G={ok:0,total:0,xp:0};
+  const L=LS.L;G=newG();
   app.innerHTML='<div class="hero"><h2>Gyors ellenőrzés</h2><p class="muted">'+L.check.length+' kérdés. A hibásan megválaszolt kérdés a végén újra előkerül.</p></div><div id="g"></div>';
   play($('#g'),L.check,()=>lsFinish(L));window.scrollTo(0,0);
 }
@@ -167,14 +203,21 @@ function copyResult(L,st,xp){
 }
 
 /* ---- gyakorlás ---- */
+const ICON={quiz:'❓',order:'⏳',flash:'🗂️',map:'🗺️'};
 function practiceMenu(id){
-  keyH=null;const L=LESSONS.find(l=>l.id===id);
-  app.innerHTML='<div class="hero"><h2>Gyakorlás: '+esc(L.t)+'</h2><p class="muted">Válassz feladatot.</p></div>'+
-   L.practice.concat([fogId()]).map(p=>'<section class="card"><h3>'+esc(LEVELS[p].t)+'</h3><div class="muted small">'+esc(LEVELS[p].g)+'</div><div class="row">'+starsHTML(S.stars[p]||0)+'<button class="btn primary" data-p="'+p+'" type="button" style="margin-left:auto">Indítás</button></div></section>').join('')+'<div class="back"><button class="btn" id="hm" type="button">← Főoldal</button></div>';
-  app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>openLevel(b.dataset.p,id));$('#hm').onclick=home;
+  keyH=null;const L=LESSONS.find(l=>l.id===id),i=LESSONS.indexOf(L);
+  const est=lv=>lv.type==='flash'?lv.items.length:lv.items.length;
+  const routes=L.practice.concat([fogId()]).map(p=>{const lv=LEVELS[p],n=lv.items.length,ic=lv.type==='map'?ICON.map:ICON[lv.type]||'❓';
+    return '<button class="route" data-p="'+p+'" type="button"><span class="ic">'+ic+'</span><span class="tt"><b>'+esc(lv.t)+'</b><span class="mono">'+n+' állomás · ≈'+Math.max(2,Math.round(n*0.5))+' perc · '+n*10+' pont</span></span>'+starsHTML(S.stars[p]||0)+'</button>'}).join('');
+  app.innerHTML='<div class="back"><button class="btn" id="hm" type="button">← Leckék</button></div><span class="tag">'+(i+1)+'. lecke · '+esc(L.per)+'</span><h1 style="margin-top:8px">'+esc(L.t)+'</h1>'+
+   '<div class="hubcv" style="--h:'+(200+i*70)+'">'+(L.cover?'<img src="'+L.cover+'" alt="">':'')+'</div>'+
+   '<div class="goals"><h3>Ebben a leckében megtanulod</h3><ul>'+L.goals.map(g=>'<li>'+g+'</li>').join('')+'</ul></div>'+
+   '<button class="btn primary" id="lr" type="button" style="width:100%;font-size:1.05rem">'+(S.learn[L.id]?'Tananyag újra':'Tananyag indítása')+' →</button>'+
+   '<h2 style="margin:22px 0 4px">Pálya választása</h2><div class="mono">'+L.practice.length+' pálya + fogalomkártyák</div>'+routes;
+  app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>openLevel(b.dataset.p,id));$('#hm').onclick=home;$('#lr').onclick=()=>openLesson(id);window.scrollTo(0,0);
 }
 function openLevel(id,lid){
-  const lv=LEVELS[id];G={ok:0,total:0,xp:0};
+  const lv=LEVELS[id];G=newG();
   app.innerHTML='<div class="hero"><h2>'+esc(lv.t)+'</h2><p class="muted">'+esc(lv.g)+'</p></div><div id="g"></div>';
   const fin=()=>finishLevel(id,lid);
   if(lv.type==='quiz')play($('#g'),lv.items,fin);
@@ -184,7 +227,7 @@ function openLevel(id,lid){
   window.scrollTo(0,0);
 }
 function finalQuiz(){
-  G={ok:0,total:0,xp:0};
+  G=newG();
   const pool=[];LESSONS.forEach(l=>l.check.forEach(q=>pool.push(q)));C.finalPools.forEach(k=>LEVELS[k].items.forEach(q=>pool.push(q)));
   app.innerHTML='<div class="hero"><h2>Záró kvíz</h2><p class="muted">12 véletlenszerű kérdés a teljes témakörből.</p></div><div id="g"></div>';
   play($('#g'),shuffle(pool).slice(0,12),()=>finishLevel('zaro-'+C.id,null,'Ha még bizonytalan vagy, ismételd át a gyengébb leckéket.'));
@@ -204,7 +247,7 @@ function play(box,items,done){
   function render(){
     if(idx>=queue.length){keyH=null;done();return}
     const it=queue[idx];let opts=shuffle(it.o.map((t,k)=>({k,t})));locked=false;
-    box.innerHTML='<div class="pbar"><span style="width:'+Math.round(idx/queue.length*100)+'%"></span></div><div class="pmeta"><span>Hátralévő: '+(queue.length-idx)+'</span><span>Elsőre helyes: '+G.ok+'</span></div>'+
+    box.innerHTML=head(idx,queue.length)+'<div class="pbar"><span style="width:'+Math.round(idx/queue.length*100)+'%"></span></div><div class="pmeta"><span>Hátralévő: '+(queue.length-idx)+'</span><span>Elsőre helyes: '+G.ok+'</span></div>'+
      (it.img?'<a href="'+it.img+'" target="_blank" rel="noopener"><img class="qimg" src="'+it.img+'" alt="Térkép a kérdéshez (koppintásra külön lapon nagyítható)"></a>':'')+(it.src?'<div class="src">„'+esc(it.src[0])+'”<cite>'+esc(it.src[1])+'</cite></div>':'')+'<p class="pq">'+esc(it.q)+'</p><div class="opts" id="po"></div><div id="pf" aria-live="polite"></div>';
     const po=$('#po',box),btns=[];
     opts.forEach((o,n)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=(n+1)+'. '+o.t;b.onclick=()=>answer(o,b);po.appendChild(b);btns.push(b)});
@@ -229,7 +272,7 @@ function mapTask(box,lv,done){
   function render(){
     if(idx>=queue.length){keyH=null;done();return}
     const it=queue[idx];locked=false;
-    box.innerHTML='<div class="pbar"><span style="width:'+Math.round(idx/queue.length*100)+'%"></span></div><div class="pmeta"><span>Hátralévő: '+(queue.length-idx)+'</span><span>Elsőre helyes: '+G.ok+'</span></div>'+
+    box.innerHTML=head(idx,queue.length)+'<div class="pbar"><span style="width:'+Math.round(idx/queue.length*100)+'%"></span></div><div class="pmeta"><span>Hátralévő: '+(queue.length-idx)+'</span><span>Elsőre helyes: '+G.ok+'</span></div>'+
      '<p class="pq">Koppints a térképen erre: <b>'+esc(it.n)+'</b></p>'+
      '<div class="row" style="margin:0 0 8px"><button class="btn" id="zm" type="button">Nagyítás −</button><button class="btn" id="zp" type="button">Nagyítás +</button><span class="small muted">A térképet ujjal görgetheted.</span></div>'+
      '<div class="mapbox" id="mb"><div class="mapin" id="mi" style="width:'+(zoom*100)+'%"><img id="mimg" src="'+M.img+'" alt="Történelmi térkép" draggable="false"></div></div><div id="pf" aria-live="polite"></div>';
