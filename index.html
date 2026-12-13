@@ -99,6 +99,10 @@ h1,h2,h3{font-family:-apple-system,'Segoe UI',Roboto,Inter,Arial,sans-serif;font
 .stat .pill{font-size:.85rem}.stat .tm{background:var(--p2);color:var(--fg);font-weight:700}
 .limg{margin:0 0 12px}.limg img{display:block;width:100%;border-radius:14px;border:1px solid var(--line);background:#fff}
 .limg figcaption{font-size:.82rem;color:var(--muted);margin-top:4px}
+.fd{display:flex;flex-direction:column;gap:6px;text-align:left;width:100%;padding:18px 16px;border-radius:18px;border:1px solid var(--line);background:var(--panel);color:inherit;font:inherit;min-height:150px}
+.fd .ico{font-size:2.2rem;line-height:1}.fd h3{margin:4px 0 0;font-size:1.25rem}.fd.on{border-color:var(--ac)}.fd.on .op{color:var(--ac);font-weight:800;margin-top:auto;white-space:nowrap}
+.fd.off{opacity:.55;cursor:default}.fd .soon{margin-top:auto;display:inline-block;align-self:flex-start;padding:3px 10px;border-radius:999px;background:var(--p2);color:var(--muted);font:700 .78rem Arial,sans-serif}
+.land h1{margin-bottom:4px}.land .by{color:var(--ac);font:700 .85rem 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase}
 </style></head><body>
 <div class="bar"><div class="wrap"><button class="brand" id="home" type="button">TÖRTÉNELEM · GYAKORLÓ</button><span class="pill" id="xp">0 pont</span></div></div>
 <main class="wrap" id="app"></main>
@@ -123,13 +127,26 @@ function setCourse(c){C=c;LESSONS=c.lessons;LEVELS=c.levels;IDO=c.ido;TERMS=c.te
 const QP=new URLSearchParams(location.search);
 const hwRaw=(QP.get('lecke')||'').split(',').filter(Boolean);
 const startCourse=COURSES.find(c=>c.id===QP.get('kurzus'))||COURSES.find(c=>hwRaw.some(id=>c.lessons.some(l=>l.id===id)))||(COURSES.length===1?COURSES[0]:null);
-if(startCourse){setCourse(startCourse);HW=hwRaw.filter(x=>LESSONS.some(l=>l.id===x))}
+const direct=!!(QP.get('kurzus')||hwRaw.length);
+if(startCourse&&direct){setCourse(startCourse);HW=hwRaw.filter(x=>LESSONS.some(l=>l.id===x))}
 let keyH=null;
 document.addEventListener('keydown',e=>{if(keyH)keyH(e)});
-$('#home').addEventListener('click',()=>{if(COURSES.length>1){C=null;}home()});
+$('#home').addEventListener('click',()=>{C=null;landing()});
 
 function fogId(){return C.id==='horthy'?'fogalom':'m_fogalom'}
 function lessonStars(l){return Math.max(S.stars['lecke-'+l.id]||0,0)}
+function landing(){
+  keyH=null;C=null;
+  const G9=g=>COURSES.filter(c=>(c.grade||9)===g);
+  let h='<div class="hero land"><div class="by">Takács Tamás</div><h1>Történelem</h1><p>Tananyag és gyakorló feladatok évfolyamonként. Válaszd ki az évfolyamodat.</p></div><div class="grid2">';
+  h+=[9,10,11,12].map(g=>{const cs=G9(g),n=cs.reduce((a,c)=>a+c.lessons.length,0);
+    return cs.length?'<button class="fd on" data-g="'+g+'" type="button"><span class="ico">📂</span><h3>'+g+'. évfolyam</h3><span class="mono">'+cs.length+' témakör · '+n+' lecke</span><span class="op">Megnyitás →</span></button>'
+      :'<div class="fd off" aria-disabled="true"><span class="ico">📁</span><h3>'+g+'. évfolyam</h3><span class="soon">Feltöltés alatt</span></div>'}).join('');
+  h+='</div>';
+  app.innerHTML=h;
+  app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const cs=G9(+b.dataset.g);if(cs.length===1){setCourse(cs[0]);home()}else picker()});
+  top();window.scrollTo(0,0);
+}
 function picker(){
   keyH=null;
   let h='<div class="hero"><h1>Válassz témakört</h1><p>Minden témakörben leckék, gyakorló feladatok és záró kvíz várnak. Az eredményeid csak ezen az eszközön tárolódnak.</p></div>';
@@ -140,7 +157,7 @@ function picker(){
 }
 function home(){
   keyH=null;
-  if(!C){picker();return}
+  if(!C){landing();return}
   let list=LESSONS;
   let h='<div class="hero"><h1>'+esc(PERIOD.title)+'</h1><p>'+esc(PERIOD.sub)+'. Válassz leckét: tanuld meg, majd gyakorolj. Az eredményeid csak ezen az eszközön tárolódnak.</p></div>';
   if(HW.length){h+='<div class="hw"><b>Házi feladat:</b> a tanárod ezeket a leckéket jelölte ki: '+HW.map(id=>LESSONS.find(l=>l.id===id).t).join('; ')+'. Végezd el a tanulást és a gyakorlást, majd a lecke végén másold ki az eredményed.</div>';}
@@ -148,11 +165,11 @@ function home(){
     const hw=HW.includes(l.id),np=l.practice.length;
     return '<button class="lc" data-h="'+l.id+'" type="button"'+(hw?' style="border-color:var(--gold);border-width:2px"':'')+'><div class="cv" style="--h:'+(200+i*70)+'">'+(l.cover?'<img src="'+l.cover+'" alt="">':'')+'<b>'+(i+1)+'</b></div><div class="tx"><h3>'+esc(l.t)+'</h3><span class="mono">'+l.steps.length+' rész · '+np+' pálya'+(hw?' · házi feladat':'')+'</span><div class="go">'+starsHTML(S.stars['lecke-'+l.id]||0)+'<span class="arrow">→</span></div></div></button>';
   }).join('')+'</div>';
-  h+='<section class="card"><h3>Az egész témakörhöz</h3><div class="row"><button class="btn" data-lv="'+fogId()+'" type="button">Fogalomkártyák</button><button class="btn" data-z="1" type="button">Záró kvíz (12 kérdés)</button></div></section>'+(COURSES.length>1?'<div class="back"><button class="btn" id="cs" type="button">← Témakörök</button></div>':'');
+  h+='<section class="card"><h3>Az egész témakörhöz</h3><div class="row"><button class="btn" data-lv="'+fogId()+'" type="button">Fogalomkártyák</button><button class="btn" data-z="1" type="button">Záró kvíz (12 kérdés)</button></div></section>'+'<div class="back"><button class="btn" id="cs" type="button">← Évfolyamok</button></div>';
   app.innerHTML=h;
   app.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>practiceMenu(b.dataset.h));
   app.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>openLevel(b.dataset.lv,null));
-  const z=app.querySelector('[data-z]');z.onclick=()=>finalQuiz();const cs=$('#cs');if(cs)cs.onclick=()=>{C=null;home()};
+  const z=app.querySelector('[data-z]');z.onclick=()=>finalQuiz();const cs=$('#cs');if(cs)cs.onclick=()=>landing();
   top();window.scrollTo(0,0);
 }
 
@@ -370,6 +387,6 @@ function flash(box,done){
   }
   draw();
 }
-home();
+direct?home():landing();
 })();
 </script></body></html>
