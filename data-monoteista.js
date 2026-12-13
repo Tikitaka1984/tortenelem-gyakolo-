@@ -20,7 +20,7 @@ const LESSONS=[
  q('Melyik a Héber Biblia első, legfontosabb része?',['A Tóra (Mózes öt könyve)','A próféták tekercsei','A zsoltárok','A Talmud'],'A Tóra a törvény és a tanítás, a tízparancsolatot is tartalmazza.'),
  q('Mi lett a zsidók imádkozási helye a Templom lerombolása és a diaszpóra után?',['A zsinagóga','A katakomba','A mecset','A bazilika'],'A zsinagóga szó jelentése: gyülekezet.')],
  sum:['Az ókori kelet népei közül egyedül a zsidó nép volt egyistenhitű.','Héber Biblia (Tanakh): Tóra, próféták, egyéb írások; Talmud; 613 parancs.','Kr. e. 10. század: Salamon Temploma; Kr. e. 587: babiloni fogság; Kr. u. 70: a második Templom pusztulása.','Diaszpóra, zsinagóga, rabbi; a Messiás várása; ortodox, neológ, reform irányzat.'],
- practice:['m_kep1','m_ido','m_forras1','m_kicsoda','m_szamok']},
+ practice:['m_par1','m_kep1','m_ido','m_igaz1','m_kitolt1','m_forras1','m_kicsoda','m_szamok']},
 
 {id:'m2',t:'A kereszténység',per:'1–10. század',
  goals:['mit tanított Jézus','mi az Ószövetség és az Újszövetség','hogyan terjedt el a kereszténység a Római Birodalomban','mit jelent a Szentháromság-tan'],
@@ -40,7 +40,7 @@ const LESSONS=[
  q('Mit mondott ki a jeruzsálemi zsinat (1. század közepe)?',['A zsidó törvények betartása nélkül is lehet valaki keresztény','Csak zsidók válhatnak kereszténnyé','Be kell tartani a körülmetélést minden kereszténynek','A keresztényeknek a császárt is imádniuk kell'],'Így bárki csatlakozhatott, ha megkeresztelkedett.'),
  q('Mit jelent a Szentháromság-tan?',['Egy Isten három személyben: Atya, Fiú, Szentlélek','Három külön isten létezik','Jézus három napig volt a sírban','Három evangélium egyezik meg'],'A három isteni személy egylényegű.')],
  sum:['Jézus: Messiás, feltámadás, szeretetparancs, 12 apostol.','Biblia: Ószövetség + Újszövetség (négy evangélium); kanonizáció a 4. századra.','Páli fordulat; üldözések (császárkultusz, katonáskodás megtagadása); katakombák.','313: milánói rendelet; 325: niceai zsinat; 4. század vége: államvallás; 529: bencés rend.'],
- practice:['m_kep2','m_terkep1','m_terkepolv','m_forras2','m_ok','m_szim']},
+ practice:['m_par2','m_kep2','m_igaz2','m_kitolt2','m_terkep1','m_terkepolv','m_forras2','m_ok','m_szim']},
 
 {id:'m3',t:'Az iszlám',per:'7–8. század',
  goals:['mit tanított Mohamed és mi az iszlám öt pillére','mi a Korán','hogyan terjedt el az iszlám','mi a szunniták és a síiták különbsége'],
@@ -58,7 +58,7 @@ const LESSONS=[
  q('Mi a hidzsra?',['Mohamed Medinába költözése (622), a muszlim időszámítás kezdete','A mekkai zarándoklat','A ramadáni böjt','A Korán első szúrája'],'Mohamedet a mekkai kereskedők elűzték.'),
  q('Hol állították meg 732-ben az arab seregeket?',['Poitiers-nél (Martell Károly)','Gibraltárnál','Jeruzsálemnél','Bagdadnál'],'A frankok Martell Károly vezetésével győztek.')],
  sum:['Az iszlám öt pillére: hitvallás, ima, alamizsna, böjt (ramadán), zarándoklat.','Korán: 114 szúra; Mohamed 632-ben halt meg.','622: hidzsra; négy kalifa 661-ig; szunniták és síiták szakadása; 732: poitiers-i csata.','A kalifa vallási és világi vezető; saría; fejlett arab tudomány.'],
- practice:['m_kep3','m_terkep2','m_forras3','m_osszeh','m_szim']}
+ practice:['m_par3','m_kep3','m_igaz3','m_kitolt3','m_terkep2','m_csop3','m_forras3','m_osszeh','m_szim']}
 ];
 
 
@@ -225,6 +225,53 @@ LEVELS.m_kep3={t:'Képfelismerés: iszlám',g:'Mit látsz a képen?',type:'quiz'
  QI('Melyik város nagymecsetét látod a felvételen?',['Damaszkuszét','Mekkáét','Medináét','Bagdadét'],'Damaszkusz az Omajjád kalifák székhelye volt (661–750).','damaszkuszi_mecset'),
  QI('Milyen tudományterülethez köthetők a képen látható műszerek?',['Csillagászathoz','Növénytanhoz','Hajózáshoz','Építészethez'],'A középkori arab tudomány a csillagászatban is fejlett volt.','muszlim_tudosok'),
  QI('Melyik évszám jelöli a térképen az arab seregek európai partraszállását Gibraltárnál?',['711','622','642','732'],'711-ben Tarik vezetésével léptek Európába; 732-ben Poitiers-nél állították meg őket.','iszlam_terjedes')]};
+
+/* ---- új feladattípusok: párosítás, igaz/hamis, lyukas szöveg, csoportosítás ---- */
+LEVELS.m_par1={t:'Párosító: zsidó vallás',g:'Melyik fogalomhoz melyik magyarázat tartozik?',type:'pair',items:[
+ ['Tóra','Mózes öt könyve, a zsidó vallás legszentebb irata'],['Frigyláda','A kőtáblák őrzőhelye, Isten jelenlétének jelképe'],['Zsinagóga','Imádkozó, tanuló és közösségi ház'],['Rabbi','A vallási törvények tanítója és magyarázója'],['Menóra','Hétágú gyertyatartó'],['Diaszpóra','A zsidóság szétszóródása a világban'],['Maszada','A zsidó felkelők utolsó erődje a Róma elleni háborúban']]};
+LEVELS.m_igaz1={t:'Igaz vagy hamis? Zsidó vallás',g:'Döntsd el, igaz-e az állítás',type:'tf',items:[
+ ['A zsidó vallás egyistenhitű (monoteista).',true,'Az egy Istenbe vetett hit a zsidó vallás alapja.'],
+ ['A Tóra az Újszövetség része.',false,'A Tóra a zsidó Szentírás első öt könyve; az Újszövetség a keresztények szent irata.'],
+ ['Az első jeruzsálemi templomot Salamon király építtette.',true,'Salamon a Kr. e. 10. században építtette a Templomot.'],
+ ['A rómaiak Kr. u. 70-ben lerombolták a jeruzsálemi templomot.',true,'Titus csapatai pusztították el a második Templomot.'],
+ ['A zsidó hit szerint a Messiás már megérkezett.',false,'A zsidó vallás szerint a Messiás eljövetelére még várni kell.'],
+ ['A Siratófal a második Templom megmaradt fala.',true,'A hívők itt imádkoznak.'],
+ ['A zsidó vallás szerint a hetedik nap, a szombat a pihenés napja.',true,'Szombaton a vallásos zsidók nem végeznek munkát.']]};
+LEVELS.m_kitolt1={t:'Lyukas szöveg: zsidó vallás',g:'Egészítsd ki a mondatokat a megadott szavakkal',type:'cloze',items:[
+ {t:'A zsidó hagyomány szerint Mózes kivezette népét [[Egyiptomból]], és a Sínai-hegyen megkapta a [[Tízparancsolatot]].'},
+ {t:'A zsidó nép szent könyve a [[Tóra]], amely a Szentírás első öt könyve.'},
+ {t:'Kr. u. 70-ben a rómaiak lerombolták a [[Templomot]], és a zsidók szétszóródtak a világban; ezt [[diaszpórának]] nevezzük.'}]};
+LEVELS.m_par2={t:'Párosító: kereszténység',g:'Melyik fogalomhoz melyik magyarázat tartozik?',type:'pair',items:[
+ ['Jézus','A keresztények szerint Isten Fia és Megváltó'],['Evangélium','„Örömhír”: Jézus életét és tanítását elbeszélő írás'],['Pál apostol','A pogányok apostola, a keresztény tanítás terjesztője'],['Biblia','Az Ószövetség és az Újszövetség együtt'],['Katakomba','Földalatti temetkezési hely, az üldözések idején összejövetelek színtere is'],['Nagy Konstantin','313-ban kiadta a milánói ediktumot'],['Theodosius','380-ban államvallássá tette a kereszténységet']]};
+LEVELS.m_igaz2={t:'Igaz vagy hamis? Kereszténység',g:'Döntsd el, igaz-e az állítás',type:'tf',items:[
+ ['A kereszténység a zsidó vallásból nőtt ki.',true,'Jézus és első követői zsidók voltak.'],
+ ['A milánói ediktum (313) betiltotta a kereszténységet.',false,'Éppen ellenkezőleg: szabaddá tette a keresztény vallás gyakorlását.'],
+ ['Theodosius császár 380-ban államvallássá tette a kereszténységet.',true,'Ezzel a keresztény vallás a Római Birodalom hivatalos vallása lett.'],
+ ['Pál apostol Jézus tizenkét tanítványa közé tartozott.',false,'Pál Jézus halála után lett követője; a pogányok apostolának nevezzük.'],
+ ['Az Újszövetség négy evangéliumot tartalmaz.',true,'Máté, Márk, Lukács és János evangéliumát.'],
+ ['A keresztények szerint Isten egy, de három személyben létezik.',true,'Ez a Szentháromság tanítása.'],
+ ['Karácsony Jézus feltámadásának ünnepe.',false,'A feltámadás ünnepe a húsvét; a karácsony Jézus születéséé.']]};
+LEVELS.m_kitolt2={t:'Lyukas szöveg: kereszténység',g:'Egészítsd ki a mondatokat a megadott szavakkal',type:'cloze',items:[
+ {t:'Jézus tanításának középpontjában az Isten és az emberek iránti [[szeretet]] áll.'},
+ {t:'Az Újszövetség négy [[evangéliumot]] tartalmaz, a keresztények Jézust [[Megváltónak]] tartják.'},
+ {t:'313-ban a [[milánói]] ediktum szabaddá tette a kereszténységet, 380-ban Theodosius [[államvallássá]] emelte.'},
+ {t:'A húsvét Jézus [[feltámadásának]] ünnepe.'}]};
+LEVELS.m_par3={t:'Párosító: iszlám',g:'Melyik fogalomhoz melyik magyarázat tartozik?',type:'pair',items:[
+ ['Mohamed','Az iszlám prófétája, a vallás megalapítója'],['Korán','Az iszlám szent könyve'],['Allah','Az egy Isten az iszlámban'],['Hidzsra','Mohamed kivándorlása Mekkából Medinába (622)'],['Mecset','Az iszlám imaháza'],['Kába','Mekka szentélye, az imádkozás iránya'],['Kalifa','Mohamed utóda, a muszlim közösség vezetője'],['Ramadán','A böjt hónapja']]};
+LEVELS.m_igaz3={t:'Igaz vagy hamis? Iszlám',g:'Döntsd el, igaz-e az állítás',type:'tf',items:[
+ ['Az iszlám időszámítás kezdete Mohamed Medinába költözése, 622.',true,'Ez a hidzsra éve.'],
+ ['A muszlimok ima közben Jeruzsálem felé fordulnak.',false,'Az imádkozás iránya Mekka, a Kába.'],
+ ['A Korán Mohamed kinyilatkoztatásait tartalmazza.',true,'A muszlimok szerint ezeket Allah közölte vele.'],
+ ['A ramadán a zarándoklat hónapja.',false,'A ramadán a böjt hónapja; a zarándoklat a hadzs.'],
+ ['Mohamed halála után a kalifák vezették az arab közösséget.',true,'A kalifa a próféta helyettese, a közösség vezetője.'],
+ ['Az arabok 711-ben átkeltek Európába, az Ibériai-félszigetre.',true,'Tarik vezetésével léptek partra Gibraltárnál.'],
+ ['Az Omajjád-kalifák székhelye Damaszkusz volt.',true,'Damaszkusz 661 és 750 között volt a kalifátus központja.']]};
+LEVELS.m_kitolt3={t:'Lyukas szöveg: iszlám',g:'Egészítsd ki a mondatokat a megadott szavakkal',type:'cloze',items:[
+ {t:'Az iszlám szent könyve a [[Korán]], hirdetője pedig [[Mohamed]] próféta.'},
+ {t:'A muszlim hitvallás szerint nincs más isten, csak [[Allah]], és Mohamed az ő [[prófétája]].'},
+ {t:'Az iszlám egyik kötelessége a ramadáni [[böjt]], egy másik a [[zarándoklat]] Mekkába.'}]};
+LEVELS.m_csop3={t:'Melyik vallásra jellemző?',g:'Csoportosítsd a fogalmakat a három vallás szerint',type:'sort',cats:['Zsidó','Keresztény','Iszlám'],items:[
+ ['Tóra',0],['Újszövetség',1],['Korán',2],['Zsinagóga',0],['Bazilika',1],['Mecset',2],['Hidzsra',2],['Szentháromság',1],['Szombat mint pihenőnap',0],['Ramadán',2],['Rabbi',0],['Apostol',1],['Siratófal',0],['Kába',2]]};
 
 LEVELS.m_fogalom.items=TERMS;
 
