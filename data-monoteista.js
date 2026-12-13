@@ -1,4 +1,5 @@
 /* Témakör: A monoteista vallások (9. évfolyam, III. fejezet; 9–11. lecke) */
+window.COURSES=window.COURSES||[];
 (function(){
 const q=(t,o,f,src)=>{const x={q:t,o:o,a:0,f:f};if(src)x.src=src;return x};
 
