@@ -266,7 +266,7 @@ const TERMS=[
 const I=(f,cap)=>({src:'img/'+f+'.webp',cap:cap});
 LESSONS[0].cover='img/k_mezogazdasag.webp';
 LESSONS[0].steps[0].imgs=[I('k_mezogazdasag','A középkori mezőgazdasági munkák'),I('k_nehezeke','A nehézeke felépítése')];
-LESSONS[0].steps[1].imgs=[I('k_pestis_terkep','Európa népsűrűsége és a pestis pusztításai (részlet)'),I('k_pestisdoktor','Pestisdoktor jellegzetes öltözékében. A csőrbe fűszereket, illatszereket tettek védelmül a fertőzés ellen.'),I('k_wat_tyler','Wat Tyler halála. A felkelők vezérét tárgyalás közben London polgármestere leszúrta.')];
+LESSONS[0].steps[1].imgs=[I('a_pestis','Az 1347–1353 közötti pestisjárvány (Történelmi atlasz, 17a)'),I('k_pestisdoktor','Pestisdoktor jellegzetes öltözékében. A csőrbe fűszereket, illatszereket tettek védelmül a fertőzés ellen.'),I('k_wat_tyler','Wat Tyler halála. A felkelők vezérét tárgyalás közben London polgármestere leszúrta.')];
 LESSONS[0].steps[2].imgs=[I('k_uradalom','Az uradalom felépítése. A birtok nem egybefüggő terület volt: a szántók szétszórtan helyezkedtek el.')];
 LESSONS[0].steps[3].imgs=[I('k_vizimalom','A vízimalom működése')];
 LESSONS[0].steps[4].imgs=[I('k_rendek_francia','A francia rendi tagozódás korabeli ábrázolása')];
@@ -274,18 +274,18 @@ LESSONS[1].cover='img/k_gotikus_bazilika.webp';
 LESSONS[1].steps[0].imgs=[I('k_kereszteny_terkep','A kereszténység terjedése a VI–XV. század között')];
 LESSONS[1].steps[2].imgs=[I('k_kolostor','A kolostori élet és annak színtere, a kolostor'),I('k_invesztitura','Az invesztitúraharc hatalmi háttere')];
 LESSONS[1].steps[3].imgs=[I('k_ince_ferenc','III. Ince és Szent Ferenc találkozása. A pápa a teljes szegénységet hirdető Ferenc mozgalmát szerzetesrendként ismerte el.')];
-LESSONS[1].steps[4].imgs=[I('k_egyetem','Előadás a párizsi egyetemen. A hallgatók a saját könyvükben követik a tanár előadását. Az oktatás nyelve a latin volt.'),I('k_aquinoi','Aquinói Szent Tamás'),I('k_roman_bazilika','Egy román stílusú bazilika rekonstrukciós rajza'),I('k_gotikus_bazilika','Egy gótikus stílusú bazilika rekonstrukciós rajza'),I('k_gotikus_szerkezet','A gótikus építészet szerkezeti elemei'),I('k_kapuk','Román stílusú (balra) és gótikus (jobbra) bélletes kapu rajza')];
+LESSONS[1].steps[4].imgs=[I('k_egyetem','Előadás a párizsi egyetemen. A hallgatók a saját könyvükben követik a tanár előadását. Az oktatás nyelve a latin volt.'),I('k_aquinoi','Aquinói Szent Tamás'),I('k_roman_bazilika','Egy román stílusú bazilika rekonstrukciós rajza'),I('k_gotikus_bazilika','Egy gótikus stílusú bazilika rekonstrukciós rajza'),I('k_gotikus_szerkezet','A gótikus építészet szerkezeti elemei'),I('k_kapuk','Román stílusú (balra) és gótikus (jobbra) bélletes kapu rajza'),I('a_roman_stilus','A román építészeti stílus elterjedése, 8–13. század (Történelmi atlasz, 19b)'),I('a_gotikus_stilus','A gótikus építészeti stílus elterjedése, 12–15. század (Történelmi atlasz, 19c)')];
 LESSONS[2].cover='img/k_torna.webp';
 LESSONS[2].steps[0].imgs=[I('k_roland_esku','Roland hűbéri esküt tesz Nagy Károlynak')];
 LESSONS[2].steps[2].imgs=[I('k_rendek_francia','A francia rendi tagozódás korabeli ábrázolása')];
 LESSONS[2].steps[3].imgs=[I('k_torna','Lovagi torna a XII–XIII. században')];
-LESSONS[2].steps[4].imgs=[I('k_keresztes_terkep','A keresztes hadjáratok'),I('k_antiochia','Antiochia ostroma'),I('k_keresztes_lovagok','Keresztes lovagok. A képen a templomos lovagrend tagjai láthatók.'),I('k_andras_lovagok','II. András magyar király lovagjaival a Szentföldön')];
+LESSONS[2].steps[4].imgs=[I('a_keresztes_europa','Európa a 11–13. században és a keresztes hadjáratok (Történelmi atlasz, 15b)'),I('k_antiochia','Antiochia ostroma'),I('k_keresztes_lovagok','Keresztes lovagok. A képen a templomos lovagrend tagjai láthatók.'),I('k_andras_lovagok','II. András magyar király lovagjaival a Szentföldön')];
 LESSONS[3].cover='img/k_carcassonne.webp';
 LESSONS[3].steps[0].imgs=[I('k_carcassonne','Carcassonne városa')];
 LESSONS[3].steps[1].imgs=[I('k_locse','A lőcsei városháza. Az épület a város központjában, a főtéren áll.')];
 LESSONS[3].steps[2].imgs=[I('k_ceh','A céh működése')];
-LESSONS[3].steps[3].imgs=[I('k_kereskedelem_terkep','Európa gazdasága és kereskedelme a XIV–XV. században'),I('k_kogge','A Hanza kereskedői által használt hajó, a kogge'),I('k_velence_oroszlan','Velence jelképe, a szárnyas oroszlán')];
-LESSONS[3].steps[4].imgs=[I('k_gutenberg','Gutenberg Bibliája, amely 641 lapos volt, oldalanként 42 sorral')];
+LESSONS[3].steps[3].imgs=[I('a_kereskedelem','Európa gazdasága és kereskedelme, 14–15. század (Történelmi atlasz, 23a)'),I('k_kogge','A Hanza kereskedői által használt hajó, a kogge'),I('k_velence_oroszlan','Velence jelképe, a szárnyas oroszlán')];
+LESSONS[3].steps[4].imgs=[I('k_gutenberg','Gutenberg Bibliája, amely 641 lapos volt, oldalanként 42 sorral'),I('a_reneszansz_stilus','A reneszánsz építészeti stílus elterjedése, 14–16. század (Történelmi atlasz, 19d)')];
 
 /* ---- képfelismerés ---- */
 const QI=(t,o,f,img)=>Object.assign(q(t,o,f),{img:'img/'+img+'.webp'});
@@ -293,7 +293,7 @@ LEVELS.k_kep1={t:'Képfelismerés: parasztság',g:'Mit látsz a képen?',type:'q
  QI('Milyen eszközt ábrázol a rajz, amely a 8. századtól terjedt el?',['A nehézekét (csoroszlyás fordítóekét)','A faekét','A szövőszéket','A vízikereket'],'Vas alkatrészeivel mélyebben és alaposabban lehetett megművelni a földet.','k_nehezeke'),
  QI('Milyen gazdasági egység felépítését mutatja az ábra?',['Az uradalomét','A céhét','A kolostorét','A városét'],'A birtok nem egybefüggő terület volt: a szántók szétszórtan helyezkedtek el.','k_uradalom'),
  QI('Milyen járvány idején viselték a képen látható öltözéket?',['Pestisjárvány idején','Himlőjárvány idején','Influenzajárvány idején','Lepra idején'],'A csőrbe fűszereket, illatszereket tettek védelmül a fertőzés ellen.','k_pestisdoktor'),
- QI('Melyik évben érte el a térkép szerint a pestis Európa délkeleti partjait?',['1346','1348','1351','1353'],'A térkép a járvány terjedését 1346-tól 1353-ig mutatja; a tankönyv szerint a nagy járvány 1347–1352 között zajlott.','k_pestis_terkep'),
+ QI('Melyik évet jelöli a térkép a járvány kezdeteként?',['1346','1348','1351','1353'],'A térkép jelmagyarázata szerint a járvány 1346-ban a Krímben (Kaffa) kezdődött.','a_pestis'),
  QI('Mire használták a képen látható szerkezet által termelt energiát?',['Gabona őrlésére','Hajók hajtására','Fűtésre','Világításra'],'A jobbágy illetéket fizetett a gabona őrléséért a földesúri malomban.','k_vizimalom')]};
 LEVELS.k_kep2={t:'Képfelismerés: egyház és kultúra',g:'Mit látsz a képen?',type:'quiz',items:[
  QI('Melyik építészeti stílusú templomot látod a rajzon?',['Román stílusút','Gótikus stílusút','Reneszánsz stílusút','Ókeresztény bazilikát'],'Vastag falak, kis ablakok, félköríves boltozat.','k_roman_bazilika'),
@@ -317,8 +317,8 @@ LEVELS.k_kep4={t:'Képfelismerés: polgárság',g:'Mit látsz a képen?',type:'q
  QI('Milyen épület látható a lőcsei főtéren?',['A városháza','A püspöki palota','A királyi vár','A céhház'],'A város önkormányzatának székhelye.','k_locse')]};
 
 /* ---- térképes feladatok ---- */
-const KER={img:'img/k_keresztes_terkep.webp',W:1300,H:678,pts:{'Clermont':[283,40],'Genova':[418,135],'Velence':[513,112],'Róma':[517,236],'Konstantinápoly':[957,250],'Antiochia':[1197,380],'Akkon':[1200,490],'Jeruzsálem':[1196,545],'Alexandria':[1042,572]}};
-const KRS={img:'img/k_kereskedelem_terkep.webp',W:1300,H:850,pts:{'Lübeck':[455,207],'Hamburg':[438,222],'Brügge':[365,268],'London':[290,240],'Velence':[458,438],'Genova':[397,440],'Firenze':[425,462],'Konstantinápoly':[755,540],'Alexandria':[805,745],'Novgorod':[715,103],'Kaffa':[856,422]}};
+const KER={img:'img/a_keresztes_europa.webp',W:1600,H:1054,pts:{'Clermont':[441,492],'Párizs':[440,386],'London':[398,278],'Velence':[700,520],'Róma':[675,668],'Zára':[750,583],'Konstantinápoly':[1140,656],'Ikonium':[1252,752],'Antiochia':[1378,777],'Edessza':[1452,727],'Akkon':[1380,911],'Jeruzsálem':[1383,943]}};
+const KRS={img:'img/a_kereskedelem.webp',W:1600,H:1069,pts:{'Lübeck':[707,244],'Hamburg':[692,260],'Danzig':[870,244],'Brügge':[530,305],'London':[465,286],'Novgorod':[1104,86],'Velence':[710,552],'Genova':[617,560],'Firenze':[673,600],'Konstantinápoly':[1140,697],'Alexandria':[1210,1028],'Kaffa':[1282,526]}};
 LEVELS.k_terkep1={t:'Térkép: a keresztes hadjáratok',g:'Koppints a megnevezett helyre',type:'map',map:KER,items:[
  {n:'Clermont',f:'1095: II. Orbán pápa itt hirdette meg a keresztes hadjáratot.'},
  {n:'Jeruzsálem',f:'1099: az első keresztes hadjárat elfoglalta.'},
@@ -327,10 +327,13 @@ LEVELS.k_terkep1={t:'Térkép: a keresztes hadjáratok',g:'Koppints a megnevezet
  {n:'Akkon',f:'1291: az utolsó keresztes erőd eleste.'},
  {n:'Róma',f:'A pápa székhelye.'},
  {n:'Velence',f:'A levantei kereskedelem egyik irányítója.'},
- {n:'Alexandria',f:'Egyiptomi kikötőváros a keresztes államoktól délnyugatra.'}]};
+ {n:'Edessza',f:'Az Edesszai Grófság (1098–1146) központja, az első elveszett keresztes állam.'},
+ {n:'Párizs',f:'A francia királyság központja.'}]};
 LEVELS.k_terkep2={t:'Térkép: kereskedelmi útvonalak',g:'Koppints a megnevezett városra',type:'map',map:KRS,items:[
  {n:'Lübeck',f:'A Hanza egyik legnagyobb központja.'},
  {n:'Hamburg',f:'Hanza-központ a német területeken.'},
+ {n:'Kaffa',f:'Krími kereskedőtelep; a térkép szerint innen indult 1346-ban a pestis.'},
+ {n:'Alexandria',f:'A levantei kereskedelem egyiptomi kikötője.'},
  {n:'Brügge',f:'Flandriai Hanza-központ, a posztóipar egyik központja.'},
  {n:'Velence',f:'A levantei kereskedelem irányítója.'},
  {n:'Genova',f:'A levantei kereskedelem irányítója; tengerészei hurcolták be a pestist Itáliába.'},
@@ -342,6 +345,20 @@ LESSONS[0].practice.splice(1,0,'k_kep1');
 LESSONS[1].practice.splice(1,0,'k_kep2');
 LESSONS[2].practice.splice(1,0,'k_kep3','k_terkep1');
 LESSONS[3].practice.splice(1,0,'k_kep4','k_terkep2');
+
+LEVELS.k_terkepolv={t:'Térképolvasás (atlasz)',g:'Válaszolj a Történelmi atlasz térképei alapján',type:'quiz',items:[
+ Object.assign(q('Melyik keresztes állam állt fenn a térkép szerint a legtovább (1192–1489)?',['A Ciprusi Királyság','A Jeruzsálemi Királyság','Az Edesszai Grófság','Az Antiochiai Fejedelemség'],'A közel-keleti keresztes államok közül a Ciprusi Királyság maradt fenn legtovább.'),{img:'img/a_keresztes_europa.webp'}),
+ Object.assign(q('Melyik keresztes állam szűnt meg a térkép szerint legelőször (1146)?',['Az Edesszai Grófság','A Tripoliszi Grófság','A Jeruzsálemi Királyság','A Ciprusi Királyság'],'Edesszai Grófság: 1098–1146.'),{img:'img/a_keresztes_europa.webp'}),
+ Object.assign(q('Melyik évszám jelöli a térképen Konstantinápoly elfoglalását a 4. keresztes hadjárat során?',['1204','1099','1187','1291'],'A 4. keresztes hadjárat útvonala: 1202–1204.'),{img:'img/a_keresztes_europa.webp'}),
+ Object.assign(q('Melyik magyar király keresztes hadjáratát jelöli a térkép (1217–1218)?',['II. Andrásét','IV. Béláét','Szent Lászlóét','Könyves Kálmánét'],'Narancssárga nyíl jelöli az útvonalat.'),{img:'img/a_keresztes_europa.webp'}),
+ Object.assign(q('Hol kezdődött a térkép jelmagyarázata szerint a pestisjárvány 1346-ban?',['Kaffában (Krím)','Genovában','Párizsban','Alexandriában'],'Innen hurcolták be a kórokozókat Itáliába.'),{img:'img/a_pestis.webp'}),
+ Object.assign(q('Mely stílusok befolyását jelöli a térkép a román stílus elterjedésénél Dél-Itáliában?',['A normann és a bizánci stílusét','A gótikus és a reneszánsz stílusét','A barokk stílusét','Az ókeresztény stílusét'],'A jelmagyarázat: normann és bizánci stílus befolyása.'),{img:'img/a_roman_stilus.webp'}),
+ Object.assign(q('Melyik ország gótikájának elterjedési irányait jelöli elsőként a térkép jelmagyarázata?',['A franciáét','Az olaszét','A spanyolét','A lengyelét'],'A gótika a 12. század közepén Franciaországból indult.'),{img:'img/a_gotikus_stilus.webp'}),
+ Object.assign(q('Honnan indult a térkép szerint a reneszánsz építészeti stílus elterjedése?',['Itáliából','Franciaországból','Angliából','Magyarországról'],'A jelmagyarázat: az itáliai reneszánsz elterjedési irányai.'),{img:'img/a_reneszansz_stilus.webp'}),
+ Object.assign(q('Melyik kereskedelmi útvonalat jelöli zöld vonal a térképen?',['A Hanza-kereskedelem tengeri útját','A levantei kereskedelem tengeri útját','A szárazföldi kereskedelmi utakat','A selyemutat'],'A levantei (keleti) kereskedelem tengeri útja narancssárga.'),{img:'img/a_kereskedelem.webp'}),
+ Object.assign(q('Melyik két város birtokait és kereskedőtelepeit jelöli külön a térkép?',['Velencéét és Genováét','Lübeckét és Hamburgét','Párizsét és Londonét','Firenzéét és Rómáét'],'A két itáliai város irányította a levantei kereskedelmet.'),{img:'img/a_kereskedelem.webp'})]};
+LESSONS[1].practice.push('k_terkepolv');
+LESSONS[3].practice.push('k_terkepolv');
 
 LEVELS.m_fogalom.items=TERMS;
 window.COURSES.push({id:'kozepkor',grade:9,title:'A középkori Európa világai',sub:'Történelem 9. · parasztság, egyház, nemesség, polgárság',period:{title:'A középkori Európa világai',sub:'9. évfolyam · IV. fejezet'},lessons:LESSONS,levels:LEVELS,ido:LEVELS.k_ido.items,terms:TERMS,finalPools:['k_ok','k_kicsoda','k_szamok','k_osszeh']});
