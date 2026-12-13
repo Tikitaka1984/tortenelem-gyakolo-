@@ -20,7 +20,7 @@ const LESSONS=[
  q('Melyik a Héber Biblia első, legfontosabb része?',['A Tóra (Mózes öt könyve)','A próféták tekercsei','A zsoltárok','A Talmud'],'A Tóra a törvény és a tanítás, a tízparancsolatot is tartalmazza.'),
  q('Mi lett a zsidók imádkozási helye a Templom lerombolása és a diaszpóra után?',['A zsinagóga','A katakomba','A mecset','A bazilika'],'A zsinagóga szó jelentése: gyülekezet.')],
  sum:['Az ókori kelet népei közül egyedül a zsidó nép volt egyistenhitű.','Héber Biblia (Tanakh): Tóra, próféták, egyéb írások; Talmud; 613 parancs.','Kr. e. 10. század: Salamon Temploma; Kr. e. 587: babiloni fogság; Kr. u. 70: a második Templom pusztulása.','Diaszpóra, zsinagóga, rabbi; a Messiás várása; ortodox, neológ, reform irányzat.'],
- practice:['m_ido','m_forras1','m_kicsoda','m_szamok']},
+ practice:['m_kep1','m_ido','m_forras1','m_kicsoda','m_szamok']},
 
 {id:'m2',t:'A kereszténység',per:'1–10. század',
  goals:['mit tanított Jézus','mi az Ószövetség és az Újszövetség','hogyan terjedt el a kereszténység a Római Birodalomban','mit jelent a Szentháromság-tan'],
@@ -40,7 +40,7 @@ const LESSONS=[
  q('Mit mondott ki a jeruzsálemi zsinat (1. század közepe)?',['A zsidó törvények betartása nélkül is lehet valaki keresztény','Csak zsidók válhatnak kereszténnyé','Be kell tartani a körülmetélést minden kereszténynek','A keresztényeknek a császárt is imádniuk kell'],'Így bárki csatlakozhatott, ha megkeresztelkedett.'),
  q('Mit jelent a Szentháromság-tan?',['Egy Isten három személyben: Atya, Fiú, Szentlélek','Három külön isten létezik','Jézus három napig volt a sírban','Három evangélium egyezik meg'],'A három isteni személy egylényegű.')],
  sum:['Jézus: Messiás, feltámadás, szeretetparancs, 12 apostol.','Biblia: Ószövetség + Újszövetség (négy evangélium); kanonizáció a 4. századra.','Páli fordulat; üldözések (császárkultusz, katonáskodás megtagadása); katakombák.','313: milánói rendelet; 325: niceai zsinat; 4. század vége: államvallás; 529: bencés rend.'],
- practice:['m_terkep1','m_terkepolv','m_forras2','m_ok','m_szim']},
+ practice:['m_kep2','m_terkep1','m_terkepolv','m_forras2','m_ok','m_szim']},
 
 {id:'m3',t:'Az iszlám',per:'7–8. század',
  goals:['mit tanított Mohamed és mi az iszlám öt pillére','mi a Korán','hogyan terjedt el az iszlám','mi a szunniták és a síiták különbsége'],
@@ -58,15 +58,28 @@ const LESSONS=[
  q('Mi a hidzsra?',['Mohamed Medinába költözése (622), a muszlim időszámítás kezdete','A mekkai zarándoklat','A ramadáni böjt','A Korán első szúrája'],'Mohamedet a mekkai kereskedők elűzték.'),
  q('Hol állították meg 732-ben az arab seregeket?',['Poitiers-nél (Martell Károly)','Gibraltárnál','Jeruzsálemnél','Bagdadnál'],'A frankok Martell Károly vezetésével győztek.')],
  sum:['Az iszlám öt pillére: hitvallás, ima, alamizsna, böjt (ramadán), zarándoklat.','Korán: 114 szúra; Mohamed 632-ben halt meg.','622: hidzsra; négy kalifa 661-ig; szunniták és síiták szakadása; 732: poitiers-i csata.','A kalifa vallási és világi vezető; saría; fejlett arab tudomány.'],
- practice:['m_terkep2','m_forras3','m_osszeh','m_szim']}
+ practice:['m_kep3','m_terkep2','m_forras3','m_osszeh','m_szim']}
 ];
 
 
-/* borítók és képek a tananyagban (a Történelmi ATLASZ térképei; további képek később) */
-LESSONS[1].cover='img/kereszteny_terjedes.webp';
-LESSONS[1].steps[3].img={src:'img/kereszteny_terjedes.webp',cap:'A kereszténység elterjedése az 1–11. században'};
-LESSONS[2].cover='img/iszlam_terjedes.webp';
-LESSONS[2].steps[2].img={src:'img/iszlam_terjedes.webp',cap:'Az iszlám világ az első ezredfordulóig, 7–10. század'};
+/* borítók és képek a tananyagban */
+const I=(f,cap)=>({src:'img/'+f+'.webp',cap:cap});
+LESSONS[0].cover='img/zsido_jeruzsalem.webp';
+LESSONS[0].steps[0].imgs=[I('frigylada','A frigyláda elképzelt másolata')];
+LESSONS[0].steps[1].imgs=[I('toratekercs','Tóratekercs')];
+LESSONS[0].steps[2].imgs=[I('templom_modell','Az átépített második jeruzsálemi templom rekonstrukciós modellje'),I('titus_diadal','Titus római diadalíve'),I('diadal_relief','A jeruzsálemi Templomot kifosztó katonák domborművi ábrázolása Titus diadalívén'),I('siratofal','Imádkozó hívő a Siratófalnál')];
+LESSONS[0].steps[3].imgs=[I('maszada','A sziklákon álló maszadai erőd romjai'),I('rabbikepzo','Országos Rabbiképző – Zsidó Egyetem, Budapest, 1890')];
+LESSONS[1].cover='img/hegyi_beszed.webp';
+LESSONS[1].steps[0].imgs=[I('hegyi_beszed','A hegyi beszéd ábrázolása egy francia kódexben, 13. század')];
+LESSONS[1].steps[1].imgs=[I('evangelistak','A négy evangélista ábrázolása egy középkori kódexben'),I('biblia_abra','A Biblia részei a különböző vallások és felekezetek nézőpontja szerint')];
+LESSONS[1].steps[2].imgs=[I('katakomba','A pécsi ókeresztény katakomba, Kr. u. 4. század')];
+LESSONS[1].steps[3].imgs=[I('bazilika_alaprajz','Az ókeresztény bazilikák kereszt alakú alaprajza és szerkezete'),I('bazilika_belso','Ókeresztény bazilika belseje (rajz)')];
+LESSONS[1].steps[4].imgs=[I('kereszteny_terjedes','A kereszténység elterjedése az 1–11. században'),I('kopt_katedralis','Az alexandriai Szent Márk-katedrális, a kopt ortodox pápák székhelye')];
+LESSONS[2].cover='img/kaba.webp';
+LESSONS[2].steps[0].imgs=[I('kaba','A Kába-szentély a zarándoklat idején'),I('abraham_csaladfa','Ábrahám családfája')];
+LESSONS[2].steps[1].imgs=[I('damaszkuszi_mecset','A damaszkuszi nagymecset napjainkban')];
+LESSONS[2].steps[2].imgs=[I('iszlam_terjedes','Az iszlám világ az első ezredfordulóig, 7–10. század')];
+LESSONS[2].steps[3].imgs=[I('muszlim_tudosok','Muszlim tudósok, 16. századi perzsa ábrázolás')];
 
 const LEVELS={
  m_kicsoda:{t:'Ki volt ő?',g:'Ábrahámtól Mohamedig',type:'quiz',items:[
@@ -189,6 +202,29 @@ LEVELS.m_szim={t:'Döntési helyzetek',g:'Mit tennél a korabeli vezető helyéb
  q('Helyzet: Mohamed vagy 622-ben Mekkában, ahol a gazdag kereskedők ellened fordultak, mert a szegényeket is megszólítod. Mit teszel?',['Medinába költözöl (hidzsra), ahol hívei lesznek','Visszavonulsz a tanítástól','Feladod az egyistenhitet','A bizánci császárhoz fordulsz segítségért'],'A hidzsra a muszlim időszámítás kezdete; Medinában Mohamed sikeres volt, 630-ban elfoglalta Mekkát.'),
  q('Helyzet: Egy arab kalifa kormányzója vagy egy meghódított tartományban, ahol zsidók és keresztények élnek. A hagyomány szerint mit tehetsz velük?',['Fej- és földadó fejében békében élhetnek, mentesülnek a katonai szolgálat alól','Mindannyiukat kényszeríted az iszlám felvételére','Kiűzöd őket a tartományból','Az iszlám tiltja az adószedést'],'A könyv népeiként védelmet élveztek megfelelő adó fejében.'),
  q('Helyzet: Szent Benedek vagy a 6. században. A népvándorlás során érkezett pogány törzsek között szeretnél hitet terjeszteni. Mi a leghatékonyabb módszer a korabeli tapasztalat szerint?',['Először a vezetőket térítitek meg, ők támogatják a további térítést','Minden harcost külön meggyőztök','A templomok lerombolásával kezditek','Várjátok, hogy önként jöjjenek'],'Egy nép megkeresztelése akkor volt igazán sikeres, ha vezéreik tértek meg először.')]};
+
+/* ---- képfelismerés ---- */
+const QI=(t,o,f,img)=>Object.assign(q(t,o,f),{img:'img/'+img+'.webp'});
+LEVELS.m_kep1={t:'Képfelismerés: zsidó vallás',g:'Mit látsz a képen?',type:'quiz',items:[
+ QI('Mit ábrázol a kép?',['Tóratekercset','Korán-kéziratot','Talmud-kötetet','Evangéliumos könyvet'],'A Tórát pergamentekercsre írták.','toratekercs'),
+ QI('Mit ábrázol a kép, amelynek a zsidó hit szerint Isten jelenlétét kellett szimbolizálnia?',['A frigyládát','A menórát','A sófárt','A szentek szentjét'],'A frigyláda azt jelképezte, hogy Isten mindig népével van.','frigylada'),
+ QI('Melyik zsidó szimbólum látható a diadalív domborművén?',['A menóra (hétágú gyertyatartó)','A tálit','A Dávid-csillag','A frigyláda'],'A menóra a Templom kincsei között szerepelt.','diadal_relief'),
+ QI('Melyik római császár tiszteletére építették a diadalívet a zsidó háború után?',['Titus','Nagy Konstantin','Nero','Nagy Theodosius'],'Kr. u. 70-ben Titus csapatai pusztították el a második Templomot.','titus_diadal'),
+ QI('Hogyan nevezzük a második Templom egyetlen megmaradt részét, a zsidók legszentebb helyét?',['Siratófal','Sziklamecset','Szent Sír Bazilika','Maszada'],'A hívők itt úgy imádkoznak, mint egy nyitott zsinagógában.','siratofal'),
+ QI('Melyik erőd romjait látod a képen, amelynek ostroma Kr. u. 73–74-ben zajlott?',['Maszada','Jeruzsálem','Betlehem','Babilon'],'Az izraeli újoncok itt tesznek esküt.','maszada')]};
+LEVELS.m_kep2={t:'Képfelismerés: kereszténység',g:'Mit látsz a képen?',type:'quiz',items:[
+ QI('Milyen helyet látsz a képen?',['Ókeresztény katakombát','Zsinagógát','Mecsetet','Bazilikát'],'Az istentiszteleteket az üldözések idején föld alatti sírokban tartották.','katakomba'),
+ QI('Melyik számmal jelölték az ókeresztény bazilika alaprajzán az oltárt?',['8','3','6','12'],'8: oltár; 9: apszis; 3: kút; 6: főhajó; 12: sekrestye.','bazilika_alaprajz'),
+ QI('Melyik számmal jelölték az alaprajzon a kutat a külső udvarban?',['3','8','7','11'],'A kút a rituális tisztálkodást szolgálta.','bazilika_alaprajz'),
+ QI('Melyik jézusi tanítás ábrázolását látod a miniatúrán?',['A hegyi beszédet','Az utolsó vacsorát','Keresztelő János prédikációját','A mennybemenetelt'],'A hegyi beszéd a boldogságmondásokkal kezdődik.','hegyi_beszed'),
+ QI('Hány evangélistát ábrázol a kódexlap?',['4','3','12','2'],'Márk, János, Lukács és Máté.','evangelistak'),
+ QI('Melyik egyház pápájának székhelye az alexandriai Szent Márk-katedrális?',['A kopt ortodox egyházé','A latin katolikus egyházé','A nesztoriánus egyházé','Az örmény egyházé'],'A koptok az ősi egyiptomiak leszármazottainak tekintik magukat.','kopt_katedralis')]};
+LEVELS.m_kep3={t:'Képfelismerés: iszlám',g:'Mit látsz a képen?',type:'quiz',items:[
+ QI('Melyik szentélyt látod a képen, amely felé a muszlimok imádkoznak?',['A Kába-szentélyt Mekkában','A Sziklamecsetet Jeruzsálemben','A damaszkuszi nagymecsetet','A Hagia Sophiát'],'A Kába része a híres fekete kő.','kaba'),
+ QI('Ábrahám melyik fiától származtatják a családfa szerint az arabokat?',['Izmaeltől','Izsáktól','Jákobtól','Ézsautól'],'Izsák és Jákob ágán a zsidók, Ézsau ágán az edomiták állnak.','abraham_csaladfa'),
+ QI('Melyik város nagymecsetét látod a felvételen?',['Damaszkuszét','Mekkáét','Medináét','Bagdadét'],'Damaszkusz az Omajjád kalifák székhelye volt (661–750).','damaszkuszi_mecset'),
+ QI('Milyen tudományterülethez köthetők a képen látható műszerek?',['Csillagászathoz','Növénytanhoz','Hajózáshoz','Építészethez'],'A középkori arab tudomány a csillagászatban is fejlett volt.','muszlim_tudosok'),
+ QI('Melyik évszám jelöli a térképen az arab seregek európai partraszállását Gibraltárnál?',['711','622','642','732'],'711-ben Tarik vezetésével léptek Európába; 732-ben Poitiers-nél állították meg őket.','iszlam_terjedes')]};
 
 LEVELS.m_fogalom.items=TERMS;
 
