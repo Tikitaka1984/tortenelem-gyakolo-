@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="hu"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Történelem – tanulás és gyakorlás</title>
+<title>Történelem – Takács Tamás</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0F1115">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Történelem"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="description" content="Leckék és gyakorló feladatok otthoni tanuláshoz: történelmi témakörök gyakorlása.">
 <style>
 :root{--bg:#ECEFF0;--panel:#fff;--p2:#E0E5E8;--fg:#12181D;--muted:#4B5761;--line:#BFC8CE;--ac:#1E5A6E;--on:#fff;--head:#143F50;--gold:#B27A00;--ok:#2F7A46;--bad:#A93226;--okbg:#DCEEE2;--badbg:#F5DDD9;--amber:#F2B632}
@@ -103,6 +105,7 @@ h1,h2,h3{font-family:-apple-system,'Segoe UI',Roboto,Inter,Arial,sans-serif;font
 .fd .ico{font-size:2.2rem;line-height:1}.fd h3{margin:4px 0 0;font-size:1.25rem}.fd.on{border-color:var(--ac)}.fd.on .op{color:var(--ac);font-weight:800;margin-top:auto;white-space:nowrap}
 .fd.off{opacity:.55;cursor:default}.fd .soon{margin-top:auto;display:inline-block;align-self:flex-start;padding:3px 10px;border-radius:999px;background:var(--p2);color:var(--muted);font:700 .78rem Arial,sans-serif}
 .nb{display:block;width:100%;margin:-8px 0 0;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.bar{padding-top:env(safe-area-inset-top)}body{padding-bottom:env(safe-area-inset-bottom);overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}.ins{margin-top:18px}.ins p{margin:6px 0;color:var(--muted);font-size:.9rem}
 .land h1{margin-bottom:4px}.land .by{color:var(--ac);font:700 .85rem 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase}
 </style></head><body>
 <div class="bar"><div class="wrap"><button class="brand" id="home" type="button">TÖRTÉNELEM · GYAKORLÓ</button><span class="pill" id="xp">0 pont</span></div></div>
@@ -136,6 +139,9 @@ $('#home').addEventListener('click',()=>{C=null;landing()});
 
 function fogId(){return C.id==='horthy'?'fogalom':'m_fogalom'}
 function lessonStars(l){return Math.max(S.stars['lecke-'+l.id]||0,0)}
+let DEFER=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFER=e;if(!C&&$('.land'))landing()});
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 function landing(){
   keyH=null;C=null;
   const G9=g=>COURSES.filter(c=>(c.grade||9)===g);
@@ -144,7 +150,8 @@ function landing(){
     return cs.length?'<button class="fd on" data-g="'+g+'" type="button"><span class="ico">📂</span><h3>'+g+'. évfolyam</h3><span class="mono">'+cs.length+' témakör · '+n+' lecke</span><span class="op">Megnyitás →</span></button>'
       :'<div class="fd off" aria-disabled="true"><span class="ico">📁</span><h3>'+g+'. évfolyam</h3><span class="soon">Feltöltés alatt</span></div>'}).join('');
   h+='</div>';
-  app.innerHTML=h;
+  if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)){h+='<section class="card ins"><h3>Telepítés a telefonra</h3><p>Az oldal appként is használható, internet nélkül is megnyílik. Androidon: böngészőmenü → „Telepítés” vagy „Hozzáadás a kezdőképernyőhöz”. iPhone-on (Safari): Megosztás → „Főképernyőhöz adás”.</p>'+(DEFER?'<div class="row"><button class="btn primary" id="inst" type="button">Telepítés most</button></div>':'')+'</section>'}
+  app.innerHTML=h;const ib=$('#inst');if(ib)ib.onclick=()=>{DEFER.prompt();DEFER=null;landing()};
   app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const cs=G9(+b.dataset.g);if(cs.length===1){setCourse(cs[0]);home()}else picker()});
   top();window.scrollTo(0,0);
 }
