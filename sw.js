@@ -1,4 +1,4 @@
-const V='tg-v2',CORE=['./','index.html','data-monoteista.js','data-kozepkor.js','manifest.webmanifest','img/icon-192.png','img/nyito.webp'];
+const V='tg-v3',CORE=['./','index.html','data-monoteista.js','data-kozepkor.js','data-arpadkor.js','data-fenykor.js','manifest.webmanifest','img/icon-192.png','img/nyito.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
