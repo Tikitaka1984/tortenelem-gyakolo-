@@ -252,6 +252,13 @@ textarea{width:100%;min-height:110px;border-radius:14px;border:1.5px solid var(-
 <script src="data-kozepkor.js"></script>
 <script src="data-arpadkor.js"></script>
 <script src="data-fenykor.js"></script>
+<!-- 11. évfolyam -->
+<script src="data-iparosodas.js"></script>
+<script src="data-reformkor.js"></script>
+<script src="data-szabadsagharc.js"></script>
+<script src="data-nemzetallamok.js"></script>
+<script src="data-dualizmus.js"></script>
+<script src="data-nagyhaboru.js"></script>
 <script>
 (function(){
 const $=(s,r)=> (r||document).querySelector(s);
@@ -268,7 +275,7 @@ function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>
 function starsHTML(n){return '<span class="stars" aria-label="'+n+' csillag a 3-ból">'+[1,2,3].map(i=>'<span class="'+(n>=i?'':'off')+'">★</span>').join('')+'</span>'}
 /* házi feladat: ?lecke=l3,l5 (a tanár ezt a linket küldi) */
 const COURSES=window.COURSES;
-let C=null,LESSONS=[],LEVELS={},IDO=[],TERMS=[],PERIOD={},HW=[];
+let C=null,GR=null,LESSONS=[],LEVELS={},IDO=[],TERMS=[],PERIOD={},HW=[];
 function setCourse(c){C=c;LESSONS=c.lessons;LEVELS=c.levels;IDO=c.ido;TERMS=c.terms;PERIOD=c.period}
 const QP=new URLSearchParams(location.search);
 const hwRaw=(QP.get('lecke')||'').split(',').filter(Boolean);
@@ -279,35 +286,41 @@ let keyH=null;
 document.addEventListener('keydown',e=>{if(keyH)keyH(e)});
 $('#home').addEventListener('click',()=>{C=null;landing()});
 
-function fogId(){return C.id==='horthy'?'fogalom':'m_fogalom'}
+/* egy témakör több évfolyamhoz is tartozhat: grade:11 vagy grades:[11,12] */
+function inGrade(c,g){return (c.grades||[c.grade||9]).includes(g)}
+function fogId(){return Object.keys(LEVELS).find(k=>LEVELS[k].type==='flash')}
+/* a fogalomkártya pályakulcsa több témakörben azonos, ezért az eredményét témakörönként tároljuk */
+function resId(id){return LEVELS[id]&&LEVELS[id].type==='flash'&&C.id!=='monoteista'?'fogalom-'+C.id:id}
 function lessonStars(l){return Math.max(S.stars['lecke-'+l.id]||0,0)}
 let DEFER=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFER=e;if(!C&&$('.land'))landing()});
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 function landing(){
   keyH=null;C=null;
-  const G9=g=>COURSES.filter(c=>(c.grade||9)===g);
+  const byG=g=>COURSES.filter(c=>inGrade(c,g));
   let h='<img class="nb" src="img/nyito.webp" alt=""><div class="hero land"><div class="by">Takács Tamás</div><h1>Történelem</h1><p>Tananyag és gyakorló feladatok évfolyamonként. Válaszd ki az évfolyamodat.</p></div><div class="grid2">';
-  h+=[9,10,11,12].map(g=>{const cs=G9(g),n=cs.reduce((a,c)=>a+c.lessons.length,0);
+  h+=[9,10,11,12].map(g=>{const cs=byG(g),n=cs.reduce((a,c)=>a+c.lessons.length,0);
     return cs.length?'<button class="fd on" data-g="'+g+'" type="button"><span class="ico">📂</span><h3>'+g+'. évfolyam</h3><span class="mono">'+cs.length+' témakör · '+n+' lecke</span><span class="op">Megnyitás →</span></button>'
       :'<div class="fd off" aria-disabled="true"><span class="ico">📁</span><h3>'+g+'. évfolyam</h3><span class="soon">Feltöltés alatt</span></div>'}).join('');
   h+='</div>';
   if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)){h+='<section class="card ins"><h3>Telepítés a telefonra</h3><p>Az oldal appként is használható, internet nélkül is megnyílik. Androidon: böngészőmenü → „Telepítés” vagy „Hozzáadás a kezdőképernyőhöz”. iPhone-on (Safari): Megosztás → „Főképernyőhöz adás”.</p>'+(DEFER?'<div class="row"><button class="btn primary" id="inst" type="button">Telepítés most</button></div>':'')+'</section>'}
   app.innerHTML=h;const ib=$('#inst');if(ib)ib.onclick=()=>{DEFER.prompt();DEFER=null;landing()};
-  app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const cs=G9(+b.dataset.g);if(cs.length===1){setCourse(cs[0]);home()}else picker()});
+  app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{GR=+b.dataset.g;const cs=byG(GR);if(cs.length===1){setCourse(cs[0]);home()}else picker()});
   top();window.scrollTo(0,0);
 }
 function picker(){
-  keyH=null;
-  let h='<div class="hero"><h1>Válassz témakört</h1><p>Minden témakörben leckék, gyakorló feladatok és záró kvíz várnak. Az eredményeid csak ezen az eszközön tárolódnak.</p></div>';
-  h+=COURSES.map(c=>'<section class="card lcard"><h3>'+esc(c.title)+'</h3><div class="muted small">'+esc(c.sub)+' · '+c.lessons.length+' lecke</div><div class="row"><button class="btn primary" data-c="'+c.id+'" type="button">Megnyitás</button></div></section>').join('');
-  app.innerHTML=h;
+  keyH=null;C=null;
+  let h='<div class="hero"><span class="tag">'+GR+'. évfolyam</span><h1>Válassz témakört</h1><p>Minden témakörben leckék, gyakorló feladatok és záró kvíz várnak. Az eredményeid csak ezen az eszközön tárolódnak.</p></div>';
+  h+=COURSES.filter(c=>inGrade(c,GR)).map(c=>'<section class="card lcard"><h3>'+esc(c.title)+'</h3><div class="muted small">'+esc(c.sub)+' · '+c.lessons.length+' lecke</div><div class="row"><button class="btn primary" data-c="'+c.id+'" type="button">Megnyitás</button></div></section>').join('')+'<div class="back"><button class="btn" id="ev" type="button">← Évfolyamok</button></div>';
+  app.innerHTML=h;$('#ev').onclick=landing;
   app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{setCourse(COURSES.find(c=>c.id===b.dataset.c));home()});
   top();window.scrollTo(0,0);
 }
 function home(){
   keyH=null;
   if(!C){landing();return}
+  if(!GR||!inGrade(C,GR))GR=(C.grades||[C.grade||9])[0];
+  const multi=COURSES.filter(c=>inGrade(c,GR)).length>1;
   let list=LESSONS;
   let h='<div class="hero"><h1>'+esc(PERIOD.title)+'</h1><p>'+esc(PERIOD.sub)+'. Válassz leckét: tanuld meg, majd gyakorolj. Az eredményeid csak ezen az eszközön tárolódnak.</p></div>';
   if(HW.length){h+='<div class="hw"><b>Házi feladat:</b> a tanárod ezeket a leckéket jelölte ki: '+HW.map(id=>LESSONS.find(l=>l.id===id).t).join('; ')+'. Végezd el a tanulást és a gyakorlást, majd a lecke végén másold ki az eredményed.</div>';}
@@ -315,11 +328,11 @@ function home(){
     const hw=HW.includes(l.id),np=l.practice.length;
     return '<button class="lc" data-h="'+l.id+'" type="button"'+(hw?' style="border-color:var(--gold);border-width:2px"':'')+'><div class="cv" style="--h:'+(200+i*70)+'">'+(l.cover?'<img src="'+l.cover+'" alt="">':'')+'<b>'+(i+1)+'</b></div><div class="tx"><h3>'+esc(l.t)+'</h3><span class="mono">'+l.steps.length+' rész · '+np+' pálya'+(hw?' · házi feladat':'')+'</span><div class="go">'+starsHTML(S.stars['lecke-'+l.id]||0)+'<span class="arrow">→</span></div></div></button>';
   }).join('')+'</div>';
-  h+='<section class="card"><h3>Az egész témakörhöz</h3><div class="row"><button class="btn" data-lv="'+fogId()+'" type="button">Fogalomkártyák</button><button class="btn" data-z="1" type="button">Záró kvíz (12 kérdés)</button></div></section>'+'<div class="back"><button class="btn" id="cs" type="button">← Évfolyamok</button></div>';
+  h+='<section class="card"><h3>Az egész témakörhöz</h3><div class="row"><button class="btn" data-lv="'+fogId()+'" type="button">Fogalomkártyák</button><button class="btn" data-z="1" type="button">Záró kvíz (12 kérdés)</button></div></section>'+'<div class="back"><button class="btn" id="cs" type="button">← '+(multi?'Témakörök':'Évfolyamok')+'</button></div>';
   app.innerHTML=h;
   app.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>practiceMenu(b.dataset.h));
   app.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>openLevel(b.dataset.lv,null));
-  const z=app.querySelector('[data-z]');z.onclick=()=>finalQuiz();const cs=$('#cs');if(cs)cs.onclick=()=>landing();
+  const z=app.querySelector('[data-z]');z.onclick=()=>finalQuiz();const cs=$('#cs');if(cs)cs.onclick=()=>multi?picker():landing();
   top();window.scrollTo(0,0);
 }
 
@@ -377,7 +390,7 @@ function practiceMenu(id){
   keyH=null;const L=LESSONS.find(l=>l.id===id),i=LESSONS.indexOf(L);
   const est=lv=>lv.type==='flash'?lv.items.length:lv.items.length;
   const routes=L.practice.concat([fogId()]).map(p=>{const lv=LEVELS[p],n=lv.items.length,ic=lv.type==='map'?ICON.map:ICON[lv.type]||'❓';
-    return '<button class="route" data-p="'+p+'" type="button"><span class="ic">'+ic+'</span><span class="tt"><b>'+esc(lv.t)+'</b><span class="mono">'+n+' állomás · ≈'+Math.max(2,Math.round(n*0.5))+' perc · '+n*10+' pont</span></span>'+starsHTML(S.stars[p]||0)+'</button>'}).join('');
+    return '<button class="route" data-p="'+p+'" type="button"><span class="ic">'+ic+'</span><span class="tt"><b>'+esc(lv.t)+'</b><span class="mono">'+n+' állomás · ≈'+Math.max(2,Math.round(n*0.5))+' perc · '+n*10+' pont</span></span>'+starsHTML(S.stars[resId(p)]||0)+'</button>'}).join('');
   app.innerHTML='<div class="back"><button class="btn" id="hm" type="button">← Leckék</button></div><span class="tag">'+(i+1)+'. lecke · '+esc(L.per)+'</span><h1 style="margin-top:8px">'+esc(L.t)+'</h1>'+
    '<div class="hubcv" style="--h:'+(200+i*70)+'">'+(L.cover?'<img src="'+L.cover+'" alt="">':'')+'</div>'+
    '<div class="goals"><h3>Ebben a leckében megtanulod</h3><ul>'+L.goals.map(g=>'<li>'+g+'</li>').join('')+'</ul></div>'+
@@ -386,7 +399,7 @@ function practiceMenu(id){
   app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>openLevel(b.dataset.p,id));$('#hm').onclick=home;$('#lr').onclick=()=>openLesson(id);top();window.scrollTo(0,0);
 }
 function openLevel(id,lid){
-  const lv=LEVELS[id];G=newG();G.live=true;G.best0=S.best[id]||0;
+  const lv=LEVELS[id];G=newG();G.live=true;G.best0=S.best[resId(id)]||0;
   app.innerHTML='<div class="back"><button class="btn" id="bk" type="button">← '+(lid?'Gyakorlás menü':'Leckék')+'</button></div><div class="hero"><h2>'+esc(lv.t)+'</h2><p class="muted">'+esc(lv.g)+'</p></div><div id="g"></div>';
   $('#bk').onclick=()=>{keyH=null;G.live=false;lid?practiceMenu(lid):home()};
   const fin=()=>finishLevel(id,lid);
@@ -409,7 +422,7 @@ function finalQuiz(){
 function finishLevel(id,lid,fact){
   keyH=null;G.live=false;
   const acc=G.total?G.ok/G.total:1,st=acc>=.85?3:acc>=.6?2:1;
-  S.best[id]=Math.max(S.best[id]||0,G.xp);S.stars[id]=Math.max(S.stars[id]||0,st);save();
+  const rid=resId(id);S.best[rid]=Math.max(S.best[rid]||0,G.xp);S.stars[rid]=Math.max(S.stars[rid]||0,st);save();
   app.innerHTML='<div class="result">'+starsHTML(st)+'<h2>'+(st===3?'Kiváló!':st===2?'Szép munka!':'Megvan, de gyakorolj még!')+'</h2><p>Eredmény: <span class="big">'+G.ok+' / '+G.total+'</span> · pont: <span class="big">'+G.xp+'</span></p>'+(fact?'<div class="fact">'+fact+'</div>':'')+
    '<div class="row" style="justify-content:center"><button class="btn" id="ag" type="button">Újra</button>'+(lid?'<button class="btn" id="pm" type="button">Gyakorlás menü</button>':'')+'<button class="btn" id="hm" type="button">Főoldal</button></div></div>';
   $('#ag').onclick=()=>id.indexOf('zaro')===0?finalQuiz():openLevel(id,lid);if(lid)$('#pm').onclick=()=>practiceMenu(lid);$('#hm').onclick=home;
