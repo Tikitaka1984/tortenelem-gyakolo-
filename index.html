@@ -7,7 +7,7 @@
 <meta name="description" content="Leckék és gyakorló feladatok otthoni tanuláshoz: történelmi témakörök gyakorlása.">
 <script>/* a téma az első kirajzolás előtt beáll, hogy ne villanjon */
 (function(){var t='';try{t=JSON.parse(localStorage.getItem('tort-gyakorlo-v1')||'{}').tema||''}catch(e){}
-document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')})()</script>
+document.documentElement.dataset.theme=t||'light'})()</script>
 <style>
 /* ---- „Idővonal” megjelenés (2026-12) ---- */
 @font-face{font-family:'Alegreya';font-weight:700;font-display:swap;src:url(fonts/alegreya-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02FF,U+1E00-1EFF}
@@ -30,8 +30,10 @@ document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dar
   --line:#335059;--on:#0C1E25;--head:#EDF5F6;--gold:#F0B93A;--amber:#F0B93A;
   --ok:#7AD3A0;--bad:#F3A08F;--okbg:#1B4634;--badbg:#54281F;color-scheme:dark}
 :root[data-theme=dark],[data-theme=dark] .kor{--ac:color-mix(in srgb,var(--k) 46%,#fff)}
+/* sötét módban élénk, azonos világosságú témakörszínek, ahol a böngésző tudja */
+@supports(color:oklch(from red l c h)){:root[data-theme=dark],[data-theme=dark] .kor{--ac:oklch(from var(--k) .76 max(.115,c) h)}}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;background-color:var(--bg)}
 body{
   margin:0;color:var(--fg);
   font:500 18px/1.45 var(--szoveg);font-variant-numeric:lining-nums;
@@ -81,10 +83,10 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .btn{background:var(--panel);border:1.5px solid var(--line);color:var(--head);border-radius:8px;
   padding:11px 20px;font-weight:700;font-size:.96rem;min-height:48px;
   transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
-.btn:hover:not(:disabled){border-color:var(--ac);transform:none;box-shadow:var(--shadow)}
+@media(hover:hover){.btn:hover:not(:disabled){border-color:var(--ac);transform:none;box-shadow:var(--shadow)}}
 .btn:active:not(:disabled){transform:translateY(0)}
 .btn.primary{background:var(--ac);border-color:transparent;color:var(--on);box-shadow:none}
-.btn.primary:hover:not(:disabled){border-color:transparent;box-shadow:none}
+@media(hover:hover){.btn.primary:hover:not(:disabled){border-color:transparent;box-shadow:none}}
 .btn:disabled{opacity:.45;cursor:default}
 .stars{letter-spacing:2px;color:var(--amber);font-size:1.05rem}.stars .off{color:var(--line)}
 .back{margin:18px 0 4px}
@@ -94,7 +96,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .route{display:flex;gap:14px;align-items:center;width:100%;text-align:left;margin:10px 0;padding:14px 16px;
   background:var(--panel);border:1.5px solid var(--line);border-radius:8px;box-shadow:var(--shadow);
   transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
-.route:hover{transform:none;border-color:color-mix(in srgb,var(--ac) 55%,transparent);box-shadow:var(--shadow-lg)}
+@media(hover:hover){.route:hover{transform:none;border-color:color-mix(in srgb,var(--ac) 55%,transparent);box-shadow:var(--shadow-lg)}}
 .route .ic{flex:0 0 50px;height:50px;border-radius:8px;display:grid;place-items:center;font-size:1.4rem;
   background:color-mix(in srgb,var(--ac) 12%,var(--panel)))}
 .route .tt{flex:1;min-width:0}.route .tt b{display:block;color:var(--head);font-size:1.02rem}
@@ -130,7 +132,7 @@ blockquote cite{display:block;font-style:normal;font-size:.85rem;color:var(--mut
 .opt{text-align:left;background:var(--panel);border:1.5px solid var(--line);border-radius:8px;
   padding:15px 18px;min-height:54px;box-shadow:var(--shadow);
   transition:transform .13s ease,border-color .13s ease,background .13s ease}
-.opt:hover:not(:disabled){border-color:var(--ac);transform:none}
+@media(hover:hover){.opt:hover:not(:disabled){border-color:var(--ac);transform:none}}
 .opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--head);font-weight:700}
 .opt.bad{background:var(--badbg);border-color:var(--bad);color:var(--head)}
 .fb,.verdict{border-radius:8px;padding:15px 18px;margin-top:14px;font-size:.97rem;border:1.5px solid transparent}
@@ -217,7 +219,7 @@ textarea{width:100%;min-height:110px;border-radius:8px;border:1.5px solid var(--
 .ev .sz{flex:0 0 78px;display:grid;place-items:center;background:var(--k);color:#fff;font:800 2.4rem var(--cim);font-variant-numeric:lining-nums}
 .ev .le{flex:1;min-width:0;padding:14px;align-self:center}.ev .le span{display:block;color:var(--muted);font-size:.94rem}
 .ev img{width:112px;object-fit:cover;flex:none}
-button.ev:hover{outline:2px solid var(--k)}
+@media(hover:hover){button.ev:hover{outline:2px solid var(--k)}}
 .ev.off{opacity:.7}
 /* a visszajelzés gombja semleges, hogy piros témakörben ne tűnjön hibajelzésnek */
 .fb .btn.primary{background:var(--head);color:var(--bg)}
@@ -226,14 +228,15 @@ button.ev:hover{outline:2px solid var(--k)}
 
 /* idősávok, listák */
 .vissza{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 12px 0 0;margin-left:-6px;border:0;background:none;font-weight:700;color:var(--head)}
-.vissza:hover{color:var(--ac)}
+@media(hover:hover){.vissza:hover{color:var(--ac)}}
 .skala{position:relative;display:flex;justify-content:space-between;font-size:.88rem;color:var(--muted);padding:6px 0}
 .skala .kz{position:absolute;transform:translateX(-50%)}
 .sav{position:relative;display:block;height:8px;margin-top:8px;border-radius:2px;background:color-mix(in srgb,var(--ac) 16%,var(--bg))}
 .sav i{position:absolute;top:0;bottom:0;border-radius:2px;background:var(--ac)}
 .lista{border-top:2px solid var(--line)}
 .sor{display:block;width:100%;padding:14px 0;border:0;border-bottom:2px solid var(--line);background:none;text-align:left;color:inherit}
-.sor h3{font-size:1.24rem}.sor:hover h3{color:var(--ac)}
+.sor h3{font-size:1.24rem}
+@media(hover:hover){.sor:hover h3{color:var(--ac)}}
 .cs{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .er{font-family:var(--cim);font-size:1.16rem;color:var(--ac);font-variant-numeric:lining-nums}
 .al{display:block;color:var(--muted);font-size:.94rem;margin-top:2px}
@@ -414,11 +417,12 @@ const hwRaw=(QP.get('lecke')||'').split(',').filter(Boolean);
 const startCourse=COURSES.find(c=>c.id===QP.get('kurzus'))||null;
 HW=[...new Set(hwRaw)].filter(id=>ALL[id]);
 const hwBad=hwRaw.filter(id=>!ALL[id]);
-/* világos vagy sötét megjelenés: alapesetben a készülék beállítása, a gombbal átváltható */
+/* alapesetben világos megjelenés, a gombbal sötétre váltható (a választást megjegyezzük) */
 function tema(){const d=document.documentElement.dataset.theme==='dark',b=$('#tema');b.innerHTML=d?ikon('<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/>'):ikon('<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/>');
-  b.setAttribute('aria-label',d?'Világos megjelenés':'Sötét megjelenés');b.title=b.getAttribute('aria-label');$('meta[name=theme-color]').content=d?'#10242C':'#E6EEF0'}
+  b.setAttribute('aria-label',d?'Világos megjelenés':'Sötét megjelenés');b.title=b.getAttribute('aria-label');
+  /* a böngésző felső sávja: új elem kell, mert a Safari a meglévő módosítását nem mindig veszi észre */
+  const r=$('meta[name=theme-color]'),m=r.cloneNode();m.content=d?'#10242C':'#E6EEF0';r.remove();document.head.append(m)}
 $('#tema').addEventListener('click',()=>{S.tema=document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';save();tema()});
-matchMedia('(prefers-color-scheme:dark)').addEventListener('change',e=>{if(!S.tema){document.documentElement.dataset.theme=e.matches?'dark':'light';tema()}});
 let keyH=null,LS=null,G=null;
 document.addEventListener('keydown',e=>{if(keyH)keyH(e)});
 $('#home').addEventListener('click',()=>{if(G)G.live=false;up({v:'nyito'},landing)});
