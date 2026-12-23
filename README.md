@@ -12,12 +12,14 @@ Telepíthető, függőségmentes (HTML/JS) gyakorlóalkalmazás középiskoláso
 | 11. | iparosodás és eszmék, reformkor, szabadságharc, nemzetállamok, dualizmus, első világháború |
 | 12. | első világháború, két világháború között, Horthy-korszak, második világháború, hidegháború, szovjetizálás, 1956, Kádár-korszak, a kétpólusú világ vége, rendszerváltoztatás, globális világ, Magyarország a 21. században, magyarság és nemzetiségek |
 
-Feladattípusok: kvíz, forráselemzés, igaz–hamis, párosítás, csoportosítás, lyukas szöveg, idősor, térképes feladat, fogalomkártya, írásbeli kifejtés (esszé) önértékeléssel, záró kvíz.
+Fő cél: **gyors ismétlés dolgozat előtt**. A leckék oldalán elöl áll a lényeg, a 10 kérdéses gyors gyakorlás és a fogalomkártyák; a gyors gyakorlás témakörönként is elindítható. A végén a hibás kérdések újra gyakorolhatók.
+
+A „További gyakorlás” alatt elérhető feladattípusok: kvíz, forráselemzés, igaz–hamis, párosítás, csoportosítás, lyukas szöveg, idősor, térképes feladat, írásbeli kifejtés (esszé, választható) önértékeléssel.
 
 ## Házi feladat
 
 - A nyitóoldal alján, a **Tanároknak** gombbal (vagy a `?tanar=1` címen) állítható össze a link. Több témakör leckéi is kijelölhetők, például `?lecke=e1,r1`. Egy teljes témakör címe: `?kurzus=reformkor`.
-- A tanuló a kimásolt eredményt a Google Tanterembe illeszti be. Ez tartalmazza a gyors ellenőrzés, a gyakorlópályák és az esszé állapotát, valamint egy ellenőrző kódot.
+- A tanuló leckénként elvégzi a gyors gyakorlást, majd az egysoros eredményt a Google Tanterembe illeszti. Az esszé és a további feladatok nem számítanak bele.
 - A kód a szöveg utólagos átírását jelzi. Az önálló munkát nem bizonyítja, és mivel a program nyilvános, hozzáértő személy előállíthatja.
 - Az eredmények csak a tanuló eszközén tárolódnak.
 
