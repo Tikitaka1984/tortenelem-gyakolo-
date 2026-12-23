@@ -341,5 +341,5 @@ const P=[
  ['h_par8','h_igaz8','h_kitolt8','h_csop8','h_forras6','h_kep4','h_terkep7','h_terkepolv','h_szamok','h_ido']];
 LESSONS.forEach((l,i)=>l.practice=P[i]);
 LEVELS.m_fogalom.items=TERMS;
-window.COURSES.push({id:'nagyhaboru',grade:11,grades:[11,12],title:'A Nagy Háború',sub:'Történelem 11. · 1914–1921: az első világháború, forradalmak, békerendszer, Trianon',period:{title:'A Nagy Háború',sub:'11. évfolyam · 6. témakör'},lessons:LESSONS,levels:LEVELS,ido:LEVELS.h_ido.items,terms:TERMS,finalPools:['h_ok','h_kicsoda','h_szamok','h_szim']});
+window.COURSES.push({id:'nagyhaboru',grade:11,grades:[11,12],title:'A Nagy Háború',sub:'Történelem 11. · 1904–1922: az első világháború, forradalmak, békerendszer, Trianon',period:{title:'A Nagy Háború',sub:'11. évfolyam · 6. témakör'},lessons:LESSONS,levels:LEVELS,ido:LEVELS.h_ido.items,terms:TERMS,finalPools:['h_ok','h_kicsoda','h_szamok','h_szim']});
 })();
