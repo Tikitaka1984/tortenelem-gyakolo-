@@ -1,9 +1,42 @@
-# Történelem gyakorló (9. évfolyam)
+# Takács Tamás – Történelem: tananyag és gyakorló
 
-Statikus (HTML/JS), függőségmentes gyakorlóalkalmazás leckékkel és gyakorló feladatokkal.
-Jelenlegi témakör: A monoteista vallások (zsidó vallás, kereszténység, iszlám).
+Telepíthető, függőségmentes (HTML/JS) gyakorlóalkalmazás középiskolásoknak. Élesben: https://tortenelem-gyakolo.vercel.app/
 
-- `index.html` – felület és feladatmotor (több témakör kezelésére felkészítve)
-- `data-monoteista.js` – a témakör tartalma
-- `img/` – a térképes feladatok képei
-- Házi feladat link: `?lecke=m1,m2`
+## Tartalom
+
+24 témakör, 91 lecke. Az első világháború témaköre a 11. és a 12. évfolyamon is megjelenik; a 10. évfolyam feltöltés alatt áll.
+
+| Évfolyam | Témakörök |
+|---|---|
+| 9. | ókor, államok, monoteista vallások, középkor, Árpád-kor, Anjouk és Hunyadiak kora |
+| 11. | iparosodás és eszmék, reformkor, szabadságharc, nemzetállamok, dualizmus, első világháború |
+| 12. | első világháború, két világháború között, Horthy-korszak, második világháború, hidegháború, szovjetizálás, 1956, Kádár-korszak, a kétpólusú világ vége, rendszerváltoztatás, globális világ, Magyarország a 21. században, magyarság és nemzetiségek |
+
+Feladattípusok: kvíz, forráselemzés, igaz–hamis, párosítás, csoportosítás, lyukas szöveg, idősor, térképes feladat, fogalomkártya, írásbeli kifejtés (esszé) önértékeléssel, záró kvíz.
+
+## Házi feladat
+
+- A nyitóoldal alján, a **Tanároknak** gombbal (vagy a `?tanar=1` címen) állítható össze a link. Több témakör leckéi is kijelölhetők, például `?lecke=e1,r1`. Egy teljes témakör címe: `?kurzus=reformkor`.
+- A tanuló a kimásolt eredményt a Google Tanterembe illeszti be. Ez tartalmazza a gyors ellenőrzés, a gyakorlópályák és az esszé állapotát, valamint egy ellenőrző kódot.
+- A kód a szöveg utólagos átírását jelzi. Az önálló munkát nem bizonyítja, és mivel a program nyilvános, hozzáértő személy előállíthatja.
+- Az eredmények csak a tanuló eszközén tárolódnak.
+
+## Fájlok
+
+- `index.html` – felület és feladatmotor
+- `data-*.js` – témakörönként a leckék és a feladatok
+- `essze.js` – leckénként egy esszéfeladat
+- `kepmeret.js` – a letölthető képek mérete (a `tools/ellenorzes.js` állítja elő)
+- `sw.js` – internet nélküli működés
+- `img/` – képek és térképek
+- `tools/ellenorzes.js` – tartalomellenőrző
+
+## Szerkesztés
+
+1. Új témakörnél a `data-*.js` fájlt az `index.html`-be és az `sw.js` `CORE` listájába is fel kell venni.
+2. Az egyhézagos lyukas szövegnél kötelező az elterelő szó: `{t:'… [[megoldás]] …',x:['hibás1','hibás2']}`.
+3. Kiadás előtt: `node tools/ellenorzes.js`, majd az `sw.js` `V` változatszámának növelése. Ha egy kép azonos néven cserélődik, a `KEPTAR` nevét is módosítani kell az `sw.js`-ben és az `index.html`-ben.
+
+## Források
+
+A szövegek, a képek és a térképek forrását az egyes `data-*.js` fájlok fejléce jelöli. A tankönyvi képek és az atlasztérképek nyilvános közzétételének jogi feltételeit tisztázni kell.

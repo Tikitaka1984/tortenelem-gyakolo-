@@ -145,7 +145,7 @@ const LEVELS={
   q('Ki államosította a vasutak jelentős részét?',['Baross Gábor','Kandó Kálmán','Mechwart András','Ganz Ábrahám'],'Alacsony tarifákat vezetett be.'),
   q('Ki kezdeményezte az aranyalapra való áttérést?',['Wekerle Sándor','Weiss Manfréd','Apponyi Albert','Tisza Kálmán'],'Később háromszor volt miniszterelnök.'),
   q('Kinek a nevéhez fűződik a népiskolai törvény (1868)?',['Eötvös József','Apponyi Albert','Prohászka Ottokár','Semmelweis Ignác'],'Vallás- és közoktatásügyi miniszter volt.'),
-  q('Ki vezette az 1909-ben alakult Kisgazdapártot?',['Nagyatádi Szabó István','Jászi Oszkár','Kunfi Zsigmond','Mocsáry Lajos'],'Az első paraszti származású politikusnemzedék tagja.')]},
+  q('Ki vezette az 1909-ben alakult Kisgazdapártot?',['Nagyatádi Szabó István','Ifjabb Andrássy Gyula gróf','Kunfi Zsigmond','Mocsáry Lajos'],'Az első paraszti származású politikusnemzedék tagja.')]},
  d_szamok:{t:'Számok és adatok',g:'Arányok, évszámok, létszámok',type:'quiz',items:[
   q('Hány kerületre osztották Magyarországot a Bach-korszakban?',['Ötre','Háromra','Hétre','Tízre'],'Pozsonyi, soproni, pest-budai, kassai, nagyváradi.'),
   q('Mekkora volt Magyarország részesedése a közös költségekből 1867-ben?',['30%','70%','50%','15%'],'Ezt nevezzük kvótának.'),
@@ -205,19 +205,19 @@ const LEVELS={
   ['A kivándorlók többsége magyar volt.',false,'Száz kivándorlóból körülbelül 33 volt magyar.'],['Budapest lakossága negyven év alatt több mint háromszorosára nőtt.',true,'1910-ben 880 ezer fő volt.'],['A hitbizományi birtokot szabadon el lehetett adni.',false,'Elidegeníthetetlen volt.'],['A parasztság volt a legnépesebb társadalmi csoport.',true,'Belsőleg erősen rétegzett volt.'],['A millenniumot a kiegyezés emlékére rendezték.',false,'A honfoglalás ezeréves évfordulójára.'],['A Zeneakadémiát Liszt Ferenc alapította meg.',true,'1875-ben.']]},
 
  d_kitolt1:{t:'Lyukas szöveg: önkényuralom',g:'Egészítsd ki a mondatokat',type:'cloze',items:[
-  {t:'Az önkényuralom belügyminiszteréről, Alexander [[Bachról]] nevezték el a korszakot.'},{t:'Magyarország megmaradt területét [[öt]] kerületre osztották.'},{t:'Az [[úrbéri]] pátenst 1853-ban adták ki.'},{t:'1850-ben megszűnt a [[vámhatár]] Ausztria és Magyarország között.'}]},
+  {t:'Az önkényuralom belügyminiszteréről, Alexander [[Bachról]] nevezték el a korszakot.',x:['Haynauról','Schwarzenbergről','Schmerlingről']},{t:'Magyarország megmaradt területét [[öt]] kerületre osztották.',x:['három','hét','tíz']},{t:'Az [[úrbéri]] pátenst 1853-ban adták ki.',x:['februári','októberi','ősiségi']},{t:'1850-ben megszűnt a [[vámhatár]] Ausztria és Magyarország között.',x:['jegyrendszer','jobbágyrendszer','közös pénz']}]},
  d_kitolt2:{t:'Lyukas szöveg: ellenállás',g:'Egészítsd ki a mondatokat',type:'cloze',items:[
-  {t:'A [[passzív]] ellenállás vezéralakja [[Deák]] Ferenc volt.'},{t:'Az 1860-ban kiadott [[októberi]] diplomát a februári [[pátens]] módosította.'},{t:'1861-ben a [[Felirati]] Párt álláspontja győzött.'},{t:'Az 1861 és 1865 közötti átmeneti időszak neve [[provizórium]].'}]},
+  {t:'A [[passzív]] ellenállás vezéralakja [[Deák]] Ferenc volt.'},{t:'Az 1860-ban kiadott [[októberi]] diplomát a februári [[pátens]] módosította.'},{t:'1861-ben a [[Felirati]] Párt álláspontja győzött.',x:['Határozati','Függetlenségi','Szabadelvű']},{t:'Az 1861 és 1865 közötti átmeneti időszak neve [[provizórium]].',x:['kiegyezés','neoabszolutizmus','konföderáció']}]},
  d_kitolt3:{t:'Lyukas szöveg: a kiegyezés',g:'Egészítsd ki a mondatokat',type:'cloze',items:[
-  {t:'Deák Ferenc 1865-ben [[húsvéti]] cikkében tett javaslatot a megegyezésre.'},{t:'Az [[1867]]-ben megalakult kormány miniszterelnöke [[Andrássy]] Gyula lett.'},{t:'A közös minisztériumokat a [[delegációk]] ellenőrizték.'},{t:'Közös ügy volt a külügy, a [[hadügy]] és az ezeket fedező [[pénzügy]].'}]},
+  {t:'Deák Ferenc 1865-ben [[húsvéti]] cikkében tett javaslatot a megegyezésre.',x:['karácsonyi','pünkösdi','újévi']},{t:'Az [[1867]]-ben megalakult kormány miniszterelnöke [[Andrássy]] Gyula lett.'},{t:'A közös minisztériumokat a [[delegációk]] ellenőrizték.',x:['vármegyék','nádorok','helytartók']},{t:'Közös ügy volt a külügy, a [[hadügy]] és az ezeket fedező [[pénzügy]].'}]},
  d_kitolt4:{t:'Lyukas szöveg: nemzetiségek',g:'Egészítsd ki a mondatokat',type:'cloze',items:[
-  {t:'A nemzetiségi törvényt [[1868]]-ban fogadták el, előterjesztője [[Eötvös]] József volt.'},{t:'A törvény alapelve az egy [[politikai]] nemzet volt.'},{t:'A horvát országgyűlés neve [[szábor]].'},{t:'A román vezetők sérelmeiket 1892-ben [[memorandumban]] foglalták össze.'}]},
+  {t:'A nemzetiségi törvényt [[1868]]-ban fogadták el, előterjesztője [[Eötvös]] József volt.'},{t:'A törvény alapelve az egy [[politikai]] nemzet volt.',x:['kulturális','nyelvi','vallási']},{t:'A horvát országgyűlés neve [[szábor]].',x:['szkupstina','szejm','delegáció']},{t:'A román vezetők sérelmeiket 1892-ben [[memorandumban]] foglalták össze.',x:['pátensben','húsvéti cikkben','diplomában']}]},
  d_kitolt5:{t:'Lyukas szöveg: pártok és kormányok',g:'Egészítsd ki a mondatokat',type:'cloze',items:[
-  {t:'1875-ben megalakult a [[Szabadelvű]] Párt, vezetője [[Tisza]] Kálmán volt.'},{t:'A kormánypárti képviselők gúnyneve [[mameluk]] volt.'},{t:'A parlament munkájának akadályozását [[obstrukciónak]] nevezzük.'},{t:'A polgári házasságot [[Wekerle]] Sándor kormánya vezette be.'}]},
+  {t:'1875-ben megalakult a [[Szabadelvű]] Párt, vezetője [[Tisza]] Kálmán volt.'},{t:'A kormánypárti képviselők gúnyneve [[mameluk]] volt.',x:['huszár','kubikos','dzsentri']},{t:'A parlament munkájának akadályozását [[obstrukciónak]] nevezzük.',x:['koalíciónak','delegációnak','emancipációnak']},{t:'A polgári házasságot [[Wekerle]] Sándor kormánya vezette be.',x:['Tisza','Deák','Károlyi']}]},
  d_kitolt6:{t:'Lyukas szöveg: gazdaság',g:'Egészítsd ki a mondatokat',type:'cloze',items:[
-  {t:'A vasutak államosítása [[Baross]] Gábor nevéhez fűződik.'},{t:'1892-ben bevezették az aranyalapú [[koronát]].'},{t:'A magyar tengeri kikötő [[Fiume]] volt.'},{t:'A szőlőket a [[filoxéra]] pusztította el, a gátakat a [[kubikosok]] építették.'}]},
+  {t:'A vasutak államosítása [[Baross]] Gábor nevéhez fűződik.',x:['Bethlen','Andrássy','Kandó']},{t:'1892-ben bevezették az aranyalapú [[koronát]].',x:['pengőt','forintot','tallért']},{t:'A magyar tengeri kikötő [[Fiume]] volt.',x:['Trieszt','Velence','Konstanca']},{t:'A szőlőket a [[filoxéra]] pusztította el, a gátakat a [[kubikosok]] építették.'}]},
  d_kitolt7:{t:'Lyukas szöveg: társadalom és Budapest',g:'Egészítsd ki a mondatokat',type:'cloze',items:[
-  {t:'Budapest [[1873]]-ban jött létre Pest, Buda és [[Óbuda]] egyesítésével.'},{t:'A birtokát vesztett, hivatalt vállaló nemességet [[dzsentrinek]] nevezzük.'},{t:'A kivándorlás fő célpontja az Amerikai [[Egyesült]] Államok volt.'},{t:'A honfoglalás ezredik évfordulóját, a [[millenniumot]] 1896-ban ünnepelték.'}]},
+  {t:'Budapest [[1873]]-ban jött létre Pest, Buda és [[Óbuda]] egyesítésével.'},{t:'A birtokát vesztett, hivatalt vállaló nemességet [[dzsentrinek]] nevezzük.',x:['polgárságnak','arisztokráciának','proletariátusnak']},{t:'A kivándorlás fő célpontja az Amerikai [[Egyesült]] Államok volt.',x:['Konföderációs','Szövetségi','Független']},{t:'A honfoglalás ezredik évfordulóját, a [[millenniumot]] 1896-ban ünnepelték.',x:['kiegyezést','világkiállítást','centenáriumot']}]},
 
  d_csop1:{t:'Haladás vagy elnyomás?',g:'Az önkényuralom intézkedései',type:'sort',cats:['Modernizáció','Elnyomás'],items:[
   ['Osztrák polgári törvénykönyv bevezetése',0],['Az érettségi vizsga bevezetése',0],['A vámhatár eltörlése',0],['A jobbágyfelszabadítás végrehajtása',0],['A vármegyei önkormányzat eltörlése',1],['Titkosrendőrség és besúgóhálózat',1],['Kivégzések és bebörtönzések',1],['Honvédek kényszersorozása',1]]},
@@ -299,7 +299,7 @@ const LEVELS={
   K('a_50c','Mely területről vándoroltak ki a legnagyobb arányban?',['Az északkeleti megyékből','A Dunántúl középső részéről','Pest megyéből és környékéről','A Tiszántúl déli megyéiből'],'Például Abaúj-Torna, Zemplén, Sáros.'),
   K('a_50c','Melyik etnikum kivándorlási vesztesége volt a legnagyobb a felsorolás szerint?',['A szlovákoké','A magyaroké','A románoké','A németeké'],'10,1 ezrelék, a magyaroké 2,8 ezrelék.'),
   K('a_52a','Mely nép volt a legnagyobb arányban a Monarchia lakosságán belül?',['A német','A magyar','A cseh','A lengyel'],'23,4%, a magyar 19,6%.'),
-  K('a_49b','Melyik szín jelöli az 1888 és 1913 között átadott vonalakat?',['A narancssárga','A szürke','A piros','A zöld'],'A jelmagyarázat szerint.')]},
+  K('a_49b','Melyik szín jelöli az 1888 és 1913 között átadott vonalakat?',['A narancssárga','A világosszürke','A piros','A zöld'],'A jelmagyarázat szerint.')]},
  m_fogalom:{t:'Fogalomkártyák',g:'Kulcsfogalmak',type:'flash',items:[]}
 };
 const TERMS=[];LESSONS.forEach(l=>l.steps.forEach(s=>(s.terms||[]).forEach(t=>TERMS.push([t[0],t[1].charAt(0).toUpperCase()+t[1].slice(1)+'.']))));

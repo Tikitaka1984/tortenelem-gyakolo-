@@ -1,0 +1,2 @@
+/* A tools/ellenorzes.js állítja elő: a témakörök képeinek mérete MB-ban */
+window.KEPMB={"okor":3.5,"allamok":2.8,"monoteista":1.2,"kozepkor":3.8,"arpadkor":3.6,"fenykor":3.9,"iparosodas":2,"reformkor":1.1,"szabadsagharc":2,"nemzetallamok":3.5,"dualizmus":3.6,"nagyhaboru":7.2,"kethaboru":4.9,"horthykor":4.5,"vilaghaboru2":13.8,"hideghaboru":5.1,"szovjetizalas":2.3,"forradalom56":1.5,"kadarkor":1.8,"ketpolus":2.7,"rendszervaltas":1.9,"globalis":2.2,"magyar21":2.3,"magyarsag":1.6};
