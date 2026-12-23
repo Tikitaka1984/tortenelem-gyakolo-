@@ -441,7 +441,7 @@ const [t,k,im,po]=EVF[g],sz='<span class="sz">'+g+'</span>';
       :'<div class="ev off" style="--k:'+k+'" aria-disabled="true">'+sz+'<span class="le"><h3>'+g+'. évfolyam</h3><span>Feltöltés alatt</span></span></div>'}).join('');
   h+='</div>';
   if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)){h+='<section class="card ins"><h3>Telepítés a telefonra</h3><p>Az oldal appként is használható. A leckék és a feladatok internet nélkül is megnyílnak; a képeket és a térképeket témakörönként töltheted le előre. Androidon: böngészőmenü → „Telepítés” vagy „Hozzáadás a kezdőképernyőhöz”. iPhone-on (Safari): Megosztás → „Főképernyőhöz adás”.</p>'+(DEFER?'<div class="row"><button class="btn primary" id="inst" type="button">Telepítés most</button></div>':'')+'</section>'}
-  h+='<div class="back"><button class="btn" id="tn" type="button">Tanároknak: házi feladat kiadása és ellenőrzése</button></div>';
+  h+='<div class="back"><button class="btn" id="tn" type="button">Tanári felület'+(TANARI_KESZ?'':' (fejlesztés alatt)')+'</button></div>';
   app.innerHTML=h;$('#tn').onclick=teacher;const fo=$('#fo');if(fo)fo.onclick=()=>{setCourse(last);GR=null;home()};const hz=$('#hz');if(hz)hz.onclick=hwPage;const ib=$('#inst');if(ib)ib.onclick=()=>{DEFER.prompt();DEFER=null;landing()};
   app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{GR=+b.dataset.g;const cs=byG(GR);if(cs.length===1){setCourse(cs[0]);home()}else picker()});
   top();window.scrollTo(0,0);
@@ -544,8 +544,12 @@ function hwPage(){
   top();window.scrollTo(0,0);
 }
 /* ---- tanári felület: link összeállítása, beküldött eredmény ellenőrzése ---- */
+const TANARI_KESZ=false;/* true: a tanári felület ismét használható */
 function teacher(){
   go({v:'tanar'});keyH=null;C=null;szin();
+  if(!TANARI_KESZ){
+    app.innerHTML='<div class="back"><button class="vissza" id="ny" type="button">'+VI+'Nyitóoldal</button></div><div class="hero"><h1>Tanári felület</h1></div><section class="card"><h2>Fejlesztés alatt</h2><p style="margin:10px 0 0">Itt lehet majd házi feladatot összeállítani, és ellenőrizni a tanulók eredményeit.</p></section>';
+    $('#ny').onclick=()=>up({v:'nyito'},landing);top();window.scrollTo(0,0);return}
   let h='<div class="hero"><h1>Tanári felület</h1><p>Állíts össze házi feladatot tetszőleges témakörök leckéiből, és ellenőrizd a beküldött eredményeket. Semmilyen adat nem hagyja el ezt az eszközt.</p></div><h2>1. Házi feladat linkje</h2>';
   h+=[9,10,11,12].map(g=>{const cs=COURSES.filter(c=>(c.grades||[c.grade||9])[0]===g);return cs.length?'<details class="card"><summary>'+g+'. évfolyam</summary>'+cs.map(c=>'<h3 style="margin-top:16px">'+esc(c.title)+'</h3>'+c.lessons.map(l=>'<label class="chk"><input type="checkbox" value="'+l.id+'"><span>'+esc(l.t)+'</span></label>').join('')).join('')+'</details>':''}).join('');
   h+='<div class="row"><button class="btn primary" id="lk" type="button" disabled>Link másolása</button><span class="small muted" id="db" style="align-self:center">Még nincs kijelölt lecke.</span></div><div id="lm" role="status"></div>'+

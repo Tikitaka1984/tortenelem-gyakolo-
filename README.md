@@ -18,7 +18,7 @@ A „További gyakorlás” alatt elérhető feladattípusok: kvíz, forráselem
 
 ## Házi feladat
 
-- A nyitóoldal alján, a **Tanároknak** gombbal (vagy a `?tanar=1` címen) állítható össze a link. Több témakör leckéi is kijelölhetők, például `?lecke=e1,r1`. Egy teljes témakör címe: `?kurzus=reformkor`.
+- A tanári felület **fejlesztés alatt** áll, ezért jelenleg nem használható; az `index.html` `TANARI_KESZ` kapcsolójával (`true`) nyitható meg újra. Addig a link kézzel írható meg: több témakör leckéi is kijelölhetők, például `?lecke=e1,r1`. Egy teljes témakör címe: `?kurzus=reformkor`.
 - A tanuló leckénként elvégzi a gyors gyakorlást, majd az egysoros eredményt a Google Tanterembe illeszti. Az esszé és a további feladatok nem számítanak bele.
 - A kód a szöveg utólagos átírását jelzi. Az önálló munkát nem bizonyítja, és mivel a program nyilvános, hozzáértő személy előállíthatja.
 - Az eredmények csak a tanuló eszközén tárolódnak.
