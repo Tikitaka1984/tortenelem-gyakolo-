@@ -215,7 +215,7 @@ blockquote cite{display:block;font-style:normal;font-size:.85rem;color:var(--mut
 .chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer}
 .chk input{flex:0 0 22px;width:22px;height:22px;margin:2px 0 0;accent-color:var(--ac)}
 .txt{white-space:pre-wrap;overflow-wrap:anywhere}
-details.card summary{cursor:pointer;font-weight:700;color:var(--head)}
+details.card ul{margin:10px 0 0;padding-left:20px}details.card summary{cursor:pointer;font-weight:700;color:var(--head)}
 
 /* fogalomkártya, eredmény */
 .fc{display:block;width:100%;min-height:220px;padding:28px 22px;text-align:center;
@@ -316,7 +316,7 @@ function show(s){
   else if(s.v==='lecke')openLesson(s.l,s.step||0);
   else if(s.v==='ell'){LS={L:LESSONS.find(l=>l.id===s.l),step:0};lsCheck()}
   else if(s.v==='palya'&&LEVELS[s.p])openLevel(s.p,s.l||null);
-  else if(s.v==='zaro')finalQuiz();
+  else if(s.v==='gyors')quick(s.l||null);
   else if(s.v==='hazi')hwPage();
   else if(s.v==='tanar')teacher();
   else landing();
@@ -332,6 +332,8 @@ COURSES.forEach(c=>c.lessons.forEach(l=>{const p=window.ESSZE&&window.ESSZE[l.id
   c.levels['essze_'+l.id]={t:'Írásbeli kifejtés (esszé)',g:'Vázlat, szövegalkotás, önértékelés',type:'essay',q:p,L:l,items:[]};
   l.practice=l.practice.concat(['essze_'+l.id])}));
 const ALL={};COURSES.forEach(c=>c.lessons.forEach(l=>ALL[l.id]={c,l}));
+/* a lecke saját fogalmai kártyákként; ha a leckének kevés van, a témakör teljes kártyakészlete marad */
+COURSES.forEach(c=>c.lessons.forEach(l=>{const t=l.steps.flatMap(x=>x.terms||[]);if(t.length)c.levels['fog_'+l.id]={t:'Fogalmak',g:l.t,type:'flash',items:t}}));
 function setCourse(c){C=c;LESSONS=c.lessons;LEVELS=c.levels;IDO=c.ido;TERMS=c.terms;PERIOD=c.period}
 const QP=new URLSearchParams(location.search);
 const hwRaw=(QP.get('lecke')||'').split(',').filter(Boolean);
@@ -346,31 +348,33 @@ $('#home').addEventListener('click',()=>{if(G)G.live=false;up({v:'nyito'},landin
 function inGrade(c,g){return (c.grades||[c.grade||9]).includes(g)}
 function fogId(){return Object.keys(LEVELS).find(k=>LEVELS[k].type==='flash')}
 /* a fogalomkártya pályakulcsa több témakörben azonos, ezért az eredményét témakörönként tároljuk */
-function resId(id){return LEVELS[id]&&LEVELS[id].type==='flash'&&C.id!=='monoteista'?'fogalom-'+C.id:id}
-function lessonStars(l){return Math.max(S.stars['lecke-'+l.id]||0,0)}
+function resId(id){return id.indexOf('fog_')===0?id:LEVELS[id]&&LEVELS[id].type==='flash'&&C.id!=='monoteista'?'fogalom-'+C.id:id}
+function lessonStars(l){return Math.max(S.stars['lecke-'+l.id]||0,S.stars['gyors-'+l.id]||0)}
 let DEFER=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFER=e;if(!C&&$('.land'))landing()});
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 function landing(){
   go({v:'nyito'});keyH=null;C=null;
   const byG=g=>COURSES.filter(c=>inGrade(c,g));
-  let h='<img class="nb" src="img/nyito.webp" alt=""><div class="hero land"><div class="by">Takács Tamás</div><h1>Történelem</h1><p>Tananyag és gyakorló feladatok évfolyamonként. Válaszd ki az évfolyamodat.</p></div>'+(HW.length?'<div class="hw"><b>Házi feladatod van:</b> '+HW.length+' kijelölt lecke.<div class="row"><button class="btn primary" id="hz" type="button">Házi feladat megnyitása</button></div></div>':'')+'<div class="grid2">';
+  let h='<img class="nb" src="img/nyito.webp" alt=""><div class="hero land"><div class="by">Takács Tamás</div><h1>Történelem</h1><p>Gyors ismétlés dolgozat előtt. Válaszd ki az évfolyamodat.</p></div>'+(HW.length?'<div class="hw"><b>Házi feladatod van:</b> '+HW.length+' kijelölt lecke.<div class="row"><button class="btn primary" id="hz" type="button">Házi feladat megnyitása</button></div></div>':'')+'<div class="grid2">';
   h+=[9,10,11,12].map(g=>{const cs=byG(g),n=cs.reduce((a,c)=>a+c.lessons.length,0);
     return cs.length?'<button class="fd on" data-g="'+g+'" type="button"><span class="ico">📂</span><h3>'+g+'. évfolyam</h3><span class="mono">'+cs.length+' témakör · '+n+' lecke</span><span class="op">Megnyitás →</span></button>'
       :'<div class="fd off" aria-disabled="true"><span class="ico">📁</span><h3>'+g+'. évfolyam</h3><span class="soon">Feltöltés alatt</span></div>'}).join('');
   h+='</div>';
+  const last=COURSES.find(c=>c.id===S.last);if(last)h+='<section class="card lcard"><span class="mono">Legutóbb ezt gyakoroltad</span><h3 style="margin-top:4px">'+esc(last.title)+'</h3><div class="row"><button class="btn primary" id="fo" type="button">Folytatás</button></div></section>';
   if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)){h+='<section class="card ins"><h3>Telepítés a telefonra</h3><p>Az oldal appként is használható. A leckék és a feladatok internet nélkül is megnyílnak; a képeket és a térképeket témakörönként töltheted le előre. Androidon: böngészőmenü → „Telepítés” vagy „Hozzáadás a kezdőképernyőhöz”. iPhone-on (Safari): Megosztás → „Főképernyőhöz adás”.</p>'+(DEFER?'<div class="row"><button class="btn primary" id="inst" type="button">Telepítés most</button></div>':'')+'</section>'}
   h+='<div class="back"><button class="btn" id="tn" type="button">Tanároknak: házi feladat kiadása és ellenőrzése</button></div>';
-  app.innerHTML=h;$('#tn').onclick=teacher;const hz=$('#hz');if(hz)hz.onclick=hwPage;const ib=$('#inst');if(ib)ib.onclick=()=>{DEFER.prompt();DEFER=null;landing()};
+  app.innerHTML=h;$('#tn').onclick=teacher;const fo=$('#fo');if(fo)fo.onclick=()=>{setCourse(last);GR=null;home()};const hz=$('#hz');if(hz)hz.onclick=hwPage;const ib=$('#inst');if(ib)ib.onclick=()=>{DEFER.prompt();DEFER=null;landing()};
   app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{GR=+b.dataset.g;const cs=byG(GR);if(cs.length===1){setCourse(cs[0]);home()}else picker()});
   top();window.scrollTo(0,0);
 }
 function picker(){
   go({v:'evf',g:GR});keyH=null;C=null;
-  let h='<div class="hero"><span class="tag">'+GR+'. évfolyam</span><h1>Válassz témakört</h1><p>Minden témakörben leckék, gyakorló feladatok és záró kvíz várnak. Az eredményeid csak ezen az eszközön tárolódnak.</p></div>';
-  h+=COURSES.filter(c=>inGrade(c,GR)).map(c=>'<section class="card lcard"><h3>'+esc(c.title)+'</h3><div class="muted small">'+esc(c.sub)+' · '+c.lessons.length+' lecke</div><div class="row"><button class="btn primary" data-c="'+c.id+'" type="button">Megnyitás</button></div></section>').join('')+'<div class="back"><button class="btn" id="ev" type="button">← Évfolyamok</button></div>';
+  let h='<div class="hero"><span class="tag">'+GR+'. évfolyam</span><h1>Válassz témakört</h1><p>Kevés az időd? Az 5 perces ismétlés az egész témakörből kérdez.</p></div>';
+  h+=COURSES.filter(c=>inGrade(c,GR)).map(c=>'<section class="card lcard"><h3>'+esc(c.title)+'</h3><div class="muted small">'+esc(c.sub)+' · '+c.lessons.length+' lecke</div><div class="row"><button class="btn primary" data-gy="'+c.id+'" type="button">Dolgozat előtt – 5 perc</button><button class="btn" data-c="'+c.id+'" type="button">Leckék</button></div></section>').join('')+'<div class="back"><button class="btn" id="ev" type="button">← Évfolyamok</button></div>';
   app.innerHTML=h;$('#ev').onclick=()=>up({v:'nyito'},landing);
   app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{setCourse(COURSES.find(c=>c.id===b.dataset.c));home()});
+  app.querySelectorAll('[data-gy]').forEach(b=>b.onclick=()=>{setCourse(COURSES.find(c=>c.id===b.dataset.gy));quick(null)});
   top();window.scrollTo(0,0);
 }
 function home(){
@@ -379,18 +383,19 @@ function home(){
   if(!GR||!inGrade(C,GR))GR=(C.grades||[C.grade||9])[0];
   go({v:'tema',g:GR,c:C.id});
   const multi=COURSES.filter(c=>inGrade(c,GR)).length>1;
+  if(S.last!==C.id){S.last=C.id;save()}
   let list=LESSONS;
-  let h='<div class="hero"><h1>'+esc(PERIOD.title)+'</h1><p>'+esc(PERIOD.sub)+'. Válassz leckét: tanuld meg, majd gyakorolj. Az eredményeid csak ezen az eszközön tárolódnak.</p></div>';
+  let h='<div class="hero"><h1>'+esc(PERIOD.title)+'</h1><p>'+esc(PERIOD.sub)+'</p></div>'+gyorsCard('Az egész témakör átismétlése: rövid összefoglaló, majd 10 vegyes kérdés.');
 const hwHere=HW.filter(id=>ALL[id].c===C);if(hwHere.length)h+='<div class="hw"><b>Házi feladat ebből a témakörből:</b> '+hwHere.map(id=>esc(ALL[id].l.t)).join('; ')+'.</div>';
   h+='<div class="grid2">'+list.map((l,i)=>{
-    const hw=HW.includes(l.id),np=l.practice.length;
-    return '<button class="lc" data-h="'+l.id+'" type="button"'+(hw?' style="border-color:var(--gold);border-width:2px"':'')+'><div class="cv" style="--h:'+(200+i*70)+'">'+(l.cover?'<img src="'+l.cover+'" alt="">':'')+'<b>'+(i+1)+'</b></div><div class="tx"><h3>'+esc(l.t)+'</h3><span class="mono">'+l.steps.length+' rész · '+np+' pálya'+(hw?' · házi feladat':'')+'</span><div class="go">'+starsHTML(S.stars['lecke-'+l.id]||0)+'<span class="arrow">→</span></div></div></button>';
+    const hw=HW.includes(l.id),np=(l.steps.flatMap(x=>x.terms||[])).length;
+    return '<button class="lc" data-h="'+l.id+'" type="button"'+(hw?' style="border-color:var(--gold);border-width:2px"':'')+'><div class="cv" style="--h:'+(200+i*70)+'">'+(l.cover?'<img src="'+l.cover+'" alt="">':'')+'<b>'+(i+1)+'</b></div><div class="tx"><h3>'+esc(l.t)+'</h3><span class="mono">'+l.sum.length+' lényeges pont · '+np+' fogalom'+(hw?' · házi feladat':'')+'</span><div class="go">'+starsHTML(lessonStars(l))+'<span class="arrow">→</span></div></div></button>';
   }).join('')+'</div>';
-  h+='<section class="card"><h3>Az egész témakörhöz</h3><div class="row"><button class="btn" data-lv="'+fogId()+'" type="button">Fogalomkártyák</button><button class="btn" data-z="1" type="button">Záró kvíz (12 kérdés)</button></div></section>'+offlineHTML()+'<div class="back"><button class="btn" id="cs" type="button">← '+(multi?'Témakörök':'Évfolyamok')+'</button></div>';
+  h+='<section class="card"><h3>Fogalmak az egész témakörből</h3><div class="row"><button class="btn" data-lv="'+fogId()+'" type="button">Fogalomkártyák ('+TERMS.length+')</button></div></section>'+offlineHTML()+'<div class="back"><button class="btn" id="cs" type="button">← '+(multi?'Témakörök':'Évfolyamok')+'</button></div>';
   app.innerHTML=h;
   app.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>practiceMenu(b.dataset.h));
   app.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>openLevel(b.dataset.lv,null));
-  const z=app.querySelector('[data-z]');z.onclick=()=>finalQuiz();const cs=$('#cs');if(cs)cs.onclick=()=>multi?up({v:'evf',g:GR},picker):up({v:'nyito'},landing);offlineInit();
+  $('#gy').onclick=()=>quick(null);const cs=$('#cs');if(cs)cs.onclick=()=>multi?up({v:'evf',g:GR},picker):up({v:'nyito'},landing);offlineInit();
   top();window.scrollTo(0,0);
 }
 
@@ -403,7 +408,7 @@ function openLesson(id,step){
 function renderLesson(){
   const L=LS.L,n=L.steps.length,st=L.steps[LS.step];
   keyH=e=>{if(e.key==='ArrowRight')lsGo(1);if(e.key==='ArrowLeft')lsGo(-1)};
-  let h='<div class="back"><button class="btn" id="bk" type="button">← Gyakorlás menü</button></div><div class="hero"><span class="tag">'+(LESSONS.indexOf(L)+1)+'. lecke · '+esc(L.per)+'</span><h2 style="margin-top:8px">'+esc(L.t)+'</h2></div>'+
+  let h='<div class="back"><button class="btn" id="bk" type="button">← Lecke oldala</button></div><div class="hero"><span class="tag">'+(LESSONS.indexOf(L)+1)+'. lecke · '+esc(L.per)+'</span><h2 style="margin-top:8px">'+esc(L.t)+'</h2></div>'+
    '<div class="pmeta"><span>'+(LS.step+1)+'. rész / '+n+'</span><span>a végén: gyors ellenőrzés</span></div><div class="pbar"><span style="width:'+((LS.step+1)/(n+1)*100)+'%"></span></div>';
   if(LS.step===0)h+='<div class="goals"><h3>Ebben a leckében megtanulod</h3><ul>'+L.goals.map(g=>'<li>'+g+'</li>').join('')+'</ul></div>';
   h+='<article class="card lscard"><h3>'+esc(st.h)+'</h3>'+(st.imgs||[]).map(im=>'<figure class="limg"><a href="'+im.src+'" target="_blank" rel="noopener"><img src="'+im.src+'" alt="'+esc(im.cap||'')+'" loading="lazy"></a>'+(im.cap?'<figcaption>'+esc(im.cap)+' (koppintásra nagyítható)</figcaption>':'')+'</figure>').join('')+st.html+(st.terms?'<div class="terms">'+st.terms.map(t=>'<div class="term"><b>'+esc(t[0])+':</b> '+esc(t[1])+'</div>').join('')+'</div>':'')+'</article>'+
@@ -427,44 +432,34 @@ function lsFinish(L){
   const acc=G.total?G.ok/G.total:1,st=acc>=.85?3:acc>=.6?2:1;
   S.stars['lecke-'+L.id]=Math.max(S.stars['lecke-'+L.id]||0,st);
   record('lecke-'+L.id);const xp=10+G.xp;S.best['lecke-'+L.id]=Math.max(S.best['lecke-'+L.id]||0,xp);save();
-  const pr=L.practice.map(id=>'<button class="btn" data-p="'+id+'" type="button">'+esc(LEVELS[id].t)+'</button>').join('');
   app.innerHTML='<div class="result">'+starsHTML(st)+'<h2>Lecke kész!</h2><p>Elsőre helyes: <span class="big">'+G.ok+' / '+G.total+'</span> · pont: <span class="big">'+xp+'</span></p>'+
    '<div class="fact"><h3>Ezt jegyezd meg</h3><ul>'+L.sum.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'+
-   '<h3>Gyakorolj tovább</h3>'+(HW.includes(L.id)?'<p class="small muted">A házi feladathoz a gyakorlópályákat is végezd el, mert az eredménybe azok is beleszámítanak.</p>':'')+'<div class="row" style="justify-content:center">'+pr+'</div>'+
-   '<div class="row" style="justify-content:center;margin-top:16px"><button class="btn" id="cp" type="button">Eredmény másolása (házi feladathoz)</button><button class="btn" id="hm" type="button">Főoldal</button></div><div id="cpm" class="small muted" role="status"></div></div>';
-  app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>openLevel(b.dataset.p,L.id));
-  $('#hm').onclick=home;$('#cp').onclick=()=>copyResult([L.id]);window.scrollTo(0,0);
+   '<div class="row" style="justify-content:center"><button class="btn primary" id="gy" type="button">Gyors gyakorlás (10 kérdés)</button><button class="btn" id="hm" type="button">Lecke oldala</button></div></div>';
+  $('#gy').onclick=()=>quick(L.id,true);$('#hm').onclick=()=>toMenu(L.id);window.scrollTo(0,0);
 }
 /* ---- eredmények, házi feladat ---- */
 function record(rid){const o=S.res[rid]||{n:0,ok:0,t:0};o.n++;if(!o.t||G.ok/Math.max(1,G.total)>=o.ok/o.t){o.ok=G.ok;o.t=G.total}S.res[rid]=o}
-function resKey(c,id){return c.levels[id].type==='flash'&&c.id!=='monoteista'?'fogalom-'+c.id:id}
-function lessonStat(id){
-  const {c,l}=ALL[id],lv=l.practice.filter(p=>c.levels[p].type!=='essay'),done=lv.map(p=>S.res[resKey(c,p)]).filter(Boolean);
-  const ok=done.reduce((a,r)=>a+r.ok,0),t=done.reduce((a,r)=>a+r.t,0),e=S.essze[id];
-  return {ch:S.res['lecke-'+id]||null,all:lv.length,done:done.length,pct:t?Math.round(ok/t*100):null,tries:done.reduce((a,r)=>a+r.n,0),essze:e&&e.done?words(e.txt):0};
-}
-function statText(id){const s=lessonStat(id);
-  return 'gyors ellenőrzés: '+(s.ch?s.ch.ok+'/'+s.ch.t+' ('+s.ch.n+' próbálkozás)':'nincs kész')+' · gyakorlópályák: '+s.done+'/'+s.all+' kész'+(s.pct===null?'':', elsőre helyes '+s.pct+'%')+' · esszé: '+(s.essze?'kész ('+s.essze+' szó)':'nincs kész')}
+function statText(id){const x=S.res['gyors-'+id];return x?x.ok+'/'+x.t+(x.n>1?' ('+x.n+' próbálkozás)':''):'még nincs kész'}
 function words(t){return (String(t||'').trim().match(/\S+/g)||[]).length}
 /* ellenőrző kód: a kimásolt szöveg utólagos átírását jelzi (nem titkosítás) */
 function code(t){t=t.replace(/\s+/g,' ').trim()+'|tort-gyakorlo';let a=0xdeadbeef,b=0x41c6ce57;
   for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
   a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);
   const h=((b>>>0).toString(36)+(a>>>0).toString(36)).toUpperCase().padStart(10,'0').slice(-10);return h.slice(0,5)+'-'+h.slice(5)}
-const CODE='Ellenőrző kód:';
+const CODE='Ellenőrző kód:',KOD=' – kód:';/* az első jelölés a korábbi, hosszabb eredményszövegé */
 function copyText(t,box){const done=ok=>{box.innerHTML='<div class="fact"><b>'+(ok?'Kimásolva. Illeszd be a Google Tanterembe:':'Jelöld ki és másold ki ezt a szöveget:')+'</b><div class="txt small" style="margin-top:8px">'+esc(t)+'</div></div>'};
   if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>done(true),()=>done(false));else done(false)}
 function copyResult(ids){
   const name=(S.name||prompt('Add meg a neved az eredmény szövegéhez (csak a vágólapra kerül, nem küldjük el sehova):','')||'').trim();
   S.name=name;save();
-  const t=(name||'Név nélkül')+' – Történelem házi feladat\n'+ids.map(id=>'• '+ALL[id].l.t+' – '+statText(id)).join('\n')+'\nKelt: '+new Date().toLocaleString('hu-HU',{dateStyle:'medium',timeStyle:'short'});
-  copyText(t+'\n'+CODE+' '+code(t),$('#cpm'));
+  const t=(name||'Név nélkül')+' – '+ids.map(id=>ALL[id].l.t+': '+statText(id)).join('; ')+' – '+new Date().toLocaleDateString('hu-HU');
+  copyText(t+KOD+' '+code(t),$('#cpm'));
 }
 function hwPage(){
   go({v:'hazi'});keyH=null;C=null;
-  let h='<div class="hero"><h1>Házi feladat</h1><p>'+(HW.length?'A tanárod az alábbi leckéket jelölte ki. Leckénként végezd el a gyors ellenőrzést és a gyakorlópályákat, majd másold ki az eredményed.':'Nincs kijelölt lecke.')+'</p></div>';
+  let h='<div class="hero"><h1>Házi feladat</h1><p>'+(HW.length?'A tanárod az alábbi leckéket jelölte ki. Minden leckénél végezd el a gyors gyakorlást (10 kérdés), majd másold ki az eredményed.':'Nincs kijelölt lecke.')+'</p></div>';
   if(hwBad.length)h+='<div class="fb bad">A link ismeretlen leckeazonosítót is tartalmaz: '+esc(hwBad.join(', '))+'. Jelezd a tanárodnak!</div>';
-  h+=HW.map(id=>{const {c,l}=ALL[id];return '<section class="card lcard"><span class="mono">'+esc(c.title)+'</span><h3 style="margin-top:4px">'+esc(l.t)+'</h3><p class="small muted" style="margin-top:8px">'+statText(id)+'</p><div class="row"><button class="btn primary" data-hw="'+id+'" type="button">Lecke megnyitása</button></div></section>'}).join('');
+  h+=HW.map(id=>{const {c,l}=ALL[id];return '<section class="card lcard"><span class="mono">'+esc(c.title)+'</span><h3 style="margin-top:4px">'+esc(l.t)+'</h3><p class="small muted" style="margin-top:8px">Gyors gyakorlás: '+statText(id)+'</p><div class="row"><button class="btn primary" data-hw="'+id+'" type="button">Lecke megnyitása</button></div></section>'}).join('');
   if(HW.length)h+='<div class="row"><button class="btn primary" id="cp" type="button">Eredmény másolása</button><button class="btn" id="nv" type="button">Név módosítása'+(S.name?' ('+esc(S.name)+')':'')+'</button></div><div id="cpm" role="status"></div>';
   h+='<div class="back"><button class="btn" id="ny" type="button">Nyitóoldal</button></div>';
   app.innerHTML=h;$('#ny').onclick=()=>up({v:'nyito'},landing);
@@ -483,8 +478,8 @@ function teacher(){
   app.innerHTML=h;const pick=()=>[...app.querySelectorAll('.chk input:checked')].map(x=>x.value);
   app.querySelectorAll('.chk input').forEach(x=>x.onchange=()=>{const n=pick().length;$('#lk').disabled=!n;$('#db').textContent=n?n+' lecke kijelölve.':'Még nincs kijelölt lecke.'});
   $('#lk').onclick=()=>{const u=location.origin+location.pathname+'?lecke='+pick().join(',');const f=ok=>{$('#lm').innerHTML='<div class="fact"><b>'+(ok?'Kimásolva:':'Másold ki:')+'</b><div class="txt small">'+esc(u)+'</div></div>'};if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>f(true),()=>f(false));else f(false)};
-  $('#el').onclick=()=>{const t=$('#ta').value,i=t.lastIndexOf(CODE),m=$('#em');if(i<0){m.className='fb bad';m.textContent='A szövegben nincs ellenőrző kód.';return}
-    const ok=code(t.slice(0,i))===t.slice(i+CODE.length).trim().split(/\s/)[0];m.className='fb '+(ok?'ok':'bad');m.textContent=ok?'A kód egyezik: a szöveget nem írták át a kimásolás óta.':'A kód nem egyezik: a szöveg megváltozott, vagy hiányosan másolták be.'};
+  $('#el').onclick=()=>{const t=$('#ta').value,m=$('#em'),J=t.includes(CODE)?CODE:KOD,i=t.lastIndexOf(J);if(i<0){m.className='fb bad';m.textContent='A szövegben nincs ellenőrző kód.';return}
+    const ok=code(t.slice(0,i))===t.slice(i+J.length).trim().split(/\s/)[0];m.className='fb '+(ok?'ok':'bad');m.textContent=ok?'A kód egyezik: a szöveget nem írták át a kimásolás óta.':'A kód nem egyezik: a szöveg megváltozott, vagy hiányosan másolták be.'};
   $('#ny').onclick=()=>up({v:'nyito'},landing);top();window.scrollTo(0,0);
 }
 /* ---- képek letöltése internet nélküli használatra ---- */
@@ -505,19 +500,21 @@ async function offlineInit(){
 const ICON={quiz:'❓',order:'⏳',flash:'🗂️',map:'🗺️',pair:'🔗',tf:'✅',cloze:'✍️',sort:'🧩',essay:'📝'};
 function practiceMenu(id){
   go({v:'menu',g:GR,c:C.id,l:id});keyH=null;const L=LESSONS.find(l=>l.id===id),i=LESSONS.indexOf(L);
-  const routes=L.practice.concat([fogId()]).map(p=>{const lv=LEVELS[p],n=lv.items.length,ic=lv.type==='map'?ICON.map:ICON[lv.type]||'❓';
-    return '<button class="route" data-p="'+p+'" type="button"><span class="ic">'+ic+'</span><span class="tt"><b>'+esc(lv.t)+'</b><span class="mono">'+(lv.type==='essay'?'8–12 mondat · önértékelés · 20 pont':n+' állomás · ≈'+Math.max(2,Math.round(n*0.5))+' perc · '+(lv.type==='order'?50:n*(lv.type==='flash'?3:10))+' pont')+'</span></span>'+starsHTML(S.stars[resId(p)]||0)+'</button>'}).join('');
-  app.innerHTML='<div class="back"><button class="btn" id="hm" type="button">← '+(CUR.prev==='hazi||||'?'Házi feladat':'Leckék')+'</button></div><span class="tag">'+(i+1)+'. lecke · '+esc(L.per)+'</span><h1 style="margin-top:8px">'+esc(L.t)+'</h1>'+
-   '<div class="hubcv" style="--h:'+(200+i*70)+'">'+(L.cover?'<img src="'+L.cover+'" alt="">':'')+'</div>'+
-   '<div class="goals"><h3>Ebben a leckében megtanulod</h3><ul>'+L.goals.map(g=>'<li>'+g+'</li>').join('')+'</ul></div>'+
-   '<button class="btn primary" id="lr" type="button" style="width:100%;font-size:1.05rem">'+(S.learn[L.id]?'Tananyag újra':'Tananyag indítása')+' →</button>'+
-   '<h2 style="margin:22px 0 4px">Pálya választása</h2><div class="mono">'+L.practice.length+' pálya + fogalomkártyák</div>'+routes;
+  const fog=C.levels['fog_'+id]?'fog_'+id:fogId();
+  const routes=L.practice.map(p=>{const lv=LEVELS[p],n=lv.items.length,ic=ICON[lv.type]||'❓';
+    return '<button class="route" data-p="'+p+'" type="button"><span class="ic">'+ic+'</span><span class="tt"><b>'+esc(lv.t)+'</b><span class="mono">'+(lv.type==='essay'?'választható · 8–12 mondat':n+' feladat · ≈'+Math.max(2,Math.round(n*0.5))+' perc')+'</span></span>'+starsHTML(S.stars[resId(p)]||0)+'</button>'}).join('');
+  app.innerHTML='<div class="back"><button class="btn" id="hm" type="button">← '+(CUR.prev==='hazi||||'?'Házi feladat':'Leckék')+'</button></div><span class="tag">'+(i+1)+'. lecke · '+esc(L.per)+'</span><h1 style="margin-top:8px;font-size:1.9rem">'+esc(L.t)+'</h1>'+
+   '<button class="btn primary" id="gy" type="button" style="width:100%;margin-top:14px;font-size:1.05rem">Gyors gyakorlás – 10 kérdés, kb. 5 perc</button>'+
+   '<div class="goals"><h3>A lényeg</h3><ul>'+L.sum.map(g=>'<li>'+g+'</li>').join('')+'</ul></div>'+
+   '<div class="row"><button class="btn" data-p="'+fog+'" type="button">Fogalmak ('+LEVELS[fog].items.length+')</button><button class="btn" id="lr" type="button">Teljes tananyag</button></div>'+
+   '<details class="card" id="tv"'+(CUR.nyit?' open':'')+'><summary>További gyakorlás ('+L.practice.length+' feladatsor)</summary>'+routes+'</details>';
+  $('#gy').onclick=()=>quick(id,true);$('#tv').ontoggle=e=>{if(CUR.v==='menu'){CUR.nyit=e.target.open;history.replaceState(CUR,'')}};
   app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>openLevel(b.dataset.p,id));$('#hm').onclick=()=>CUR.prev==='hazi||||'?history.back():toHome();$('#lr').onclick=()=>openLesson(id);top();window.scrollTo(0,0);
 }
 function openLevel(id,lid){
   go({v:'palya',g:GR,c:C.id,l:lid||'',p:id});
   const lv=LEVELS[id];G=newG();G.live=true;G.best0=S.best[resId(id)]||0;
-  app.innerHTML='<div class="back"><button class="btn" id="bk" type="button">← '+(lid?'Gyakorlás menü':'Leckék')+'</button></div><div class="hero"><h2>'+esc(lv.t)+'</h2><p class="muted">'+esc(lv.g)+'</p></div><div id="g"></div>';
+  app.innerHTML='<div class="back"><button class="btn" id="bk" type="button">← '+(lid?'Lecke':'Leckék')+'</button></div><div class="hero"><h2>'+esc(lv.t)+'</h2><p class="muted">'+esc(lv.g)+'</p></div><div id="g"></div>';
   $('#bk').onclick=()=>{keyH=null;G.live=false;lid?toMenu(lid):toHome()};
   const fin=()=>finishLevel(id,lid);
   if(lv.type==='quiz')play($('#g'),lv.items,fin);
@@ -528,31 +525,74 @@ function openLevel(id,lid){
   else if(lv.type==='order')order($('#g'),fin,lv.items);
   else if(lv.type==='map')mapTask($('#g'),lv,fin);
   else if(lv.type==='essay')essay($('#g'),lv,id,lid);
-  else flash($('#g'),fin);
+  else flash($('#g'),fin,lv.items);
   window.scrollTo(0,0);
 }
-function finalQuiz(){
-  go({v:'zaro',g:GR,c:C.id});
-  G=newG();G.live=true;G.best0=S.best['zaro-'+C.id]||0;
-  const pool=[];LESSONS.forEach(l=>l.check.forEach(q=>pool.push(q)));C.finalPools.forEach(k=>LEVELS[k].items.forEach(q=>pool.push(q)));
-  app.innerHTML='<div class="back"><button class="btn" id="bk" type="button">← Leckék</button></div><div class="hero"><h2>Záró kvíz</h2><p class="muted">12 véletlenszerű kérdés a teljes témakörből.</p></div><div id="g"></div>';
-  $('#bk').onclick=()=>{keyH=null;G.live=false;toHome()};play($('#g'),shuffle(pool).slice(0,12),()=>finishLevel('zaro-'+C.id,null,'Ha még bizonytalan vagy, ismételd át a gyengébb leckéket.'));
+/* ---- gyors gyakorlás: összefoglaló → 10 vegyes kérdés → a hibásak újra ---- */
+function gyorsCard(t){return '<section class="hw"><b>Dolgozat előtt – 5 perc</b><p style="margin:4px 0 0">'+t+'</p><div class="row"><button class="btn primary" id="gy" type="button">Kezdés</button></div></section>'}
+/* egy lecke kérdései típusonként; a több leckéhez tartozó feladatsorok kimaradnak, mert más lecke anyagát is kérdezik */
+function pool(l){
+  const g=[l.check.map(x=>Object.assign({},x)),[],[],[],[]];
+  l.practice.forEach(p=>{const v=LEVELS[p];if(LESSONS.filter(m=>m.practice.includes(p)).length>1)return;
+    if(v.type==='quiz')g[1].push(...v.items.map(x=>Object.assign({},x)));
+    else if(v.type==='pair')v.items.forEach((x,i)=>{const o=[x[1]].concat(shuffle(v.items.filter((y,j)=>j!==i&&y[1]!==x[1]).map(y=>y[1])).slice(0,3));if(o.length>2)g[2].push({q:'Melyik illik hozzá: '+x[0]+'?',o,a:0})});
+    else if(v.type==='tf')g[3].push(...v.items.map(x=>({q:'Igaz vagy hamis? '+x[0],o:['Igaz','Hamis'],a:x[1]?0:1,f:x[2],_k:1})));
+    else if(v.type==='sort')g[4].push(...v.items.map(x=>({q:v.g.replace(/[!.]$/,'')+(/\?$/.test(v.g)?' ':': ')+x[0],o:v.cats,a:x[1],f:x[2],_k:1})))});
+  const seen={},sor=[];
+  const q=g.map(a=>shuffle(a.filter(x=>navigator.onLine!==false||!x.img)));
+  while(q.some(a=>a.length))q.forEach(a=>{const x=a.pop();if(x&&!seen[x.q+(x.img||'')+(x.src||'')]){seen[x.q+(x.img||'')+(x.src||'')]=1;x._l=l.id;sor.push(x)}});
+  return sor;
+}
+function pick10(id){const ls=(id?LESSONS.filter(l=>l.id===id):shuffle(LESSONS)).map(pool),out=[];
+  /* leckénként más feladattípussal kezdünk, hogy a témakörteszt is vegyes legyen */
+  if(!id)ls.forEach((a,i)=>a.push(...a.splice(0,i%5)));
+  while(out.length<10&&ls.some(a=>a.length))ls.forEach(a=>{if(out.length<10&&a.length)out.push(a.shift())});return out}
+function quick(id,start){
+  go({v:'gyors',g:GR,c:C.id,l:id||''});keyH=null;if(S.last!==C.id){S.last=C.id;save()}
+  const L=id&&LESSONS.find(l=>l.id===id),title=L?L.t:C.title,key='gyors-'+(id||C.id),back=()=>{keyH=null;if(G)G.live=false;L?toMenu(id):toHome()};
+  const frame=(h,p)=>{app.innerHTML='<div class="back"><button class="btn" id="bk" type="button">← '+(L?'Lecke oldala':'Leckék')+'</button></div><div class="hero"><h2>'+h+'</h2><p class="muted">'+esc(p)+'</p></div><div id="g"></div>';$('#bk').onclick=back;window.scrollTo(0,0)};
+  function intro(){
+    frame(esc(title),'Fusd át a lényeget, azután 10 kérdés következik.');
+    $('#g').innerHTML='<div class="row" style="margin:0 0 14px"><button class="btn primary" id="st" type="button">Kezdjük a kérdéseket</button></div>'+(L?[L]:LESSONS).map(l=>'<details class="card"'+(L||LESSONS.length===1?' open':'')+'><summary>'+esc(l.t)+'</summary><ul>'+l.sum.map(x=>'<li>'+x+'</li>').join('')+'</ul></details>').join('');
+    $('#st').onclick=()=>run(pick10(id),true);
+  }
+  function run(items,first){
+    G=newG();G.live=first;G.best0=S.best[key]||0;const miss=[];
+    frame(first?'Gyors gyakorlás':'A hibásak újra',title);
+    play($('#g'),items,()=>end(items,miss,first),false,miss);
+  }
+  function end(items,miss,first){
+    keyH=null;G.live=false;
+    if(first){const a=G.ok/G.total,st=a>=.85?3:a>=.6?2:1;record(key);S.best[key]=Math.max(S.best[key]||0,G.xp);S.stars[key]=Math.max(S.stars[key]||0,st);save()}
+    const weak=[...new Set(miss.map(x=>x._l))].map(i=>LESSONS.find(l=>l.id===i));
+    app.innerHTML='<div class="result"><h2><span class="big" style="font-size:2.6rem">'+G.ok+' / '+G.total+'</span></h2><p>'+(miss.length?'Ezt nézd át még!':'Minden válaszod helyes. Mehet a dolgozat!')+'</p>'+
+     (miss.length?'<div class="row" style="justify-content:center"><button class="btn primary" id="uj" type="button">Hibásak újra ('+miss.length+')</button></div>':'')+
+     (!L&&weak.length?'<div class="fact"><h3>Gyengébb leckék</h3><div class="row">'+weak.map(l=>'<button class="btn" data-w="'+l.id+'" type="button">'+esc(l.t)+'</button>').join('')+'</div></div>':'')+
+     (miss.length?'<div class="fact"><h3>A helyes válaszok</h3><ul>'+miss.map(x=>'<li>'+esc(x.q)+' <b>'+esc(x.o[x.a])+'</b></li>').join('')+'</ul></div>':'')+
+     '<div class="row" style="justify-content:center"><button class="btn'+(miss.length?'':' primary')+'" id="ag" type="button">Új 10 kérdés</button>'+(L?'<button class="btn" id="cp" type="button">Eredmény másolása</button>':'')+'<button class="btn" id="pm" type="button">'+(L?'Lecke oldala':'Leckék')+'</button></div><div id="cpm" role="status"></div></div>';
+    if(miss.length)$('#uj').onclick=()=>run(miss,false);
+    app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>practiceMenu(b.dataset.w));
+    if(L)$('#cp').onclick=()=>copyResult(HW.includes(id)?HW:[id]);
+    $('#ag').onclick=()=>run(pick10(id),true);$('#pm').onclick=back;window.scrollTo(0,0);
+  }
+  start?run(pick10(id),true):intro();
 }
 function finishLevel(id,lid,fact){
   keyH=null;G.live=false;
   const acc=G.total?G.ok/G.total:1,st=acc>=.85?3:acc>=.6?2:1;
   const rid=resId(id);record(rid);S.best[rid]=Math.max(S.best[rid]||0,G.xp);S.stars[rid]=Math.max(S.stars[rid]||0,st);save();
   app.innerHTML='<div class="result">'+starsHTML(st)+'<h2>'+(st===3?'Kiváló!':st===2?'Szép munka!':'Megvan, de gyakorolj még!')+'</h2><p>Eredmény: <span class="big">'+G.ok+' / '+G.total+'</span> · pont: <span class="big">'+G.xp+'</span></p>'+(fact?'<div class="fact">'+fact+'</div>':'')+
-   '<div class="row" style="justify-content:center"><button class="btn" id="ag" type="button">Újra</button>'+(lid?'<button class="btn" id="pm" type="button">Gyakorlás menü</button>':'')+'<button class="btn" id="hm" type="button">Főoldal</button></div></div>';
-  $('#ag').onclick=()=>id.indexOf('zaro')===0?finalQuiz():openLevel(id,lid);if(lid)$('#pm').onclick=()=>toMenu(lid);$('#hm').onclick=toHome;
+   '<div class="row" style="justify-content:center"><button class="btn" id="ag" type="button">Újra</button>'+(lid?'<button class="btn" id="pm" type="button">Lecke oldala</button>':'')+'<button class="btn" id="hm" type="button">Főoldal</button></div></div>';
+  $('#ag').onclick=()=>openLevel(id,lid);if(lid)$('#pm').onclick=()=>toMenu(lid);$('#hm').onclick=toHome;
 }
 
 /* ---- kvíz motor ---- */
-function play(box,items,done,keep){
-  const queue=shuffle(items).map(i=>Object.assign({},i));let idx=0,locked=false;
+/* miss: ha megkapja, a hibás kérdés nem kerül vissza a sorba, hanem ebbe a listába */
+function play(box,items,done,keepAll,miss){
+  const queue=shuffle(items.map((x,i)=>Object.assign({},x,{_i:i})));let idx=0,locked=false;
   function render(){
     if(idx>=queue.length){keyH=null;done();return}
-    const it=queue[idx];let opts=it.o.map((t,k)=>({k,t}));if(!keep)opts=shuffle(opts);locked=false;
+    const it=queue[idx],keep=keepAll||it._k;let opts=it.o.map((t,k)=>({k,t}));if(!keep)opts=shuffle(opts);locked=false;
     box.innerHTML=head(idx,queue.length)+'<div class="pbar"><span style="width:'+Math.round(idx/queue.length*100)+'%"></span></div><div class="pmeta"><span>Hátralévő: '+(queue.length-idx)+'</span><span id="gok">Elsőre helyes: '+G.ok+'</span></div>'+
      (it.img?'<a href="'+it.img+'" target="_blank" rel="noopener"><img class="qimg" src="'+it.img+'" alt="Térkép a kérdéshez (koppintásra külön lapon nagyítható)"></a>':'')+(it.src?'<div class="src">„'+esc(it.src[0])+'”<cite>'+esc(it.src[1])+'</cite></div>':'')+'<p class="pq">'+esc(it.q)+'</p><div class="opts'+(keep?' r2':'')+'" id="po"></div><div id="pf" aria-live="polite"></div>';
     const po=$('#po',box),btns=[];
@@ -562,7 +602,7 @@ function play(box,items,done,keep){
       if(locked)return;locked=true;const ok=o.k===it.a;
       btns.forEach((x,n)=>{x.disabled=true;if(opts[n].k===it.a)x.classList.add('ok')});
       let gain=0;if(!it._r){G.total++;if(ok){G.ok++;gain=10}}else if(ok)gain=4;G.xp+=gain;updScore();
-      if(!ok){b.classList.add('bad');if(!it._r){const c=Object.assign({},it);c._r=true;queue.push(c)}}
+      if(!ok){b.classList.add('bad');if(miss)miss.push(items[it._i]);else if(!it._r){const c=Object.assign({},it);c._r=true;queue.push(c)}}
       const fb=$('#pf',box);fb.className='fb '+(ok?'ok':'bad');
       fb.innerHTML='<div><b>'+(ok?'Helyes!':'Nem egészen.')+(gain?' +'+gain+' pont':'')+'</b>'+(ok?'':' A jó válasz: <b>'+esc(it.o[it.a])+'</b>.')+'</div>'+(it.f?'<div>'+esc(it.f)+'</div>':'')+'<div style="margin-top:8px"><button class="btn primary" id="pn" type="button">'+(idx>=queue.length-1?'Befejezés':'Tovább')+'</button></div>';
       $('#pn',box).onclick=()=>{idx++;render()};$('#pn',box).focus();
@@ -660,7 +700,7 @@ function cloze(box,lv,done){
   item();
 }
 /* ---- fogalomkártyák ---- */
-function flash(box,done){
+function flash(box,done,TERMS){
   let queue=shuffle(TERMS.map((t,i)=>i)),flip=false,seen={},d=0;
   function draw(){
     if(!queue.length){done();return}
@@ -689,7 +729,7 @@ function essay(box,lv,id,lid){
     $('#ej').onclick=()=>{write();window.scrollTo(0,0)};
     $('#ek').onclick=()=>{const c=[...box.querySelectorAll('.chk input')].map(x=>x.checked),a=c.slice(0,sk.length).filter(Boolean).length,b=c.slice(sk.length).filter(Boolean).length;
       const st=a>=4&&b>=2?3:a>=3&&b>=1?2:1;D.done=true;S.best[id]=20;S.stars[id]=st;G.live=false;save();
-      box.innerHTML='<div class="result">'+starsHTML(st)+'<h2>Elkészült az írásod</h2><p>Szövegalkotás: <span class="big">'+a+' / '+sk.length+'</span> · tartalmi elemek: <span class="big">'+b+' / '+L.sum.length+'</span></p><p class="muted small">Ez önértékelés; a szöveget a tanárod tudja érdemben értékelni.</p><div class="row" style="justify-content:center"><button class="btn primary" id="em2" type="button">Szöveg másolása a beadáshoz</button><button class="btn" id="ej" type="button">Javítok rajta</button><button class="btn" id="pm" type="button">Gyakorlás menü</button></div><div id="cpm" role="status"></div></div>';
+      box.innerHTML='<div class="result">'+starsHTML(st)+'<h2>Elkészült az írásod</h2><p>Szövegalkotás: <span class="big">'+a+' / '+sk.length+'</span> · tartalmi elemek: <span class="big">'+b+' / '+L.sum.length+'</span></p><p class="muted small">Ez önértékelés; a szöveget a tanárod tudja érdemben értékelni.</p><div class="row" style="justify-content:center"><button class="btn primary" id="em2" type="button">Szöveg másolása a beadáshoz</button><button class="btn" id="ej" type="button">Javítok rajta</button><button class="btn" id="pm" type="button">Lecke oldala</button></div><div id="cpm" role="status"></div></div>';
       $('#em2').onclick=()=>copyText(L.t+'\n'+lv.q+'\n\n'+D.txt,$('#cpm'));$('#ej').onclick=write;$('#pm').onclick=()=>toMenu(lid||L.id);window.scrollTo(0,0)};
     window.scrollTo(0,0);
   }
