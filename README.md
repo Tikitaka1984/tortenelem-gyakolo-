@@ -33,6 +33,12 @@ A „További gyakorlás” alatt elérhető feladattípusok: kvíz, forráselem
 - `img/` – képek és térképek
 - `tools/ellenorzes.js` – tartalomellenőrző
 
+## Megjelenés („Idővonal”)
+
+- Minden témakörnek saját színe van: az `index.html` `KOR` táblájában. Új témakörnél ide is fel kell venni egy színt, amelyen a fehér szöveg olvasható (legalább 4,5:1 kontraszt).
+- Világos és sötét változat: alapesetben a készülék beállítását követi, a fejlécben átváltható.
+- Betűtípusok: `fonts/` (Alegreya, Alegreya Sans; SIL Open Font License).
+
 ## Szerkesztés
 
 1. Új témakörnél a `data-*.js` fájlt az `index.html`-be és az `sw.js` `CORE` listájába is fel kell venni.
