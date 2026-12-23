@@ -36,6 +36,8 @@ A „További gyakorlás” alatt elérhető feladattípusok: kvíz, forráselem
 ## Megjelenés („Idővonal”)
 
 - Minden témakörnek saját színe van: az `index.html` `KOR` táblájában. Új témakörnél ide is fel kell venni egy színt, amelyen a fehér szöveg olvasható (legalább 4,5:1 kontraszt).
+- Idősávok: a leckék kezdő és záró éve, valamint a képek kivágása az `idosav.js` fájlban van. Új leckénél ide is kell egy sor.
+- „A lényeg” évszámoszlopa automatikus: az `1825: …` alakú pontokból készül.
 - Világos és sötét változat: alapesetben a készülék beállítását követi, a fejlécben átváltható.
 - Betűtípusok: `fonts/` (Alegreya, Alegreya Sans; SIL Open Font License).
 
