@@ -242,7 +242,9 @@ button.ev:hover{outline:2px solid var(--k)}
 .lk1 .jo{flex:1;min-width:0;display:flex;flex-direction:column}.lk1 .sav{margin-top:auto}
 .lk .skala{padding-left:106px}
 .fej{display:block;width:100%;aspect-ratio:2/1;max-height:270px;object-fit:cover;border-radius:8px}
-.fej,.lk1 img{object-view-box:inset(1.5%)}
+/* a beszkennelt képek világos szélét levágjuk, majd visszanagyítjuk az eredeti méretre (Safariban is működik) */
+.ev img,.fej,.lk1 img{clip-path:inset(2.5%);transform:scale(1.0527)}
+.fej{clip-path:inset(2.5% round 8px)}.lk1 img{clip-path:inset(2.5% round 6px)}
 .hasab .hero{padding:18px 0 14px}
 .btn.nagy{display:block;width:100%;min-height:58px;margin:14px 0;font-size:1.1rem}
 .gyh .btn.nagy{margin-top:0}
@@ -343,8 +345,8 @@ const ikon=p=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>
 let CUR=null;
 /* a témakörök színei; mindegyiken olvasható a fehér szöveg (legalább 4,5:1) */
 const KOR={okor:'#8F5E12',allamok:'#96481F',monoteista:'#6A437C',kozepkor:'#28604F',arpadkor:'#8C2A3A',fenykor:'#A3481C',
-  iparosodas:'#4A5A63',reformkor:'#23617F',szabadsagharc:'#A62B1F',nemzetallamok:'#4F6B21',dualizmus:'#7A5320',nagyhaboru:'#5C5A3C',
-  kethaboru:'#8A3B12',horthykor:'#355E3B',vilaghaboru2:'#4B4F58',hideghaboru:'#2B5C8A',szovjetizalas:'#9B2335',forradalom56:'#B02A1E',
+  iparosodas:'#6B4A86',reformkor:'#23617F',szabadsagharc:'#A62B1F',nemzetallamok:'#4F6B21',dualizmus:'#7A5320',nagyhaboru:'#1F6A6A',
+  kethaboru:'#8A3B12',horthykor:'#355E3B',vilaghaboru2:'#5E4A8C',hideghaboru:'#2B5C8A',szovjetizalas:'#9B2335',forradalom56:'#B02A1E',
   kadarkor:'#75591B',ketpolus:'#3F5AA0',rendszervaltas:'#1F6B63',globalis:'#24648C',magyar21:'#7A3E63',magyarsag:'#556021'};
 const EVF={9:['Ókor – Hunyadiak kora','#8F5E12','img/y_colosseum.webp','50% 50%'],10:['','#5E6E74'],11:['1769–1920','#23617F','img/s_huszar.webp','50% 20%'],12:['1914-től napjainkig','#8E2A2A','img/xii7_ikarus.webp','50% 50%']};
 const szin=k=>document.documentElement.style.setProperty('--k',k||'#23617F');
