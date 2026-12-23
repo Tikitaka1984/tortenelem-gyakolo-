@@ -1,4 +1,4 @@
-/* Témakör: Új eszmék és az iparosodás kora (11. évfolyam, 11.C tanmenet 1. témakör) – szöveg és képek: Katolikus 10. tankönyv 19. lecke és a VII. fejezet bevezetője; térkép: Történelmi atlasz (OH) 42b */
+/* Témakör: Új eszmék és az iparosodás kora (11. évfolyam, 11.C tanmenet 1. témakör) – szöveg és képek: OH-TOR10TA 15. lecke (e1), Katolikus 10. tankönyv 19. lecke (e2–e3) és a VII. fejezet bevezetője; térképek: Történelmi atlasz (OH) 42a, 42b */
 window.COURSES=window.COURSES||[];
 (function(){
 const q=(t,o,f,src)=>{const x={q:t,o:o,a:0,f:f};if(src)x.src=src;return x};
@@ -6,6 +6,25 @@ const I=(n,cap)=>({src:'img/'+n+'.webp',cap:cap});
 const K=(n,t,o,f)=>Object.assign(q(t,o,f),{img:'img/'+n+'.webp'});
 
 const LESSONS=[
+{id:'e1',t:'Liberalizmus, nacionalizmus és konzervativizmus',per:'1814 – 19. század közepe',cover:'img/e_kongresszus.webp',
+ goals:['milyen elvek szerint rendezték újra Európát 1815-ben','mi volt a Szent Szövetség célja','mit hirdetett a liberalizmus, a konzervativizmus és a nacionalizmus','miben hasonlítottak és miben különböztek az új eszmék'],
+ steps:[
+ {h:'A bécsi kongresszus',imgs:[I('e_kongresszus','A bécsi kongresszus résztvevői, színezett metszet')],html:'<p>Napóleon legyőzése után a <b>bécsi kongresszus (1814–1815)</b> rendezte újra Európát. A törökök kivételével minden európai állam képviseltette magát, a legyőzött Franciaország is.</p><p>A győztesek a <b>dinasztiák tekintélyének</b> helyreállítására és 1789 szellemiségének eltörlésére törekedtek, közben megőrizték az <b>európai egyensúlyt</b>.</p><ul><li>Lengyelországot nem állították helyre.</li><li>Létrejött a laza <b>Német Szövetség</b>, az osztrák császár névleges vezetésével.</li><li>Itália megosztott maradt; a Habsburgoké lett Velence és Lombardia.</li><li>Franciaországot <b>ütközőállamokkal</b> vették körül (Németalföldi Királyság, Szárd Királyság).</li></ul>',
+  terms:[['Bécsi kongresszus','1814–1815: a Napóleon legyőzése utáni európai békekonferencia'],['Német Szövetség','a német államok 1815-ben létrejött laza államszövetsége, élén az osztrák császárral']]},
+ {h:'A Szent Szövetség',imgs:[I('a_42a','Európa a Szent Szövetség korában, 1815–1849')],html:'<p>I. Sándor orosz cár javaslatára jött létre a <b>Szent Szövetség (1815)</b>. Alapítói Oroszország, Ausztria és Poroszország uralkodói voltak, később a francia Bourbonok is csatlakoztak. Nagy-Britannia távol maradt.</p><p>Alapelve a <b>legitimizmus</b>: a hatalom forrása az uralkodó jogszerű, Isten kegyelméből fakadó joga. Ezzel elutasították a népszuverenitást.</p><p>A tagok 1820-ban kimondták a <b>fegyveres beavatkozás (intervenció)</b> elvét. Itáliában osztrák (1821), Spanyolországban francia csapatok (1823) verték le a forradalmakat. Oroszországban I. Miklós cár számolta fel a <b>dekabristák</b> felkelését (1825).</p><p>A Habsburg Birodalomban <b>Metternich</b> kancellár cenzúrával, titkosrendőrséggel és besúgóhálózattal őrizte a rendet.</p>',
+  terms:[['Szent Szövetség','1815-ben alapított uralkodói szövetség a forradalmak és az új eszmék ellen'],['Legitimizmus','elv, amely szerint a hatalom forrása az uralkodó jogszerű, Isten kegyelméből való joga'],['Intervenció','fegyveres beavatkozás egy másik állam belső ügyeibe'],['Dekabristák','az 1825. decemberi oroszországi felkelés résztvevői, többségükben katonatisztek']]},
+ {h:'A liberalizmus',imgs:[I('e_eszmek','A 19. század új eszméi')],html:'<p>Az új eszmék a <b>felvilágosodásból</b> és a <b>francia forradalomból</b> táplálkoztak. A <b>liberalizmus</b> (szabadelvűség) középpontjában az <b>egyén szabadsága</b> áll.</p><p>Fő követelései:</p><ul><li>alkotmány és a <b>hatalmi ágak szétválasztása</b>;</li><li><b>szabadságjogok</b>: a tulajdonhoz való jog, szólás-, vélemény- és vallásszabadság;</li><li>képviseleti demokrácia.</li></ul><p>A korai liberálisok a jakobinus diktatúra emléke miatt tartottak a tömegek uralmától. Ezért <b>vagyoni cenzushoz</b> kötötték a választójogot, amelyet a polgárosodás előrehaladtával bővítettek volna.</p><blockquote>Ha az emberiség egyetlen ember kivételével azonos véleményen volna, még akkor sem lenne joga ezt az embert elhallgattatni<cite>John Stuart Mill: A szabadságról, 1859</cite></blockquote>',
+  terms:[['Liberalizmus','az egyén szabadságát, az alkotmányosságot és a szabadságjogokat középpontba állító eszmeáramlat'],['Vagyoni cenzus','a választójog meghatározott vagyonhoz vagy adófizetéshez kötése']]},
+ {h:'A konzervativizmus',html:'<p>A <b>konzervativizmus</b> alapjait az angol <b>Edmund Burke</b> fektette le 1790-ben, a francia forradalom bírálatával. Szerinte a túl gyors, radikális átalakulás erőszakhoz és terrorhoz vezet.</p><p>A konzervatívok nem utasítanak el minden változást. A társadalom <b>szerves fejlődésében</b> hisznek: a hagyományokra építő, <b>mérsékelt reformokat</b> támogatják. Jelszavuk a „megőrizve megújítani”, illetve a „fontolva haladás”.</p><p>Ettől eltért a Metternich képviselte <b>ókonzervatív</b> irányzat, amely a változtatásokat ellenezte.</p><blockquote>Megtartani, s egyszerre javítani – ez más jellegű feladat.<cite>Edmund Burke: Töprengések a francia forradalomról, 1790</cite></blockquote>',
+  terms:[['Konzervativizmus','a hagyományokra épülő, szerves fejlődést és mérsékelt reformokat valló eszmeáramlat'],['Szerves fejlődés','a társadalom fokozatos, a múlt értékeire épülő átalakulása']]},
+ {h:'A nacionalizmus',imgs:[I('e_germania','Lorenz Clasen: Germánia őrzi a Rajnát, 1860')],html:'<p>A <b>nacionalizmus</b> a napóleoni háborúk alatt bontakozott ki. A rendi felfogás csak a kiváltságosokat tekintette a nemzet részének, az új eszme szerint viszont a <b>társadalom minden rétege</b> a nemzethez tartozik.</p><p>A mozgalmak <b>nemzeti megújulást</b> hirdettek: nyelvújítás, irodalom, képzőművészet, a történelmi múlt feltárása. Fő politikai céljuk a <b>nemzetállam</b> volt.</p><ul><li><b>Itália:</b> Mazzini megalapította az <b>Ifjú Itália</b> szervezetet; a mozgalom fegyveres vezetője később Garibaldi lett.</li><li><b>Német területek:</b> főként egyetemi tanárok és diákok szervezkedtek, alkotmányos úton akarták az egységet.</li><li><b>Magyarország:</b> a reformkor egyik fő eszméje a <b>nemzeti liberalizmus</b> lett.</li></ul><p>A soknemzetiségű birodalmakban a népek gyakran egymással szemben is meghatározták magukat.</p>',
+  terms:[['Nacionalizmus','a nemzet egységét, önállóságát és felemelkedését középpontba állító eszmeáramlat'],['Nemzetállam','állam, amelynek határai egy nemzet közösségéhez igazodnak'],['Nemzeti liberalizmus','a nemzeti célokat a szabadságjogokkal összekapcsoló irányzat, a magyar reformkor fő eszméje']]}],
+ check:[
+ q('Melyik eszme állította középpontba az egyén szabadságát?',['A liberalizmus','A legitimizmus','A konzervativizmus','Az ókonzervativizmus'],'Más néven szabadelvűség.'),
+ q('Mi volt a Szent Szövetség fő célja?',['A forradalmak megakadályozása','A nemzetállamok létrehozása','A választójog kiterjesztése','A gyarmatok felosztása'],'A dinasztiák kölcsönösen támogatták egymást.'),
+ q('Hogyan viszonyult Burke a változásokhoz?',['Mérsékelt reformokat javasolt','Minden reformot elutasított','Forradalmat sürgetett','Köztársaságot követelt'],'A hagyományok megőrzésével képzelte el a megújulást.')],
+ sum:['Bécsi kongresszus (1814–1815): a dinasztiák és az európai egyensúly helyreállítása.','Szent Szövetség (1815): legitimizmus és fegyveres beavatkozás a forradalmak ellen.','Liberalizmus: szabadságjogok, alkotmány; konzervativizmus: hagyomány, mérsékelt reform.','Nacionalizmus: a nemzet minden réteg közössége, célja a nemzetállam.']},
+
 {id:'e2',t:'Az ipari forradalom első hulláma',per:'18. század vége – 19. század közepe',cover:'img/e_vas.webp',
  goals:['miért Angliában kezdődött az ipari forradalom','hogyan kapcsolódott össze a mezőgazdaság, a textilipar és a bányászat átalakulása','miért volt döntő találmány a gőzgép','miért nevezzük a vasútépítést húzóágazatnak'],
  steps:[
@@ -42,10 +61,49 @@ const LESSONS=[
 ];
 const M42={img:'img/a_42b.webp',W:1300,H:775,pts:{'London':[403,288],'Manchester':[389,194],'Birmingham':[369,231],'Stockton':[411,164],'Párizs':[437,396],'Berlin':[712,306],'Lyon':[475,526],'Bécs':[781,474],'Prága':[732,401],'Resica':[922,590]}};
 
+const M42A={img:'img/a_42a.webp',W:1300,H:859,pts:{'Bécs':[781,451],'Troppau':[813,387],'Párizs':[438,373],'Berlin':[712,283],'Madrid':[192,632],'Nápoly':[702,714],'Torino':[538,537],'Szentpétervár':[1066,11],'Frankfurt':[591,355],'London':[403,265]}};
+
 const LEVELS={
+ e1_ido:{t:'Idősor-rakó: eszmék és szövetségek',g:'Tedd időrendbe az eseményeket',type:'order',items:[
+  {t:'Burke műve a francia forradalomról',y:'1790'},{t:'Megnyílik a bécsi kongresszus',y:'1814'},{t:'A Szent Szövetség alapokmánya',y:'1815'},{t:'A troppaui kongresszus határozata',y:'1820'},{t:'Francia csapatok Spanyolországban',y:'1823'},{t:'A dekabrista felkelés',y:'1825'},{t:'Az Ifjú Itália elvei (Mazzini)',y:'1832'},{t:'Mill: A szabadságról',y:'1859'}]},
+ e1_par:{t:'Párosító: személyek és eszmék',g:'Melyik névhez, fogalomhoz mi tartozik?',type:'pair',items:[
+  ['Edmund Burke','A konzervativizmus alapjai'],['John Stuart Mill','A szabadságról című mű'],['Giuseppe Mazzini','Ifjú Itália'],['Metternich','Cenzúra és besúgóhálózat'],['I. Sándor cár','A Szent Szövetség kezdeményezője'],['I. Miklós cár','A dekabristák leverése'],['Legitimizmus','Isten kegyelméből való uralom']]},
+ e1_igaz:{t:'Igaz vagy hamis? Új eszmék',g:'Döntsd el, igaz-e az állítás',type:'tf',items:[
+  ['A legyőzött Franciaország is részt vett a bécsi kongresszuson.',true,'Külügyminisztere, Talleyrand kedvező feltételeket ért el.'],
+  ['Nagy-Britannia is csatlakozott a Szent Szövetséghez.',false,'Távol maradt tőle.'],
+  ['A korai liberálisok azonnal általános választójogot akartak.',false,'Vagyoni cenzushoz kötötték.'],
+  ['A konzervativizmus elfogadja a mérsékelt reformokat.',true,'A változtatásokat az ókonzervatívok ellenezték.'],
+  ['A nacionalizmus szerint csak a kiváltságosok alkotják a nemzetet.',false,'Ez a rendi nemzetfelfogás.'],
+  ['A bécsi kongresszus helyreállította Lengyelországot.',false,'Területét három dinasztia birtokolta tovább.'],
+  ['A nacionalizmus kezdetben liberális eszméket is magába épített.',true,'Ilyen volt a magyar nemzeti liberalizmus.']]},
+ e1_kitolt:{t:'Lyukas szöveg: az új eszmék',g:'Egészítsd ki a mondatokat',type:'cloze',items:[
+  {t:'A bécsi kongresszus [[1815]]-ben zárult.'},{t:'Az egyén szabadságát a [[liberalizmus]] állítja középpontba.'},{t:'A választójogot vagyoni [[cenzushoz]] kötötték.'},{t:'Az Ifjú Itália alapítója [[Mazzini]] volt.'}]},
+ e1_csop:{t:'Melyik eszme?',g:'Sorold az állításokat a megfelelő eszméhez!',type:'sort',cats:['Liberalizmus','Konzervativizmus','Nacionalizmus'],items:[
+  ['Az egyén szabadsága',0],['Szólásszabadság',0],['Hatalmi ágak szétválasztása',0],['Szerves fejlődés',1],['Hagyományok megőrzése',1],['Fontolva haladás',1],['Nemzetállam létrehozása',2],['Nyelvújítás, közös múlt',2],['Közös azonosságtudat',2]]},
+ e1_osszeh:{t:'Régi rend vagy új eszmék?',g:'A Szent Szövetség vagy a liberálisok elve?',type:'sort',cats:['Szent Szövetség','Liberalizmus'],items:[
+  ['Isten kegyelméből való uralom',0],['Fegyveres beavatkozás',0],['Cenzúra',0],['Abszolutista uralkodók',0],['Alkotmányosság',1],['Sajtószabadság',1],['Képviseleti demokrácia',1],['Vallásszabadság',1]]},
+ e1_forras:{t:'Forrásnyomozó: eszmék harca',g:'Olvasd el a forrást, és válaszolj',type:'quiz',items:[
+  q('Melyik szabadságjogot védi a szerző?',['A véleménynyilvánítás szabadságát','A vállalkozás szabadságát','A gyülekezés szabadságát','A tulajdon szabadságát'],'Mill szerint a többség sem némíthatja el az egyént.',['Ha az emberiség egyetlen ember kivételével azonos véleményen volna, még akkor sem lenne joga ezt az embert elhallgattatni','John Stuart Mill: A szabadságról, 1859']),
+  q('Mit kifogásol a szerző a francia forradalomban?',['A gyors és meggondolatlan döntéseket','A változások túl lassú ütemét','A király hatalmának növelését','A külföldi csapatok behívását'],'A konzervativizmus a fokozatosságot hirdeti.',['érző lények, akiket ezrével dönthetünk nyomorba gyors és meggondolatlan döntéseinkkel','Edmund Burke: Töprengések a francia forradalomról, 1790']),
+  q('Milyen államot akart Mazzini?',['Egységes, független köztársaságot','Laza államszövetséget a pápa alatt','Osztrák fennhatóságú királyságot','Több önálló kis hercegséget'],'Az Ifjú Itália köztársasági és egységes.',['felélesszék Itáliát mint szabad és egyenlő emberek nemzetét, amely egységes, független és államilag önálló','Giuseppe Mazzini: Az Ifjú Itália elvei, 1832']),
+  q('Melyik elvet mondja ki a határozat?',['A fegyveres beavatkozás elvét','A népszuverenitás elvét','A szabad kereskedelem elvét','A nemzeti önrendelkezés elvét'],'1820-ban, a troppaui kongresszuson fogadták el.',['először rábeszéléssel, ha szükséges, fegyverrel fog föllépni','A troppaui kongresszus határozataiból, 1820']),
+  q('Hogyan tekintenek magukra az uralkodók?',['Alattvalóik családapáiként','A nép választott képviselőiként','Az alkotmány szolgáiként','A nemzet első polgáraiként'],'A forrás vallási alapon, atyai uralomként írja le a hatalmat.',['alattvalóikkal és hadseregeikkel szemben családapáknak tekintik magukat','A Szent Szövetség alapokmányából, 1815'])]},
+ e1_kep:{t:'Képelemző: Európa és az eszmék',g:'Nézd meg a képet, és válaszolj',type:'quiz',items:[
+  K('e_kongresszus','Kik vesznek részt a jeleneten?',['Az európai államok küldöttei','A francia nemzetgyűlés tagjai','Az Ifjú Itália összeesküvői','A dekabrista katonatisztek'],'A bécsi kongresszus diplomatáit ábrázolja.'),
+  K('e_eszmek','Melyik eszme utasítja el a radikális átalakulást?',['A konzervativizmus','A liberalizmus','A nacionalizmus','A kommunizmus'],'Az ábra szerint a szerves fejlődést vallja.'),
+  K('e_germania','Mit jelképez a festmény nőalakja?',['A német nemzetet','A francia köztársaságot','Az osztrák császárnét','A békekötés istennőjét'],'Germánia fegyverrel őrzi a Rajnát.')]},
+ e1_terkep:{t:'Térkép: a Szent Szövetség kora',g:'Koppints a megnevezett városra',type:'map',map:M42A,items:[
+  {n:'Bécs',f:'Itt ülésezett az 1814–1815-ös kongresszus.'},{n:'Troppau',f:'1820-ban itt mondták ki a beavatkozás elvét.'},{n:'Párizs',f:'A Bourbonok visszatértek a trónra.'},{n:'Berlin',f:'A Szent Szövetséget alapító Poroszország fővárosa.'},{n:'Madrid',f:'A spanyol forradalmat francia csapatok verték le 1823-ban.'},{n:'Nápoly',f:'Az itáliai forradalmi mozgalom egyik központja.'},{n:'Torino',f:'A Szárd Királyság székhelye.'},{n:'Szentpétervár',f:'Az Orosz Birodalom fővárosa.'}]},
+ e1_terkepolv:{t:'Térképolvasó: Európa 1815 után',g:'Válaszolj a térkép alapján',type:'quiz',items:[
+  K('a_42a','Melyik birodalomhoz tartozott Lombardia és Velence?',['A Habsburg Birodalomhoz','Az Oszmán Birodalomhoz','Az Orosz Birodalomhoz','A Francia Királysághoz'],'A bécsi kongresszus döntése szerint.'),
+  K('a_42a','Melyik állam vált ki 1830-ban a Németalföldi Királyságból?',['Belgium','Svájc','Dánia','Bajorország'],'A térkép „1830-tól” felirata jelzi.'),
+  K('a_42a','Hol volt forradalmi mozgalom már 1820 körül?',['Nápolyban','Prágában','Milánóban','Lembergben'],'A fekete láng jelöli.'),
+  K('a_42a','Melyik két nagyhatalom területének csak egy része tartozott a Német Szövetséghez?',['A Habsburg Birodalomé és Poroszországé','Franciaországé és Nagy-Britanniáé','Oroszországé és Svédországé','Spanyolországé és Portugáliáé'],'A zöld vonal a szövetség határa.')]},
  e_ido:{t:'Idősor-rakó',g:'A találmányok időrendje',type:'order',items:[
   {t:'Repülő vetélős szövőszék (Kay)',y:'1733'},{t:'Kézi hajtású fonógép (Hargreaves)',y:'1764'},{t:'Gőzgép (Watt)',y:'1769'},{t:'Gőzmeghajtású szövőgép (Cartwright)',y:'1785'},{t:'Himlőoltás (Jenner)',y:'1796'},{t:'Lapátkerekes gőzhajó (Fulton)',y:'1807'},{t:'Az első vasútvonal',y:'1825'},{t:'Távíró (Morse)',y:'1844'},{t:'Telefon (Bell)',y:'1875'},{t:'Izzólámpa (Edison)',y:'1879'},{t:'Autó (Benz)',y:'1885'},{t:'Repülőgép (Wright fivérek)',y:'1903'},{t:'Ford T-modell',y:'1908'}]},
  e_kicsoda:{t:'Ki volt ő?',g:'Feltalálók és vállalkozók',type:'quiz',items:[
+  q('Ki fektette le a konzervativizmus alapjait?',['Edmund Burke','John Stuart Mill','Giuseppe Mazzini','I. Sándor cár'],'1790-ben írt a francia forradalomról.'),
+  q('Ki alapította az Ifjú Itália szervezetet?',['Giuseppe Mazzini','Klemens Metternich','Edmund Burke','Talleyrand'],'Egységes olasz köztársaságot akart.'),
   q('Ki készítette el a hatékony gőzgépet?',['James Watt','Robert Fulton','Henry Ford','Nikolaus Otto'],'1769-ben szabadalmaztatta.'),
   q('Kinek a nevéhez kötődik az első vasútvonal?',['Stephenson','Cartwright','Arkwright','Siemens'],'1825-ben nyílt meg.'),
   q('Ki alkotta meg az izzólámpát 1879-ben?',['Thomas Edison','Samuel Morse','Alexander Bell','Guglielmo Marconi'],'A hangfelvevő fonográf kifejlesztésében is részt vett.'),
@@ -55,6 +113,7 @@ const LEVELS={
   q('Ki találta fel a dinamitot?',['Alfred Nobel','James Hargreaves','Samuel Crompton','Pierre-Émile Martin'],'1867-ben.'),
   q('Ki bizonyította hosszú úttal az autó használhatóságát?',['Bertha Benz','Katherine Stinson','Orville Wright','Henry Ford'],'1888-ban, két fiával.')]},
  e_szamok:{t:'Számok és adatok',g:'Évszámok, arányok',type:'quiz',items:[
+  q('Mikor jött létre a Szent Szövetség?',['1815','1789','1825','1848'],'A bécsi kongresszus évében, orosz javaslatra.'),
   q('Mikor szabadalmaztatta Watt a gőzgépét?',['1769','1733','1807','1825'],'A 18. század második felében.'),
   q('Mikor nyílt meg az első vasútvonal?',['1825','1769','1844','1864'],'Stockton és Darlington között.'),
   q('Mennyi időre csökkent egy autókarosszéria összeszerelése a futószalaggal?',['2,5 órára','12,5 órára','30 percre','8 órára'],'Korábban 12,5 óráig tartott.'),
@@ -62,6 +121,7 @@ const LEVELS={
   q('Korábban a gyermekek mekkora hányada halt meg?',['Mintegy 30%-a','Mintegy 5%-a','Mintegy 70%-a','Mintegy 1%-a'],'A 19. században kezdett gyorsan csökkenni.'),
   q('Mikor készült az első motoros repülőgép?',['1903','1885','1895','1914'],'A Wright fivérek alkotása.')]},
  e_ok:{t:'Ok és következmény',g:'Miért történt, és mi lett belőle?',type:'quiz',items:[
+  q('Miért kötötték a korai liberálisok cenzushoz a választójogot?',['Tartottak a tömegek uralmától','A királyi hatalmat akarták erősíteni','A nemesi előjogokat védték','Az államadósságot csökkentették'],'A jakobinus diktatúra emléke hatott rájuk.'),
   q('Miért fordultak az angol vállalkozók a gépek felé?',['Az olcsó indiai pamutszövettel versenyeztek','Az állam betiltotta a kézi munkát','Nem volt elegendő gyapjú az országban','A munkások ingyen kapták a gépeket'],'A magasabb béreket hatékonyabb gépekkel ellensúlyozták.'),
   q('Miért kezdtek kőszenet bányászni Angliában?',['Az erdőirtás miatt megdrágult a faszén','A gőzgép csak kőszénnel működött','A gyapot importja leállt a háború miatt','A király megtiltotta a favágást'],'A szigeten felszínközeli kőszén is volt.'),
   q('Mi volt a gőzgép első fontos feladata a bányákban?',['A talajvíz kiszivattyúzása','A bányászok felvonóinak világítása','A szén őrlése és mosása','A levegő fűtése télen'],'Állati erővel ez már nem volt megoldható.'),
@@ -124,9 +184,10 @@ const LEVELS={
 };
 const TERMS=[];LESSONS.forEach(l=>l.steps.forEach(s=>(s.terms||[]).forEach(t=>TERMS.push([t[0],t[1].charAt(0).toUpperCase()+t[1].slice(1)+'.']))));
 const P={
+ e1:['e1_par','e1_igaz','e1_kitolt','e1_csop','e1_osszeh','e1_forras','e1_kep','e1_terkep','e1_terkepolv','e1_ido'],
  e2:['e_par1','e_igaz1','e_kitolt1','e_csop1','e_forras1','e_kep1','e_terkep1'],
  e3:['e_par2','e_par3','e_igaz2','e_kitolt2','e_csop2','e_forras2','e_kep2','e_terkepolv','e_osszeh','e_ok','e_szim','e_kicsoda','e_szamok','e_ido']};
 LESSONS.forEach(l=>l.practice=P[l.id]);
 LEVELS.m_fogalom.items=TERMS;
-window.COURSES.push({id:'iparosodas',grade:11,title:'Új eszmék és az iparosodás kora',sub:'Történelem 11. · 18. század vége – 1914: az ipari forradalom két hulláma és hatásai',period:{title:'Új eszmék és az iparosodás kora',sub:'11. évfolyam · 1. témakör'},lessons:LESSONS,levels:LEVELS,ido:LEVELS.e_ido.items,terms:TERMS,finalPools:['e_ok','e_kicsoda','e_szamok','e_szim']});
+window.COURSES.push({id:'iparosodas',grade:11,title:'Új eszmék és az iparosodás kora',sub:'Történelem 11. · 18. század vége – 1914: liberalizmus, nacionalizmus, konzervativizmus és az ipari forradalom',period:{title:'Új eszmék és az iparosodás kora',sub:'11. évfolyam · 1. témakör'},lessons:LESSONS,levels:LEVELS,ido:LEVELS.e_ido.items,terms:TERMS,finalPools:['e_ok','e_kicsoda','e_szamok','e_szim']});
 })();
