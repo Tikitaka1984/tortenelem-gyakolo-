@@ -18,7 +18,7 @@ const LESSONS=[
  {h:'I. (Nagy) Lajos',html:'<p>Károly hű bárókat és telt kincstárat hagyott fiára, <b>I. (Nagy) Lajosra (1342–1382)</b>. Öccsét, Andrást, a nápolyi trón várományosát meggyilkolták; Lajos két hadjáratot indított Nápolyba (<b>1347–1348, 1350–1352</b>). Csapatai mindkétszer elfoglalták a várost, de a távoli tartományt nem tudták megtartani.</p><p>Háborúi eredményeként Magyarországot délen és keleten hűbéres államok vették körül. <b>1370</b>-ben Lajos örökölte a lengyel trónt: a két ország <b>perszonálunióba</b> került.</p><p>Az <b>1351</b>-es országgyűlésen megújították az Aranybulla nemesi jogait, de a szabad végrendelkezés jogát elvették: a birtok a nemzetségen belül apáról fiúra szállt (<b>ősiség</b>). A fiúágon kihalt nemzetségek birtokai a királyra szálltak vissza (<b>háramlás</b>). A <b>kilenced</b> egységesítette a jobbágyok földesúri szolgáltatását, és kimondták az „egy és ugyanazon nemesi szabadság” elvét.</p><p>Lajos gyakran tartózkodott <b>Diósgyőr</b> várában, amelyet fényűző királyi székhellyé építtetett ki. <b>1367</b>-ben egyetemet alapított Pécsett.</p>',
   terms:[['Ősiség','1351: a nemesi birtok nem idegeníthető el, a nemzetségen belül öröklődik'],['Kilenced','1351: a jobbágyok egységes földesúri szolgáltatása'],['Perszonálunió','két önálló ország közös uralkodóval (1370: Magyarország és Lengyelország)']]}],
  check:[
- q('Miért kellett I. Károlyt 1310-ben harmadszor is megkoronázni?',['Mert csak a Szent Koronával, Székesfehérváron, az esztergomi érsek által koronázottat ismerték el','Mert a pápa nem ismerte el királynak, amíg nem tett hűségesküt neki','Mert az első két koronázás Bécsben történt, idegen földön és koronával','Mert a nemesség megtagadta a választását, és új országgyűlést követelt'],'1301: Esztergom, 1309: Buda, 1310: Székesfehérvár.'),
+ q('Miért kellett I. Károlyt 1310-ben harmadszor is megkoronázni?',['Mert csak a Szent Koronával, Székesfehérváron, az esztergomi érsek által koronázottat ismerték el','Mert a pápa csak akkor volt hajlandó elismerni, ha a három részre szakadt ország minden tartományában megkoronázzák','Mert az első két koronázás Bécsben történt, idegen földön és koronával','Mert a nemesség megtagadta a választását, és új országgyűlést követelt'],'1301: Esztergom, 1309: Buda, 1310: Székesfehérvár.'),
  q('Mit jelent a honorbirtok?',['A méltósággal együtt járó, a tisztség idejére birtokolt királyi várat és földet','Örökölhető nemesi birtokot, amelyet a család apáról fiúra örökített tovább','Egyházi birtokot, amelyet a püspökök kaptak a királytól szolgálataikért','A familiáris saját telkét, amelyet urától kapott hűséges szolgálatáért'],'Mivel a király gyakran újraosztotta, a bárók a kegyétől függtek.'),
  q('Mit vezetett be Nagy Lajos 1351-ben?',['Az ősiséget és a kilencedet','A kapuadót és a harmincadot','A füstpénzt','A familiaritást'],'A törvények évszázadokra meghatározták a magyar jog fejlődését.')],
  sum:['1301: az Árpád-ház kihalása; I. Károly (1308–1342) fokozatosan felszámolta a tartományúri hatalmat (1312: Rozgony, 1321: Csák Máté halála).','Új, hű bárói réteg; familiaritás, honorbirtok, bandérium.','Gazdasági reformok: bányanyitás földesúri birtokon (urbura harmada), nemesfém-monopólium, aranyforint, kapuadó (1336), harmincadvám.','Külpolitika: 1335 visegrádi királytalálkozó; dinasztikus házasságok.','Nagy Lajos (1342–1382): nápolyi hadjáratok, 1370 perszonálunió Lengyelországgal, 1351: ősiség, kilenced.'],
@@ -64,7 +64,7 @@ const LESSONS=[
 {id:'w4',t:'A magyar középkor kulturális hagyatéka',per:'XI – XV. század',
  goals:['mi a különbség a geszta és a krónika között','milyen szerepük volt a szerzetesrendeknek','hogyan fejlődött az írásbeliség és az oktatás','milyen építészeti stílusok jelentek meg','honnan erednek címerünk és zászlónk elemei'],
  steps:[
- {h:'Eredetmonda, geszta, krónika',html:'<p>Két ősmondánk maradt fenn: a <b>csodaszarvas</b> mondája a magyar nép, a <b>turulmonda</b> az első uralkodóház eredetét beszéli el. Középkori történetíróink <b>latinul</b> alkottak.</p><p>A <b>geszta</b> (latin <i>gesta</i>: ‚viselt dolgok’) uralkodók vagy országok történetét beszéli el, de nem mindig követi szorosan az időrendet. A <b>krónika</b> (görög <i>kronosz</i>: ‚idő’) jobban ragaszkodik az időrendhez.</p><p>A legkorábbi fennmaradt szöveg <b>Kézai Simon</b> mester <i>Gesta Hungaroruma</i> (1285 előtt). A XIII. század elején P. mester, akit <b>Anonymus</b> néven említünk, a „királyok és előkelők származását” írta meg. A <b>Képes Krónika</b> (1358) nevét a kódexet díszítő színes festményekről (miniatúrákról) kapta; több kutató <b>Kálti Márknak</b> tulajdonítja. <b>Thuróczy János</b> <i>A magyarok krónikája</i> 1488-ban jelent meg.</p>',
+ {h:'Eredetmonda, geszta, krónika',html:'<p>Két ősmondánk maradt fenn: a <b>csodaszarvas</b> mondája a magyar nép, a <b>turulmonda</b> az első uralkodóház eredetét beszéli el. Középkori történetíróink <b>latinul</b> alkottak.</p><p>A <b>geszta</b> (latin <i>gesta</i>: ‚viselt dolgok’) uralkodók vagy országok történetét beszéli el, de nem mindig követi szorosan az időrendet. A <b>krónika</b> (görög <i>kronosz</i>: ‚idő’) jobban ragaszkodik az időrendhez.</p><p>A legkorábbi fennmaradt szöveg a P. mesteré, akit <b>Anonymus</b> néven említünk: <i>Gesta Hungarorum</i> című művében, 1200 körül, a „királyok és előkelők származását” írta meg. <b>Kézai Simon</b> mester gesztája 1285 előtt készült. A <b>Képes Krónika</b> (1358) nevét a kódexet díszítő színes festményekről (miniatúrákról) kapta; több kutató <b>Kálti Márknak</b> tulajdonítja. <b>Thuróczy János</b> <i>A magyarok krónikája</i> 1488-ban jelent meg.</p>',
   terms:[['Geszta','a „viselt dolgokat” színesen elbeszélő középkori történeti mű'],['Krónika','az időrendet követő történeti mű'],['Miniatúra','a kódexlapot díszítő kis kép'],['Iniciálé','díszes kezdőbetű']]},
  {h:'Szerzetesrendek',html:'<p>A kereszténység felvételével jelentek meg a <b>bencések</b>, a középkorban már félszáznál több kolostoruk működött. A szerzeteseknek jelentős szerepük volt az írásbeliségben, az új mezőgazdasági módszerek és építészeti stílusok meghonosításában.</p><p>A XII. században jelentek meg a ciszterciek és a premontreiek, a XIII. századtól a kolduló rendek (ferencesek és domonkosok). A XIII. század közepén jött létre a Pilis erdeiben a <b>magyar alapítású</b> <b>pálos rend</b>: a remetéket <b>Boldog Özséb</b> esztergomi kanonok gyűjtötte össze. Központjuk 1309-től a budaszentlőrinci kolostor lett.</p><p>Első kolostoraik: Pannonhalma (bencés, 996), Váradhegyfok (premontrei, 1130), Cikádor (ciszterci, 1142), Esztergom (domonkos, 1221; ferences, 1224), Klastrompuszta (pálos, 1250).</p>',
   terms:[['Kolduló rend','a XIII. századtól megjelenő ferences és domonkos rend'],['Pálos rend','Boldog Özséb által alapított, magyar alapítású szerzetesrend']]},
@@ -78,7 +78,7 @@ const LESSONS=[
  q('Miben különbözik a krónika a gesztától?',['Jobban ragaszkodik az időrendhez','Magyar nyelven íródott','Csak verses formában készült','Csak egy uralkodóról szól'],'A név a görög kronosz (idő) szóból származik.'),
  q('Ki gyűjtötte össze a Pilis remetéit, megalapítva a pálos rendet?',['Boldog Özséb','Kálti Márk','Vitéz János','Kézai Simon'],'A pálos rend magyar alapítású.'),
  q('Melyik király készíttette 1196-ban az Árpád-sáv ősváltozatát?',['Imre','III. Béla','IV. Béla','I. Ulászló'],'A vörös mezőkben akkor még arany oroszlánok is voltak.')],
- sum:['Geszta (viselt dolgok) és krónika (időrend); Kézai, Anonymus, Képes Krónika (1358), Thuróczy (1488).','Szerzetesrendek: bencések, ciszterciek, premontreiek, ferencesek, domonkosok, a magyar alapítású pálosok.','Oklevelek, hiteles helyek; nyelvemlékek; egyetemek: Pécs 1367, Óbuda 1395, Pozsony 1467; Szent Margit.','Építészet: román (XI. sz.), gótika (XII. sz. végétől), reneszánsz (korszak vége); Buda.','Címer: kettős kereszt (III. Béla), Árpád-sáv (Imre, 1196), egyesítés (I. Ulászló); zászló: 1557.'],
+ sum:['Geszta (viselt dolgok) és krónika (időrend); Anonymus, Kézai, Képes Krónika (1358), Thuróczy (1488).','Szerzetesrendek: bencések, ciszterciek, premontreiek, ferencesek, domonkosok, a magyar alapítású pálosok.','Oklevelek, hiteles helyek; nyelvemlékek; egyetemek: Pécs 1367, Óbuda 1395, Pozsony 1467; Szent Margit.','Építészet: román (XI. sz.), gótika (XII. sz. végétől), reneszánsz (korszak vége); Buda.','Címer: kettős kereszt (III. Béla), Árpád-sáv (Imre, 1196), egyesítés (I. Ulászló); zászló: 1557.'],
  practice:[]}
 ];
 
@@ -101,26 +101,26 @@ const LEVELS={
  w_kicsoda:{t:'Ki volt ő?',g:'Az Anjou-, a Zsigmond- és a Hunyadi-kor alakjai',type:'quiz',items:[
   q('Ki volt az Anjou-házból származó király, aki felszámolta a tartományúri hatalmat?',['I. Károly','Nagy Lajos','Zsigmond','Albert'],'Károly Róbertként is számon tartjuk.'),
   q('Melyik tartományúr területére tehette rá Károly a kezét csak annak 1321-es halála után?',['Csák Máté','Aba Amadé','Borsa Kopasz','Kőszegi Henrik'],'A legerősebb tartományurat Károly nem háborgatta.'),
-  q('Melyik király örökölte 1370-ben a lengyel trónt?',['I. (Nagy) Lajos','I. Károly','Zsigmond','Mátyás'],'Létrejött a magyar–lengyel perszonálunió.'),
-  q('Ki alapította 1408-ban a Sárkányos Lovagrendet?',['Luxemburgi Zsigmond','I. Károly','Hunyadi János','I. Ulászló'],'A hozzá hű bárók számára alapította.'),
+  q('Melyik király örökölte 1370-ben a lengyel trónt?',['I. (Nagy) Lajos','III. (Nagy) Kázmér','Zsigmond','Mátyás'],'Létrejött a magyar–lengyel perszonálunió.'),
+  q('Ki alapította 1408-ban a Sárkányos Lovagrendet?',['Luxemburgi Zsigmond','I. (Jagelló) Ulászló','Hunyadi János','I. Ulászló'],'A hozzá hű bárók számára alapította.'),
   q('Ki lopta el 1440-ben a Szent Koronát Erzsébet királyné megbízásából?',['Kottanner Jánosné','Szilágyi Mihály','Garai Miklós','Cillei Ulrik'],'Erzsébet királyné komornája volt.'),
   q('Ki volt a kormányzó 1446 és 1452 között?',['Hunyadi János','Szilágyi Mihály','Garai Miklós','Vitéz János'],'A gyermek király mellett szinte a teljes uralkodói jogkört gyakorolta.'),
   q('Ki szervezte a keresztes hadat Nándorfehérvár felmentésére 1456-ban?',['Kapisztrán János','Vitéz János','Janus Pannonius','Boldog Özséb'],'Olasz ferences szerzetes volt.'),
-  q('Ki vezette Kinizsi Pál segítségével a magyar sereget Kenyérmezőnél (1479)?',['Báthory István erdélyi vajda','Szilágyi Mihály','Hunyadi László','Corvin János'],'Visszaverték az Erdélyre támadó török hadat.'),
+  q('Ki vezette Kinizsi Pál segítségével a magyar sereget Kenyérmezőnél (1479)?',['Báthory István erdélyi vajda','Szilágyi Mihály nándorfehérvári kapitány','Hunyadi László','Corvin János'],'Visszaverték az Erdélyre támadó török hadat.'),
   q('Ki volt Mátyás nevelője, akit az 1471-es összeesküvés után házi őrizetben tartott?',['Vitéz János','Janus Pannonius','Galeotto Marzio','Antonio Bonfini'],'Esztergomi érsek volt.'),
   q('Ki volt a nápolyi királylány, akinek jelentős szerepe volt a reneszánsz meghonosodásában?',['Beatrix','Erzsébet','Mária','Margit'],'Mátyás 1476-ban vette feleségül.'),
   q('Ki írta A magyarok krónikáját (1488)?',['Thuróczy János','Kézai Simon','Kálti Márk','Anonymus'],'Mátyás bíróságának ítélőmestere volt.'),
   q('Kit avattak szentté 1943-ban, IV. Béla leányát?',['Margitot','Erzsébetet','Máriát','Beatrixot'],'A Nyulak szigeti domonkos kolostorban élt.')]},
  w_szamok:{t:'Számok és adatok',g:'Évszámok, mennyiségek',type:'quiz',items:[
   q('Mennyi volt a kapuadó összege?',['18 dénár','20 dénár','1 forint','80 000 forint'],'1336-tól portánként fizették.'),
-  q('A bányabér (urbura) mekkora részét kapta meg a földbirtokos Károly reformja szerint?',['Egyharmadát','Felét','Tizedét','Egészét'],'Kétharmada továbbra is a királyt illette.'),
+  q('A bányabér (urbura) mekkora részét kapta meg a földbirtokos Károly reformja szerint?',['Egyharmadát','Kéttizedrészét','Tizedét','Egészét'],'Kétharmada továbbra is a királyt illette.'),
   q('Hány jobbágy után kellett egy könnyűlovast kiállítani az 1397-es temesvári országgyűlés szerint?',['20','10','50','100'],'Az intézkedés meghaladta az ország teherbíró képességét.'),
   q('Hány új végvárat emeltek Zsigmond idejében a déli határon?',['11','3','25','100'],'A végvári vonal 1521-ig megvédte az országot.'),
   q('Mekkora sereg indult 1443 őszén a hosszú hadjáratra?',['35 000 fős','5000 fős','100 000 fős','15 000 fős'],'Magyar, lengyel és délszláv sereg.'),
   q('Hány éves volt Mátyás, amikor királlyá választották?',['15','20','25','10'],'1458 januárjában választották meg.'),
   q('Mekkora lett a kincstár jövedelme Mátyás alatt (hadiadó egyszeri beszedésével)?',['500 000 forint','200 000 forint','1 800 000 forint','80 000 forint'],'A Zsigmond kori 200 000 forintról nőtt.'),
   q('Mekkora volt a fekete sereg állandóan fegyverben tartott része?',['15–20 000 fő','1–2000 fő','100 000 fő','35 000 fő'],'Nagy költséget jelentett.'),
-  q('Hány kötetes volt Mátyás könyvtára?',['2000–2500','200','20 000','50'],'A díszes kötésű könyveket corvináknak nevezik.'),
+  q('Hány kötetes volt Mátyás könyvtára?',['2000–2500','Alig 200–250','20 000','50'],'A díszes kötésű könyveket corvináknak nevezik.'),
   q('Hány lakosa volt Budának a XV. század végén?',['10–15 ezer','1–2 ezer','100 ezer','500 ezer'],'Európai mércével is jelentős település volt.')]},
  w_ok:{t:'Ok és következmény',g:'Miért történt, és mi lett belőle?',type:'quiz',items:[
   q('Miért vezette be Károly a kapuadót?',['Hogy pótolja az évenkénti pénzbeváltásból elmaradt bevételt','Hogy háborút indítson Nápoly ellen, és visszaszerezze családi örökségét ott','Hogy a bárókat megadóztassa, és ezzel megtörje tartományúri hatalmukat végleg','Hogy egyházat alapítson, és a püspökségek jövedelmét pótolja az adóból'],'Az értékálló aranyforint miatt megszűnt a kamara haszna.'),
@@ -168,31 +168,31 @@ const LEVELS={
   ['Mátyás és Beatrix házassága gyermektelen maradt.',true,'Ezért Corvin János számára akarta biztosítani a trónt.']]},
  w_igaz4:{t:'Igaz vagy hamis? Kulturális hagyaték',g:'Döntsd el, igaz-e az állítás',type:'tf',items:[
   ['Középkori történetíróink latinul alkottak.',true,'A kultúra latin nyelvű maradt.'],
-  ['A legkorábbi fennmaradt gesztánk Thuróczy krónikája.',false,'Kézai Simon Gesta Hungaroruma (1285 előtt).'],
+  ['A legkorábbi fennmaradt gesztánk Thuróczy krónikája.',false,'A legkorábbi Anonymus Gesta Hungaroruma (1200 körül); Kézai Simoné 1285 előtt született, Thuróczyé csak 1488-ban jelent meg.'],
   ['A pálos rend magyar alapítású.',true,'Boldog Özséb gyűjtötte össze a Pilis remetéit.'],
   ['A középkorban állandó egyetem jött létre Magyarországon.',false,'Az alapítások nem tudtak megerősödni.'],
   ['A gótika a XII. század végétől kezdett terjedni.',true,'A XI. században román stílusban építkeztek.'],
   ['A piros-fehér-zöld színhármas először 1848-ban fordult elő.',false,'Először 1557-ben.']]},
  w_kitolt1:{t:'Lyukas szöveg: az Anjouk',g:'Egészítsd ki a mondatokat',type:'cloze',items:[
-  {t:'Az Árpád-ház [[1301]]-ben halt ki.'},
-  {t:'A [[rozgonyi]] csatában Károly a szász polgárokkal összefogva győzte le az Abákat.'},
-  {t:'A bárók szolgálatába szegődött nemeseket [[familiárisoknak]] nevezték.'},
-  {t:'Nagy Lajos [[1370]]-ben megörökölte a lengyel trónt.'}]},
+  {t:'Az Árpád-ház [[1301]]-ben halt ki.',x:['1241','1308','1387']},
+  {t:'A [[rozgonyi]] csatában Károly a szász polgárokkal összefogva győzte le az Abákat.',x:['muhi','várnai','nikápolyi']},
+  {t:'A bárók szolgálatába szegődött nemeseket [[familiárisoknak]] nevezték.',x:['jobbágyoknak','báróknak','hospeseknek']},
+  {t:'Nagy Lajos [[1370]]-ben megörökölte a lengyel trónt.',x:['1342','1351','1387']}]},
  w_kitolt2:{t:'Lyukas szöveg: a török fenyegetés',g:'Egészítsd ki a mondatokat',type:'cloze',items:[
-  {t:'Zsigmond [[1396]]-ban Nikápolynál vereséget szenvedett.'},
-  {t:'A török haderő elitjét a [[janicsárok]] adták.'},
-  {t:'Hunyadi [[Várnánál]] vereséget szenvedett 1444 novemberében.'},
-  {t:'Nándorfehérvár várát 1456-ban [[Szilágyi]] Mihály védte.'}]},
+  {t:'Zsigmond [[1396]]-ban Nikápolynál vereséget szenvedett.',x:['1389','1444','1456']},
+  {t:'A török haderő elitjét a [[janicsárok]] adták.',x:['szpáhik','huszárok','zsoldosok']},
+  {t:'Hunyadi [[Várnánál]] vereséget szenvedett 1444 novemberében.',x:['Nándorfehérvárnál','Szegednél','Kenyérmezőnél']},
+  {t:'Nándorfehérvár várát 1456-ban [[Szilágyi]] Mihály védte.',x:['Hunyadi','Kinizsi','Garai']}]},
  w_kitolt3:{t:'Lyukas szöveg: Hunyadi Mátyás',g:'Egészítsd ki a mondatokat',type:'cloze',items:[
-  {t:'Mátyás 1463-ban visszavette a töröktől [[Jajca]] várát.'},
-  {t:'Mátyás a kapuadó helyett bevezette a [[füstpénzt]].'},
-  {t:'Mátyás zsoldoshadseregét később [[fekete]] seregnek nevezték.'},
-  {t:'A fekete sereg [[1485]]-ben elfoglalta Bécset.'}]},
+  {t:'Mátyás 1463-ban visszavette a töröktől [[Jajca]] várát.',x:['Várna','Galambóc','Drinápoly']},
+  {t:'Mátyás a kapuadó helyett bevezette a [[füstpénzt]].',x:['harmincadot','tizedet','urburát']},
+  {t:'Mátyás zsoldoshadseregét később [[fekete]] seregnek nevezték.',x:['vörös','sárkányos','arany']},
+  {t:'A fekete sereg [[1485]]-ben elfoglalta Bécset.',x:['1463','1479','1490']}]},
  w_kitolt4:{t:'Lyukas szöveg: kulturális hagyaték',g:'Egészítsd ki a mondatokat',type:'cloze',items:[
-  {t:'A latin gesta szó jelentése: viselt [[dolgok]].'},
-  {t:'A Képes Krónika szerzőjének több kutató [[Kálti]] Márkot tartja.'},
-  {t:'A pálos rendet Boldog [[Özséb]] alapította.'},
-  {t:'Az Árpád-sáv ősváltozatát [[Imre]] király készíttette 1196-ban.'}]},
+  {t:'A latin gesta szó jelentése: viselt [[dolgok]].',x:['ruhák','napok','háborúk']},
+  {t:'A Képes Krónika szerzőjének több kutató [[Kálti]] Márkot tartja.',x:['Kézai','Thuróczy','Vitéz']},
+  {t:'A pálos rendet Boldog [[Özséb]] alapította.',x:['Gellért','Kapisztrán','Asztrik']},
+  {t:'Az Árpád-sáv ősváltozatát [[Imre]] király készíttette 1196-ban.',x:['Géza','Zsigmond','Mátyás']}]},
  w_csop1:{t:'Károly vagy Lajos?',g:'Melyik Anjou uralkodóhoz tartozik?',type:'sort',cats:['I. Károly (1308–1342)','I. (Nagy) Lajos (1342–1382)'],items:[
   ['Rozgonyi csata',0],['Kapuadó bevezetése',0],['Visegrádi királytalálkozó',0],['Szent György Lovagrend alapítása',0],
   ['Nápolyi hadjáratok',1],['Ősiség törvénye',1],['Lengyel trón öröklése',1],['Egyetem alapítása Pécsett',1]]},
@@ -212,11 +212,11 @@ const LEVELS={
   q('Kiket mentesített a dekrétum a fizetés alól?',['A királyi és királynéi szolgákat, az egyházakat és a kiváltságos városokat','Minden jobbágyot, akinek telke nem érte el az egy kapu nagyságát sem','A kereskedőket, akik a vásárokban árulták portékájukat az ország területén','Csak a bányászokat, akik a királyi bányákban dolgoztak és adót fizettek'],'A kiváltságos rétegek mentesültek.',['[…] kivévén a mi királyi és királynéi szolgáinkat […] kivévén továbbá az egyházakat, városokat vagy másokat, akik nyilvánvaló kiváltságot, szabadságot élveznek […]','I. Károly 1342. évi dekrétumából'])]},
  w_forras2:{t:'Forrásnyomozó: a török fenyegetés',g:'Olvasd el a forrást, és válaszolj',type:'quiz',items:[
   q('Milyen néven említi Hunyadi Jánost a török forrás?',['Jankó','Murád','Ulászló','Gyaur'],'A hitetlenek seregét vezette.',['Az átkozott Jankó a müzülmánokat a két oldalon támadta meg, s Murád szultán két szárnyát […] visszanyomta.','Török Névtelen leírása a várnai csatáról, 1486']),
-  q('Ki gyűjtötte össze a keresztes népet Thuróczy szerint?',['Kapisztrán János fráter','Szilágyi Mihály','A magyar főurak','Murád szultán'],'Magyarország főurai a krónikás szerint tunyán, „mintha aludnának” viselkedtek.',['Magyarországbeli keresztet viselő számos népek is verődtek össze Kapisztrán János fráter alatt, hogy harcoljanak Krisztus nevéért.','Thuróczy János krónikájából, 1488']),
-  q('Hány teleknél többet nem adományozhatott örökösen a kormányzó?',['Harminckét teleknél','Húsz teleknél','Ezer teleknél','Semennyit'],'A rendek korlátozták a kormányzó hatalmát.',['A megválasztandó kormányzót akkora hatalom fogja megilletni, amekkora a királyi felséget, kivéve azt, hogy birtokokat az alább megírt mértéken túl [harminckét telek] örökösen nem adományozhat […]','A magyar rendek dekrétumai, 1446'])]},
+  q('Ki gyűjtötte össze a keresztes népet Thuróczy szerint?',['Kapisztrán János fráter','Szilágyi Mihály várkapitány','A magyar főurak','Murád szultán'],'Magyarország főurai a krónikás szerint tunyán, „mintha aludnának” viselkedtek.',['Magyarországbeli keresztet viselő számos népek is verődtek össze Kapisztrán János fráter alatt, hogy harcoljanak Krisztus nevéért.','Thuróczy János krónikájából, 1488']),
+  q('Hány teleknél többet nem adományozhatott örökösen a kormányzó?',['Harminckét teleknél','Kétszázötven teleknél','Ezer teleknél','Semennyit'],'A rendek korlátozták a kormányzó hatalmát.',['A megválasztandó kormányzót akkora hatalom fogja megilletni, amekkora a királyi felséget, kivéve azt, hogy birtokokat az alább megírt mértéken túl [harminckét telek] örökösen nem adományozhat […]','A magyar rendek dekrétumai, 1446'])]},
  w_forras3:{t:'Forrásnyomozó: Hunyadi Mátyás',g:'Olvasd el a forrást, és válaszolj',type:'quiz',items:[
   q('Mennyit kellett fizetni portánként a rendelet szerint?',['20 dénárt','18 dénárt','1 forintot','80 000 forintot'],'Ez Mátyás 1467-es adóreformja.',['Nemkülönben a fizetés portánként legyen, mégpedig úgy, hogy ha egy egész telken vagy ülésen […] egy portán belül csak egy (család) lakik, az fizessen 20 dénárt.','Mátyás király 1467. évi rendeletéből']),
-  q('Hogyan fizettek, ha ketten laktak egy telken?',['Mindkettőjük egy és egy fél porta szerint','Csak az egyikük fizetett','Egyikük sem fizetett','Fél porta szerint együtt'],'Így nőtt a beérkező adó mennyisége.',['Ha pedig ketten kapnának egy telket és egy telek földjét egy portán belül, mindkettőjük fizessen egy és egy fél porta szerint.','Mátyás király 1467. évi rendeletéből'])]},
+  q('Hogyan fizettek, ha ketten laktak egy telken?',['Mindkettőjük egy és egy fél porta szerint','Csak az idősebbikük fizetett egy teljes portát','Egyikük sem fizetett','Fél porta szerint együtt'],'Így nőtt a beérkező adó mennyisége.',['Ha pedig ketten kapnának egy telket és egy telek földjét egy portán belül, mindkettőjük fizessen egy és egy fél porta szerint.','Mátyás király 1467. évi rendeletéből'])]},
  w_forras4:{t:'Forrásnyomozó: kulturális hagyaték',g:'Olvasd el a forrást, és válaszolj',type:'quiz',items:[
   q('Miért fontos ez a szöveg a magyar művelődéstörténetben?',['Magyar nyelvű nyelvemlék','A legrégebbi latin krónika','Királyi oklevél','Az első nyomtatott könyv'],'A tihanyi alapítólevél és az Ómagyar Mária-siralom mellett említi a tankönyv.',['Látjátok feleim szümtükkel, mik vogymuk: isa, pur es homou vogymuk.','Halotti beszéd (részlet)']),
   q('Miért ajánlotta fel IV. Béla leányát az Úrnak?',['Az ország tatároktól való megmentéséért','Hogy elkerülje a cseh házasságot','Hogy királynő legyen','Hogy a pálos rendet támogassa'],'Margit később fogadalmára hivatkozva elutasította a cseh királlyal tervezett házasságot.',['Béla a tatár pusztítás miatti elkeseredésében leányát felajánlotta az Úrnak Magyarország megmentéséért. Megfogadta, ha a tatároktól megszabadul az ország, leányát apácának adja.','Szent Margit legendája (tankönyvi összefoglalás)'])]},
@@ -224,9 +224,9 @@ const LEVELS={
   q('Ki vezette be a kapuadót és a nemesfém-monopóliumot?',['I. Károly','Nagy Lajos','Zsigmond','Mátyás'],'Gazdasági reformjai révén értékálló aranyforintot veretett.'),
   q('Ki indított két hadjáratot Nápolyba?',['Nagy Lajos','I. Károly','Mátyás','Albert'],'Öccse, András meggyilkolását akarta megtorolni.'),
   q('Ki lett német király, cseh király és német-római császár is?',['Zsigmond','Mátyás','Nagy Lajos','I. Ulászló'],'1410, 1420, 1433.'),
-  q('Melyik király esett el Várnánál?',['I. (Jagelló) Ulászló','Albert','V. László','Zsigmond'],'1444 novemberében.'),
+  q('Melyik király esett el Várnánál?',['I. (Jagelló) Ulászló','I. (Luxemburgi) Zsigmond','V. László','Zsigmond'],'1444 novemberében.'),
   q('Ki fejeztette le Hunyadi Lászlót?',['V. László','Mátyás','Zsigmond','III. Frigyes'],'Mátyást fogságba vetette.'),
-  q('Ki egyesítette elsőként a hétszer vágott mezőt és a kettős keresztet a ma ismert módon?',['I. (Jagelló) Ulászló','III. Béla','Mátyás','IV. Béla'],'Uralkodott 1440–1444 között.')]},
+  q('Ki egyesítette elsőként a hétszer vágott mezőt és a kettős keresztet a ma ismert módon?',['I. (Jagelló) Ulászló','I. (Luxemburgi) Zsigmond','Mátyás','IV. Béla'],'Uralkodott 1440–1444 között.')]},
 
  m_fogalom:{t:'Fogalomkártyák',g:'Kulcsfogalmak',type:'flash',items:[]}
 };
@@ -267,7 +267,7 @@ LESSONS[3].steps[4].imgs=[I('w_cimer','Magyarország mai címere')];
 /* ---- képfelismerés ---- */
 const QI=(t,o,f,img)=>Object.assign(q(t,o,f),{img:'img/'+img+'.webp'});
 LEVELS.w_kep1={t:'Képfelismerés: az Anjouk',g:'Mit látsz a képen?',type:'quiz',items:[
- QI('Melyik csatát ábrázolja a Képes Krónika miniatúrája?',['A rozgonyi csatát (1312)','A muhi csatát','A várnai csatát','A nikápolyi csatát'],'Károly az Abákat győzte le.','w_rozgony'),
+ QI('Melyik csatát ábrázolja a Képes Krónika miniatúrája?',['A rozgonyi csatát (1312)','A nándorfehérvári csatát (1456)','A várnai csatát','A nikápolyi csatát'],'Károly az Abákat győzte le.','w_rozgony'),
  QI('Kinek az aranyforintja látható a képen?',['I. Károlyé','Mátyásé','Zsigmondé','IV. Béláé'],'Előoldalán Keresztelő Szent János, hátoldalán az Anjouk liliomos címere.','w_aranyforint'),
  QI('Melyik esemény színhelye a képen látható vár?',['Az 1335-ös királytalálkozóé','A rozgonyi csatáé','Mátyás megválasztásáé','A tatárjárásé'],'A visegrádi vár romja.','w_visegrad'),
  QI('Melyik királyt ábrázolja a Képes Krónika a trónon, hívei körében?',['Nagy Lajost','I. Károlyt','Mátyást','Zsigmondot'],'Uralkodott 1342–1382 között.','w_lajos'),
@@ -281,9 +281,9 @@ LEVELS.w_kep2={t:'Képfelismerés: a török fenyegetés',g:'Mit látsz a képen
 LEVELS.w_kep3={t:'Képfelismerés: Hunyadi Mátyás',g:'Mit látsz a képen?',type:'quiz',items:[
  QI('Kit ábrázol Fadrusz János kolozsvári lovas szobra?',['Hunyadi Mátyást','Hunyadi Jánost','Szent Istvánt','Nagy Lajost'],'Hadvezérei között Kinizsi Pál és Báthory István.','w_matyas_szobor'),
  QI('Kit fogad Mátyás Benczúr Gyula festményén?',['A pápai követeket','A török követeket','A cseh rendeket','Beatrixot'],'A festő uralkodói pompát akart láttatni.','w_matyas_udvar'),
- QI('Ki látható a XV. századi miniatúrán?',['Vitéz János esztergomi érsek','Kapisztrán János','Thuróczy János','Kálti Márk'],'Mátyás nevelője volt.','w_vitez'),
- QI('Kivel néz szembe Mátyás a domborművön?',['Feleségével, Beatrixszal','Hunyadi Jánossal','III. Frigyessel','Corvin Jánossal'],'1476-ban házasodtak össze.','w_matyas_beatrix'),
- QI('Melyik bányavárosban verték a képen látható aranyforintot?',['Körmöcbányán','Budán','Kassán','Pécsett'],'Mátyás körmöci aranyforintja.','w_matyas_forint')]};
+ QI('Ki látható a XV. századi miniatúrán?',['Vitéz János esztergomi érsek','Janus Pannonius pécsi püspök, költő','Thuróczy János','Kálti Márk'],'Mátyás nevelője volt.','w_vitez'),
+ QI('Kivel néz szembe Mátyás a domborművön?',['Feleségével, Beatrixszal','Édesanyjával, Szilágyi Erzsébettel','III. Frigyessel','Corvin Jánossal'],'1476-ban házasodtak össze.','w_matyas_beatrix'),
+ QI('Melyik bányavárosban verték a képen látható aranyforintot?',['Körmöcbányán','Székesfehérváron','Kassán','Pécsett'],'Mátyás körmöci aranyforintja.','w_matyas_forint')]};
 LEVELS.w_kep4={t:'Képfelismerés: kulturális hagyaték',g:'Mit látsz a képen?',type:'quiz',items:[
  QI('Mit ír a szerzetes a Képes Krónika képén?',['Gesztát','Oklevelet','Törvénykönyvet','Bibliafordítást'],'A geszta a viselt dolgokat beszéli el.','w_geszta_iro'),
  QI('Melyik szerzetesrend kolostorának romjai láthatók Nagyvázsonyban?',['A pálos rendé','A bencés rendé','A ciszterci rendé','A ferences rendé'],'A pálos rend magyar alapítású.','w_vazsony'),
@@ -293,8 +293,8 @@ LEVELS.w_kep4={t:'Képfelismerés: kulturális hagyaték',g:'Mit látsz a képen
 
 /* ---- térképek (Történelmi atlasz) ---- */
 const TU={img:'img/a_20a.webp',W:1080,H:1059,pts:{'Trencsén':[345,113],'Rozgony':[640,133],'Kassa':[612,138],'Visegrád':[425,258],'Fehérvár':[373,326],'Kőszeg':[215,290],'Várad':[671,348],'Kolozsvár':[813,380],'Nándorfehérvár':[546,633]}};
-const HJ={img:'img/a_22a.webp',W:1600,H:1074,pts:{'Várna':[1571,760],'Nándorfehérvár':[560,529],'Rigómező':[589,931],'Nikápoly':[1146,686],'Marosszentimre':[960,242],'Drinápoly':[1435,1046],'Galambóc':[710,533],'Szeged':[528,237]}};
-const MK={img:'img/a_22b.webp',W:1600,H:942,pts:{'Bécs':[326,461],'Kenyérmező':[825,705],'Vászló':[1143,589],'Szabács':[551,831],'Jajca':[366,872],'Boroszló':[417,146],'Buda':[499,535],'Olmütz':[398,337]}};
+const HJ={img:'img/a_22a.webp',W:1600,H:1074,pts:{'Várna':[1571,760],'Nándorfehérvár':[560,529],'Rigómező':[589,931],'Nikápoly':[1156,686],'Marosszentimre':[960,242],'Drinápoly':[1435,1046],'Galambóc':[710,533],'Szeged':[528,237]}};
+const MK={img:'img/a_22b.webp',W:1600,H:942,pts:{'Bécs':[326,461],'Kenyérmező':[825,705],'Vászló':[1143,589],'Szabács':[551,831],'Jajca':[366,872],'Boroszló':[417,146],'Buda':[499,535],'Olmütz':[386,304]}};
 LEVELS.w_terkep1={t:'Térkép: tartományurak és Anjouk',g:'Koppints a megnevezett helyre',type:'map',map:TU,items:[
  {n:'Rozgony',f:'1312: Károly a szász polgárokkal összefogva legyőzte az Abákat.'},
  {n:'Kassa',f:'Polgárai szembekerültek az Abákkal; Károly a város mellé állt.'},

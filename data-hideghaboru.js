@@ -218,20 +218,20 @@ LEVELS.xii33_kep={t:'Kép- és ábraelemzés: a kétpólusú világ',g:'Válaszo
  QI('Melyik szervezet székháza ez?',['Az ENSZ-é','A NATO-é','A Népszövetségé','A Világbanké'],'New Yorkban épült 1949–1950-ben.','xii33_ensz'),
  QI('Melyik szervezet zászlaját látod?',['Az ENSZ-ét','A NATO-ét','A Varsói Szerződését','Az Európai Unióét'],'A földgömböt olajágak veszik körül.','xii33_zaszlo'),
  QI('Melyik valuta állt a rendszer középpontjában?',['Az amerikai dollár','Az angol font','A német márka','A francia frank'],'Egy uncia arany árát 35 dollárban rögzítették.','xii33_bretton'),
- QI('Melyik árucsoport aránya volt a legnagyobb a Marshall-tervben?',['Élelmiszer, takarmány, trágya','Gépek és járművek','Üzemanyag','Gyapot'],'A szállítmányok 32 százalékát tette ki.','xii33_aru'),
+ QI('Melyik árucsoport aránya volt a legnagyobb a Marshall-tervben?',['Élelmiszer, takarmány, trágya','Gépek, járművek és hadianyagok','Üzemanyag','Gyapot'],'A szállítmányok 32 százalékát tette ki.','xii33_aru'),
  QI('Melyik évben menekültek a legtöbben az NDK-ból?',['1953-ban','1949-ben','1959-ben','1961-ben'],'Ebben az évben verték le a munkásfelkelést.','xii33_menekulok'),
  QI('Hányszorosa volt az amerikai GNP a szovjetnek 1950-ben?',['Körülbelül háromszorosa','Körülbelül tízszerese','Nagyjából azonos volt','Körülbelül a fele'],'381 milliárd dollár áll 126 milliárddal szemben.','xii33_gnp'),
- QI('Melyik esemény helyszínét ábrázolja a kép?',['Az 1944-es pénzügyi konferenciáét','A fultoni beszédét','A párizsi békekötését','A potsdami konferenciáét'],'A szálloda az Egyesült Államokban, Bretton Woodsban áll.','xii33_hotel')]};
+ QI('Melyik esemény helyszínét ábrázolja a kép?',['Az 1944-es pénzügyi konferenciáét','Az 1945-ös san franciscói konferenciáét','A párizsi békekötését','A potsdami konferenciáét'],'A szálloda az Egyesült Államokban, Bretton Woodsban áll.','xii33_hotel')]};
 LEVELS.xii34_kep={t:'Kép- és ábraelemzés: a hidegháború',g:'Válaszolj a képek alapján',type:'quiz',items:[
  QI('Kik találkoztak a képen 1961-ben?',['Hruscsov és Kennedy','Sztálin és Truman','Mao és Eisenhower','Castro és Kennedy'],'A találkozó helyszíne Bécs volt.','xii34_kennedy'),
  QI('Ki látható Hruscsov mellett az űrrepülés évében?',['Jurij Gagarin','Klement Vorosilov','Lavrentyij Berija','Ivan Konyev'],'1961-ben elsőként járt a világűrben.','xii34_gagarin'),
  QI('Mit bizonyított ez a légi felvétel?',['Szovjet rakétákat telepítettek Kubába','A szovjetek blokád alá vették Berlint','Észak-Korea átlépte a határt','Kína atombombát robbantott'],'A felvételek 1962 októberében készültek.','xii34_raketa'),
  QI('Melyik eseményt ünnepelték a képen?',['Az osztrák államszerződést','A berlini blokád végét','A NATO megalakulását','A párizsi békét'],'1955-ben a bécsi Belvedere palota előtt gyűltek össze.','xii34_osztrak'),
  QI('Melyik háború lezárásához kapcsolódik a kép?',['A koreai háborúéhoz','Az indokínai háborúéhoz','A szuezi háborúéhoz','A görög polgárháborúéhoz'],'Panmindzsonban fegyverszünetet kötöttek.','xii34_panmin'),
- QI('Melyik város esik a Kubában telepített fegyverek hatósugarába a térkép alapján?',['Washington','London','Moszkva','Párizs'],'Az Egyesült Államok nagy része elérhető volt Kubából.','xii34_hato'),
+ QI('Melyik város esik a Kubában telepített fegyverek hatósugarába a térkép alapján?',['Washington','London és Párizs','Moszkva','Párizs'],'Az Egyesült Államok nagy része elérhető volt Kubából.','xii34_hato'),
  QI('Kik ülnek egy asztalnál a képen?',['Hruscsov, Mao és Ho Si Minh','Sztálin, Mao és Tito','Nehru, Nasszer és Tito','Hruscsov, Kennedy és Castro'],'1959-ben még nem szakítottak nyíltan.','xii34_mao')]};
 LEVELS.xii35_kep={t:'Kép- és ábraelemzés: a gyarmatok felszabadulása',g:'Válaszolj a képek alapján',type:'quiz',items:[
- QI('Miért ül rokka mellett Gandhi?',['A hazai textil használatára buzdított','Ruhagyárat igazgatott','Angol szövetet reklámozott','Takácsként kereste kenyerét'],'Az angol textíliák bojkottját hirdette meg.','xii35_gandhi2'),
+ QI('Miért ül rokka mellett Gandhi?',['A hazai textil használatára buzdított','Az angol textilgyárak termékeit reklámozta','Angol szövetet reklámozott','Takácsként kereste kenyerét'],'Az angol textíliák bojkottját hirdette meg.','xii35_gandhi2'),
  QI('Mi volt Gandhi foglalkozása Dél-Afrikában?',['Ügyvéd','Orvos','Katonatiszt','Lelkész'],'A felirat is erre utal: „attorney”.','xii35_gandhi1'),
  QI('Melyik programhoz tartozik a látható kohó?',['A nagy ugráshoz','A Marshall-tervhez','A Schuman-tervhez','Az indiai bojkotthoz'],'Falusi kohókkal akarták növelni az acéltermelést.','xii35_koho'),
  QI('Ki volt a Kuomintang képen látható vezetője?',['Csang Kaj-sek','Mao Ce-tung','Ho Si Minh','Szün Jat-szen'],'1949-ben Tajvanra szorult vissza.','xii35_csang'),

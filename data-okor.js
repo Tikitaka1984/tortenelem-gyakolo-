@@ -66,8 +66,8 @@ const LESSONS=[
  steps:[
  {h:'Róma alapítása, etruszk hatások',html:'<p>A latinok a Kr. e. 2. évezred végén érkeztek Itáliába, és a Tiberis folyótól délre, <b>Latiumban</b> telepedtek le. A hagyomány szerint <b>Kr. e. 753</b>-ban alapították Rómát; a monda <b>Romulushoz és Remushoz</b> köti az alapítást.</p><p>Róma fejlődésére a szomszédos <b>etruszkok</b> hatottak a legjobban: Róma hét királyából az utolsó három etruszk volt. Tőlük ered több hatalmi jelvény (bíborszegélyű tóga, vesszőnyaláb a bárddal), a latin ábécé alapja, a <b>boltozat</b>, valamint a mocsárlecsapolás és az útépítés tudománya.</p><p>Az etruszkok temetéseken viadalokat tartottak; ezek mintájára szervezték később a rómaiak – vallási tartalom nélkül – a <b>gladiátori játékokat</b>.</p>',
   terms:[['Latium','a Tiberistől délre fekvő vidék, a latinok szállásterülete'],['Etruszkok','Rómától északra élő, fejlett városi kultúrájú nép'],['Boltozat','nagy terek lefedésére szolgáló íves szerkezet, etruszk eredetű']]},
- {h:'A római jog és a latin nyelv',html:'<p>A jog a római állami és mindennapi élet egyik alappillére volt. A jogszabályok egységbe foglalására a Keletrómai Birodalomban került sor: <b>Justinianus</b> császár elkészíttette a <b>Corpus Juris Civilist</b> (<b>529</b>). Ez a XII táblás törvényektől a saját koráig dolgozta fel a római jogot.</p><p>A rómaiak számos ma is érvényes alapelvet fogalmaztak meg: „nem minden tisztességes, amit szabad”, az <b>ártatlanság vélelme</b>, és hogy a bűnért csak az <b>elkövetőt</b> lehet felelősségre vonni, a családját nem. Tőlük ered a jog felosztása <b>magánjogra és közjogra</b>.</p><p>A köztársaság korában a gyerekek a <b>XII táblás törvények</b> szövegén tanultak írni és olvasni. A hódítással terjedt a latin nyelv és a római életmód: ez a <b>romanizáció</b>. Mivel a katolikus egyház nyelve is a latin volt, a középkorban a latin maradt a műveltség nyelve.</p>',
-  terms:[['Corpus Juris Civilis','Justinianus római jogi gyűjteménye (529)'],['Ártatlanság vélelme','senki sem tekinthető bűnösnek, amíg bűnösségét nem bizonyították'],['Romanizáció','a latin nyelv, a római életmód és kultúra átvétele a birodalomban'],['XII táblás törvények','a római jog korai, írásba foglalt alapja']]},
+ {h:'A római jog és a latin nyelv',html:'<p>A jog a római állami és mindennapi élet egyik alappillére volt. A jogszabályok egységbe foglalására a Keletrómai Birodalomban került sor: <b>Justinianus</b> császár elkészíttette a <b>Corpus Juris Civilist</b> (<b>529–534</b>). Ez a XII táblás törvényektől a saját koráig dolgozta fel a római jogot.</p><p>A rómaiak számos ma is érvényes alapelvet fogalmaztak meg: „nem minden tisztességes, amit szabad”, az <b>ártatlanság vélelme</b>, és hogy a bűnért csak az <b>elkövetőt</b> lehet felelősségre vonni, a családját nem. Tőlük ered a jog felosztása <b>magánjogra és közjogra</b>.</p><p>A köztársaság korában a gyerekek a <b>XII táblás törvények</b> szövegén tanultak írni és olvasni. A hódítással terjedt a latin nyelv és a római életmód: ez a <b>romanizáció</b>. Mivel a katolikus egyház nyelve is a latin volt, a középkorban a latin maradt a műveltség nyelve.</p>',
+  terms:[['Corpus Juris Civilis','Justinianus római jogi gyűjteménye (529–534)'],['Ártatlanság vélelme','senki sem tekinthető bűnösnek, amíg bűnösségét nem bizonyították'],['Romanizáció','a latin nyelv, a római életmód és kultúra átvétele a birodalomban'],['XII táblás törvények','a római jog korai, írásba foglalt alapja']]},
  {h:'A város és élete',html:'<p>A római civilizáció alapvetően <b>városi kultúra</b> volt. A tiszta ivóvizet <b>vízvezetékek</b> akár több tíz kilométerről juttatták a városokba; szerkezetük a <b>boltozat</b> volt, a víz áramlását a gravitáció biztosította. A szennyvizet <b>csatornák</b> vezették el, vízöblítéses nyilvános vécék is működtek.</p><p>Minden réteg körében népszerűek voltak a hatalmas <b>fürdők</b>, ahová a tisztálkodás mellett a társas együttlét kedvéért jártak. A politikusok és a császárok a plebs jóindulatáért sok fürdőt építtettek (pl. Caracalla fürdője).</p><p>A jómódúak kertvárosi házakban (<b>domus</b>) és fényűző <b>villákban</b> éltek, a városi köznép (<b>plebs</b>) többemeletes <b>bérházakban</b> (<b>insula</b> = sziget). Ezekben alacsony volt a belmagasság, ritka a folyóvíz, és gyakran pusztítottak tűzvészek.</p>',
   terms:[['Vízvezeték','boltíves szerkezetű, gravitációval működő vízellátó építmény'],['Insula','„sziget”: a római köznép többemeletes bérháza'],['Domus','a jómódú rómaiak saját háza'],['Plebs','a római városi köznép']]},
  {h:'Szórakozás: amfiteátrum és cirkusz',html:'<p>A tömeg leginkább az ünnepi játékokat kedvelte, amelyek a <b>plebs indulatait</b> is levezették. A szórakozás csúcspontja a <b>gladiátorok viadala</b> volt, amelyek számára <b>amfiteátrumokat</b> (körszínházakat) emeltek. A római <b>Colosseum</b> lelátóin közel <b>50 000</b> ember foglalhatott helyet; volt állatviadal, „tengeri csata” és gladiátorharc is.</p><p>A színházakat kevesebben látogatták; a nép az egyszerű jeleneteket és a vaskos humort kedvelte. Rómában az első állandó színházat <b>Pompeius</b> építtette a Kr. e. 1. században.</p><p>A <b>Circus Maximus</b> óriási tömeget fogadott be; a <b>kocsiverseny</b> volt a legnépszerűbb. Már az ókorban voltak szurkolótáborok (zöldek, kékek), a szurkolásba politika is keveredett.</p>',
@@ -76,9 +76,9 @@ const LESSONS=[
   terms:[['Limes','a Római Birodalom megerősített határvonala'],['Borostyánút','Itáliát a Balti-tenger vidékével összekötő kereskedelmi út'],['Pannónia','római provincia a Dunántúl területén'],['Itinerárium','útvonalleírás vagy útvonaltérkép állomásokkal és távolságokkal']]}],
  check:[
  q('Melyik nép hatott leginkább a korai Róma fejlődésére?',['Az etruszkok','A kelták','A föníciaiak','A makedónok'],'Róma utolsó három királya etruszk volt.'),
- q('Mikor készült el a Corpus Juris Civilis?',['529-ben','Kr. e. 753-ban','Kr. e. 9-ben','Kr. u. 193-ban'],'Justinianus császár rendeletére.'),
+ q('Mikor készült a Corpus Juris Civilis?',['529 és 534 között','Kr. e. 451 és 449 között','Kr. e. 27 és 14 között','284 és 305 között'],'Justinianus császár rendeletére; az első rész, a Codex 529-ben jelent meg.'),
  q('Miért volt fontos Pannónia Róma számára?',['A Duna vonala védte Itáliát, és rajta át vezetett a borostyánút','Itt bányászták a birodalom aranyának és ezüstjének nagy részét','Innen szállították Rómába a gabona legnagyobb részét','Itt állomásozott a birodalmi flotta, amely a tengert őrizte'],'A tartományt Augustus hódította meg.')],
- sum:['Róma alapítása (monda): Kr. e. 753; etruszk hatás: királyok, jelvények, ábécé, boltozat, útépítés, gladiátorjátékok előzménye.','Római jog: Corpus Juris Civilis (529, Justinianus); ártatlanság vélelme, magánjog és közjog; latin nyelv, romanizáció.','Város: vízvezeték, csatorna, fürdők; domus, villa, insula (bérház).','Szórakozás: gladiátorviadalok az amfiteátrumban (Colosseum, kb. 50 000 hely), kocsiverseny a Circus Maximusban.','Utak, mérföldkövek, itinerárium; Pannónia: Augustus (Kr. e. 9), Duna, borostyánút, limes, Aquincum; Septimius Severus (193).'],
+ sum:['Róma alapítása (monda): Kr. e. 753; etruszk hatás: királyok, jelvények, ábécé, boltozat, útépítés, gladiátorjátékok előzménye.','Római jog: Corpus Juris Civilis (529–534, Justinianus); ártatlanság vélelme, magánjog és közjog; latin nyelv, romanizáció.','Város: vízvezeték, csatorna, fürdők; domus, villa, insula (bérház).','Szórakozás: gladiátorviadalok az amfiteátrumban (Colosseum, kb. 50 000 hely), kocsiverseny a Circus Maximusban.','Utak, mérföldkövek, itinerárium; Pannónia: Augustus (Kr. e. 9), Duna, borostyánút, limes, Aquincum; Septimius Severus (193).'],
  practice:[]}
 ];
 
@@ -96,7 +96,7 @@ const LEVELS={
   {t:'Nagy Sándor uralkodása',y:'Kr. e. 336–323'},
   {t:'Pannónia meghódítása Augustus alatt',y:'Kr. e. 9'},
   {t:'Septimius Severus, Pannónia helytartója császár lesz',y:'Kr. u. 193'},
-  {t:'A Corpus Juris Civilis elkészül',y:'529'}]},
+  {t:'A Corpus Juris Civilis összeállítása',y:'529–534'}]},
  o_kicsoda:{t:'Ki volt ő?',g:'Uralkodók, gondolkodók, alkotók',type:'quiz',items:[
   q('Melyik fáraó építtette a legnagyobb piramist?',['Kheopsz','Tutanhamon','IV. Amenhotep','Ehnaton'],'A piramisok a fáraók múmiáját védték.'),
   q('Ki vezette be Aton napisten kizárólagos tiszteletét?',['IV. Amenhotep','Kheopsz','Hammurapi','Tutanhamon'],'Nevét Ehnatonra változtatta.'),
@@ -109,9 +109,9 @@ const LEVELS={
   q('Ki számította ki a Föld kerületét?',['Eratoszthenész','Arisztotelész','Thalész','Hérodotosz'],'Az alexandriai könyvtár vezetője volt.'),
   q('Ki alkotta a Diszkoszvető szobrot?',['Müron','Pheidiasz','Platón','Periklész'],'Klasszikus kori görög szobrász.'),
   q('A monda szerint ki a római nép ősapja?',['Aeneas','Romulus','Remus','Hektor'],'Az égő Trójából menekült Itáliába.'),
-  q('Melyik császár készíttette el a Corpus Juris Civilist?',['Justinianus','Augustus','Septimius Severus','Caracalla'],'529-ben.'),
+  q('Melyik császár készíttette el a Corpus Juris Civilist?',['Justinianus','Augustus','Septimius Severus','Caracalla'],'529 és 534 között.'),
   q('Kinek a nevéhez fűződik Pannónia meghódítása?',['Augustus','Julius Caesar','Justinianus','Septimius Severus'],'Kr. e. 9-ben.'),
-  q('Melyik pannóniai helytartóból lett római császár 193-ban?',['Septimius Severus','Caracalla','Augustus','Pompeius'],'A pannóniai légiók támogatták.')]},
+  q('Melyik pannóniai helytartóból lett római császár 193-ban?',['Septimius Severus','Marcus Ulpius Traianus','Augustus','Pompeius'],'A pannóniai légiók támogatták.')]},
  o_szamok:{t:'Számok és adatok',g:'Évszámok, mennyiségek',type:'quiz',items:[
   q('Hány fokra osztjuk a kört a mezopotámiai hagyomány nyomán?',['360','100','400','240'],'A hatvanas számrendszer emléke.'),
   q('Hány hónapos naptárt használtak Mezopotámiában?',['12','10','13','24'],'Hatévente kiegészítő hónapot iktattak be.'),
@@ -175,29 +175,29 @@ const LEVELS={
   ['Pannónia hódításkori lakói kelta törzsek voltak.',true,'Nem hoztak létre egységes államot.'],
   ['A romanizáció Pannóniában már a Kr. e. 1. században befejeződött.',false,'A Kr. u. 3. század végére fejeződött be.']]},
  o_kitolt1:{t:'Lyukas szöveg: többistenhitű vallások',g:'Egészítsd ki a mondatokat',type:'cloze',items:[
-  {t:'A sokistenhívő vallás másik neve: [[politeizmus]].'},
-  {t:'A legnagyobb piramist [[Kheopsz]] fáraó építtette.'},
-  {t:'IV. Amenhotep nevét [[Ehnatonra]] változtatta.'},
-  {t:'A görög főisten, Zeusz az [[Olümposz]] hegyén élt.'},
-  {t:'Az első feljegyzett olümpiai játékok éve Kr. e. [[776]].'}]},
+  {t:'A sokistenhívő vallás másik neve: [[politeizmus]].',x:['monoteizmus','ateizmus','filozófia']},
+  {t:'A legnagyobb piramist [[Kheopsz]] fáraó építtette.',x:['Tutanhamon','Ehnaton','Ramszesz']},
+  {t:'IV. Amenhotep nevét [[Ehnatonra]] változtatta.',x:['Tutanhamonra','Kheopszra','Ramszeszre']},
+  {t:'A görög főisten, Zeusz az [[Olümposz]] hegyén élt.',x:['Akropolisz','Parnasszosz','Sínai']},
+  {t:'Az első feljegyzett olümpiai játékok éve Kr. e. [[776]].',x:['753','490','1200']}]},
  o_kitolt2:{t:'Lyukas szöveg: a Közel-Kelet civilizációi',g:'Egészítsd ki a mondatokat',type:'cloze',items:[
-  {t:'Mezopotámia görög szó, jelentése: [[Folyóköz]].'},
-  {t:'A termelés kerete Mezopotámiában a [[templomgazdaság]] volt.'},
-  {t:'Mezopotámia népeinek írása az [[ékírás]].'},
-  {t:'Az egyiptomi írásjeleket [[hieroglifáknak]] nevezzük.'},
-  {t:'Klasszikus pénzt először [[Lüdiában]] vertek.'}]},
+  {t:'Mezopotámia görög szó, jelentése: [[Folyóköz]].',x:['Napkelet','Kettős város','Termékeny félhold']},
+  {t:'A termelés kerete Mezopotámiában a [[templomgazdaság]] volt.',x:['céh','városállam','villagazdaság']},
+  {t:'Mezopotámia népeinek írása az [[ékírás]].',x:['hieroglifa','betűírás','rovásírás']},
+  {t:'Az egyiptomi írásjeleket [[hieroglifáknak]] nevezzük.',x:['ékjeleknek','rúnáknak','betűknek']},
+  {t:'Klasszikus pénzt először [[Lüdiában]] vertek.',x:['Egyiptomban','Babilonban','Rómában']}]},
  o_kitolt3:{t:'Lyukas szöveg: a görög civilizáció',g:'Egészítsd ki a mondatokat',type:'cloze',items:[
-  {t:'A görög város piaca és központja az [[agora]].'},
-  {t:'A görög színjátszás [[Dionüszosz]] isten tiszteletéből alakult ki.'},
-  {t:'Platón tanítványa [[Arisztotelész]] volt.'},
-  {t:'„A történetírás atyja” [[Hérodotosz]].'},
-  {t:'Nagy Sándor egyiptomi városalapítása [[Alexandria]].'}]},
+  {t:'A görög város piaca és központja az [[agora]].',x:['akropolisz','forum','gümnaszion']},
+  {t:'A görög színjátszás [[Dionüszosz]] isten tiszteletéből alakult ki.',x:['Apollón','Arész','Poszeidón']},
+  {t:'Platón tanítványa [[Arisztotelész]] volt.',x:['Szókratész','Thuküdidész','Periklész']},
+  {t:'„A történetírás atyja” [[Hérodotosz]].',x:['Homérosz','Szókratész','Pheidiasz']},
+  {t:'Nagy Sándor egyiptomi városalapítása [[Alexandria]].',x:['Memphisz','Théba','Karthágó']}]},
  o_kitolt4:{t:'Lyukas szöveg: a római civilizáció',g:'Egészítsd ki a mondatokat',type:'cloze',items:[
-  {t:'A latinok a Tiberistől délre, [[Latiumban]] telepedtek le.'},
-  {t:'A római jog gyűjteménye, a Corpus Juris Civilis [[529]]-ben készült el.'},
-  {t:'A római köznép bérházait [[insulának]] nevezték.'},
-  {t:'Róma legnagyobb amfiteátruma a [[Colosseum]].'},
-  {t:'Pannónia meghódítása [[Augustus]] nevéhez fűződik.'}]},
+  {t:'A latinok a Tiberistől délre, [[Latiumban]] telepedtek le.',x:['Etruriában','Szicíliában','Pannóniában']},
+  {t:'A római jog gyűjteménye, a Corpus Juris Civilis [[Justinianus]] császár rendeletére készült.',x:['Augustus','Traianus','Diocletianus']},
+  {t:'A római köznép bérházait [[insulának]] nevezték.',x:['villának','forumnak','therméknek']},
+  {t:'Róma legnagyobb amfiteátruma a [[Colosseum]].',x:['Pantheon','Forum Romanum','Circus Maximus']},
+  {t:'Pannónia meghódítása [[Augustus]] nevéhez fűződik.',x:['Nero','Constantinus','Julius Caesar']}]},
  o_csop1:{t:'Egyiptom vagy Hellász?',g:'Melyik vallásra jellemző?',type:'sort',cats:['Egyiptom','Hellász'],items:[
   ['Mumifikálás',0],['Ozirisz, a holtak istene',0],['Aton-kultusz',0],['Piramisok és sziklasírok',0],
   ['Delphoi jósda',1],['Olümpiai játékok',1],['Zeusz az Olümposzon',1],['Szertartásokat a választott tisztviselők végezték',1]]},
@@ -240,7 +240,7 @@ const TERMS=[
  ['Politeizmus','Sokistenhit: több isten tisztelete.'],['Mítosz','Nemzedékről nemzedékre szálló elbeszélés az élet alapvető kérdéseiről.'],['Mumifikálás','A holttest tartósítása; az egyiptomiak szerint a túlvilági élet feltétele.'],['Piramis','A fáraók hatalmas sírépítménye.'],['Olümpiai játékok','Zeusz tiszteletére négyévente rendezett vallási és sportünnep (Kr. e. 776-tól).'],['Hellenizálódás','A görög kultúra és vallás elemeinek átvétele (pl. Rómában).'],
  ['Újkőkor','A csiszolt kőeszközök, a növénytermesztés és az állattenyésztés kora.'],['Öntözéses földművelés','Csatornákkal végzett földművelés a csapadékszegény ókori Keleten.'],['Templomgazdaság','Az állam vagy a templom tulajdonában álló, önellátó nagybirtok.'],['Despotizmus','Korlátlan egyeduralom.'],['Ékírás','Agyagtáblába nyomott, ék alakú jelekből álló mezopotámiai írás.'],['Hieroglif írás','Az egyiptomiak „szent véset” nevű írása.'],['Zikkurat','Mezopotámiai toronytemplom.'],['Talióelv','A „szemet szemért” elve.'],
  ['Agora','A görög város piactere és központja.'],['Oszloprendek','Dór, jón és korinthoszi: a görög építészet alapformái.'],['Filozófia','„A bölcsesség szeretete”: a világ és az ember alapkérdéseit vizsgáló gondolkodás.'],['Szofisták','A meggyőzés művészetét tanító vándor bölcselők.'],['Hellenizmus','A görög és a keleti kultúra ötvözete Nagy Sándor hódításai után.'],['Muszeion','Az alexandriai tudományos központ és könyvtár.'],
- ['Etruszkok','Rómától északra élő, fejlett városi kultúrájú nép.'],['Corpus Juris Civilis','Justinianus római jogi gyűjteménye (529).'],['Romanizáció','A latin nyelv és a római életmód terjedése a birodalomban.'],['Insula','A római köznép többemeletes bérháza.'],['Amfiteátrum','Körszínház, a gladiátori játékok helyszíne.'],['Limes','A Római Birodalom megerősített határvonala.'],['Borostyánút','Itáliát a Balti-tenger vidékével összekötő kereskedelmi út.'],['Pannónia','Római provincia a Dunántúl területén, Kr. e. 9-től.']];
+ ['Etruszkok','Rómától északra élő, fejlett városi kultúrájú nép.'],['Corpus Juris Civilis','Justinianus római jogi gyűjteménye (529–534).'],['Romanizáció','A latin nyelv és a római életmód terjedése a birodalomban.'],['Insula','A római köznép többemeletes bérháza.'],['Amfiteátrum','Körszínház, a gladiátori játékok helyszíne.'],['Limes','A Római Birodalom megerősített határvonala.'],['Borostyánút','Itáliát a Balti-tenger vidékével összekötő kereskedelmi út.'],['Pannónia','Római provincia a Dunántúl területén, Kr. e. 9-től.']];
 
 const I=(f,cap)=>({src:'img/'+f+'.webp',cap:cap});
 LESSONS[0].cover='img/y_delphoi.webp';
@@ -276,7 +276,7 @@ LEVELS.o_kep1={t:'Képfelismerés: vallás és játékok',g:'Mit látsz a képen
 LEVELS.o_kep2={t:'Képfelismerés: az ókori Kelet',g:'Mit látsz a képen?',type:'quiz',items:[
  QI('Milyen írás látható az agyagtáblán?',['Ékírás','Hieroglif írás','Görög betűírás','Latin írás'],'Mezopotámiában használták.','y_ekiras'),
  QI('Milyen építmény látható a rajzon?',['Mezopotámiai toronytemplom (zikkurat)','Egyiptomi piramis lépcsőzetes formában','Görög templom oszlopsor nélkül','Perzsa királyi palota teraszokkal'],'Agyagtéglából emelték.','x_zikkurat'),
- QI('Miből készült az első, Lüdiában vert érme?',['Elektronból, természetes arany-ezüst ötvözetből','Bronzból, a kínai érmék mintájára','Tiszta ezüstből, athéni mintára','Rézből, a föníciai rudak mintájára'],'A Kr. e. 7. században.','y_erme_ludia'),
+ QI('Miből készült az első, Lüdiában vert érme?',['Elektronból, természetes arany-ezüst ötvözetből','Bronzból, a kínai kagyló- és késpénzek mintájára öntve','Tiszta ezüstből, athéni mintára','Rézből, a föníciai rudak mintájára'],'A Kr. e. 7. században.','y_erme_ludia'),
  QI('Mit mutat a kép?',['Egyiptomi múmiát','Mezopotámiai istenszobrot','Római szarkofágot','Görög vázát'],'A mumifikálás az emberi test megismeréséhez is vezetett.','x_mumia')]};
 LEVELS.o_kep3={t:'Képfelismerés: a görög civilizáció',g:'Mit látsz a képen?',type:'quiz',items:[
  QI('Mi helyettesíti az oszlopokat ezen az athéni szentélyen?',['Nőalakok, kariatidák','Férfiszobrok, atlaszok','Oroszlánszobrok','Faoszlopok'],'Pallasz Athéné szentélye.','y_kariatidak'),
@@ -284,7 +284,7 @@ LEVELS.o_kep3={t:'Képfelismerés: a görög civilizáció',g:'Mit látsz a kép
  QI('Melyik korszak szobra a Borjúvivő?',['A korai (archaikus) koré','A klasszikus koré','A hellenizmusé','A római császárkoré'],'Merev testtartás jellemzi.','y_borjuvivo'),
  QI('Mire szolgált a képen látható tárgy?',['A színészek maszkja volt a görög színházban','Halotti maszk volt a fáraók sírjában','Pajzsdísz volt a makedón falanxban','Pénzérme volt Athénban'],'A nagy méretek miatt karikírozott jelmezt viseltek.','y_maszk'),
  QI('Ki látható a képen?',['Nagy Sándor','Periklész','Platón','Arisztotelész'],'Arisztotelész tanítványa volt.','y_nagysandor'),
- QI('Melyik építmény rekonstrukciója látható?',['Az alexandriai világítótorony','A bábeli torony','A Colosseum','Az athéni Akropolisz'],'Az ókori világ hét csodájának egyike.','y_vilagitotorony')]};
+ QI('Melyik építmény rekonstrukciója látható?',['Az alexandriai világítótorony','A babiloni Istár-kapu és tornya','A Colosseum','Az athéni Akropolisz'],'Az ókori világ hét csodájának egyike.','y_vilagitotorony')]};
 LEVELS.o_kep4={t:'Képfelismerés: a római civilizáció',g:'Mit látsz a képen?',type:'quiz',items:[
  QI('Melyik épület látható a képen?',['A Colosseum','A Circus Maximus','Caracalla fürdője','A Pantheon'],'Közel 50 000 néző fért el benne.','y_colosseum'),
  QI('Milyen építmény látható a képen?',['Római vízvezeték','Római diadalív','Római híd a Tiberisen','Római városfal'],'A boltozat több szinten.','y_vizvezetek'),

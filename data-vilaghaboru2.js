@@ -250,11 +250,11 @@ const LEVELS={
  xii31_kitolt:{t:'Lyukas szöveg: Magyarország pusztulása',g:'Egészítsd ki a mondatokat',type:'cloze',items:[
   {t:'Az 1944. [[október]] 15-i kiugrási kísérlet kudarca után [[Szálasi]] Ferenc vette át a hatalmat.'},
   {t:'Raoul [[Wallenberg]] svéd diplomata [[menlevelekkel]] mentette az üldözötteket.'},
-  {t:'A polgári lakosok szovjet kényszermunkáját [[málenkij robotnak]] nevezték.'},
+  {t:'A polgári lakosok szovjet kényszermunkáját [[málenkij robotnak]] nevezték.',x:['munkaszolgálatnak','kollektivizálásnak','robotnapnak']},
   {t:'A [[kassai]] kormányprogram a magyarok [[kollektív]] bűnösségét mondta ki.'}]},
  xii32_kitolt:{t:'Lyukas szöveg: a háború jellemzői',g:'Egészítsd ki a mondatokat',type:'cloze',items:[
-  {t:'A hátországot is sújtó küzdelem a [[totális]] háború.'},
-  {t:'1945 februárjában a szövetségesek lerombolták [[Drezdát]].'},
+  {t:'A hátországot is sújtó küzdelem a [[totális]] háború.',x:['hideg','villám','gerilla']},
+  {t:'1945 februárjában a szövetségesek lerombolták [[Drezdát]].',x:['Rómát','Zürichet','Stockholmot']},
   {t:'A megszállók a [[partizánok]] támadásait a polgári lakosságon torolták meg, például [[Lidicében]].'},
   {t:'A háborús bűnösök fő pere [[Nürnbergben]] zajlott, legmagasabb rangú vádlottja [[Göring]] volt.'}]},
 
@@ -381,7 +381,7 @@ LEVELS.xii29_kep={t:'Kép- és ábraelemzés: Magyarország a háborúban',g:'V�
 LEVELS.xii30_kep={t:'Kép- és ábraelemzés: a holokauszt',g:'Válaszolj a képek alapján',type:'quiz',items:[
  QI('Mi volt a célja ennek a jelnek?',['A zsidónak minősítettek megkülönböztetése','Katonai kitüntetés','Egyesületi tagság jelzése','Az élelmiszer-ellátásra jogosultak jelölése'],'Németországban 1941 szeptemberétől volt kötelező.','xii30_csillag'),
  QI('Mi történt ebben az épületben 1942 januárjában?',['A népirtás végrehajtásáról egyeztettek','A német kapitulációt írták alá a tábornokok','A háborús bűnösöket ítélték el','A sárga csillagot törölték el'],'Berlin egyik elővárosában, Wannseeben áll.','xii30_wannsee'),
- QI('Melyik tábor kapuját látod?',['Auschwitz–Birkenauét','Dachauét','Bergen-Belsenét','Treblinkáét'],'A magyar deportáltak többségét ide hurcolták.','xii30_auschwitz'),
+ QI('Melyik tábor kapuját látod?',['Auschwitz–Birkenauét','Theresienstadt–Terezínét','Bergen-Belsenét','Treblinkáét'],'A magyar deportáltak többségét ide hurcolták.','xii30_auschwitz'),
  QI('Melyik mű borítóját látod?',['Egy bujkáló kislány naplójáét','Egy szociográfiáét','Egy hadijelentésekből összeállított kötetét','Egy törvénygyűjteményét'],'Anne Frank 1942 és 1944 között vezette.','xii30_anne'),
  QI('Kiknek állít emléket ez az alkotás?',['A roma holokauszt áldozatainak','A doni hősi halottaknak','Budapest ostromának áldozatainak','A málenkij robot elhurcoltjainak'],'Háromszög formája a megkülönböztető jelre utal.','xii30_romaeml'),
  QI('Hogyan értelmezhető az ábra?',['A megkülönböztetés lépésről lépésre fokozódott','A jogokat egyetlen nap alatt vonták meg','A korlátozások 1938 után enyhültek','A folyamat a háborúval kezdődött'],'A fokozatosság a veszély felismerését is nehezítette.','xii30_ut'),

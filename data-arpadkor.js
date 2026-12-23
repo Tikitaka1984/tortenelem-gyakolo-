@@ -19,7 +19,7 @@ const LESSONS=[
   terms:[['Kalandozás','a honfoglaló magyarság 9–10. századi hadjáratai'],['Táltos','a honfoglaló magyarok sámánjainak magyar neve'],['Rovásírás','tisztázatlan eredetű, hangjelölő betűírás'],['Székely','bizonytalan eredetű, magyar nyelvű népcsoport']]}],
  check:[
  q('Melyik nyelvcsaládba tartozik a magyar nyelv?',['Az uráli nyelvcsaládba (finnugor ág)','Az indoeurópai nyelvcsaládba','A türk nyelvcsaládba','A sémi nyelvcsaládba'],'A magyar nyelv a Kr. e. 1. évezred első felében alakult ki.'),
- q('Mi közrejátszhatott abban, hogy a magyarok a Kárpát-medencébe költöztek?',['A besenyők elpusztították az etelközi szállásokat','A kazárok meghívták őket','A frankok földet adtak nekik','Éhínség tört ki Etelközben'],'A besenyőket a bolgárok (vagy a bizánciak) bérelték fel.'),
+ q('Mi közrejátszhatott abban, hogy a magyarok a Kárpát-medencébe költöztek?',['A besenyők elpusztították az etelközi szállásokat','A kazárok új szállásterületet jelöltek ki számukra','A frankok földet adtak nekik','Éhínség tört ki Etelközben'],'A besenyőket a bolgárok (vagy a bizánciak) bérelték fel.'),
  q('Melyik csata tette vitathatatlanná a honfoglalást?',['A 907-es pozsonyi csata','A 955-ös augsburgi csata','A 1241-es muhi csata','A 933-as merseburgi csata'],'A magyarok a bajor sereget győzték le.')],
  sum:['A magyar nyelv uráli (finnugor) eredetű; az írott források a 9. századtól szólnak a magyarokról.','Nyelvészeti modell: Urál → Magna Hungaria → Levédia (8. sz.) → Etelköz (830-as évek); a régészeti kutatások ezt részben cáfolják.','Etelközben a hét törzs szövetségének fejedelme Álmos lett (vérszerződés).','Honfoglalás: hagyomány szerint 895, Vereckei-hágó; 907: pozsonyi csata.','Kalandozások: hadjáratok Itália, Nyugat-Európa és Bizánc ellen; hitvilág: sámánizmus, táltos, világfa.'],
  practice:[]},
@@ -75,7 +75,7 @@ const LESSONS=[
  {h:'IV. Béla és az ország újjáépítése',html:'<p>A visszatérő IV. Béla szakított korábbi politikájával: földeket adományozott, az új tulajdonost <b>kővár</b> építésére kötelezve; ő maga Buda és Visegrád várát építtette. Lányát, <b>Margitot</b> Istennek ajánlotta, a Nyulak szigetén domonkos apácakolostort építtetett számára.</p><p>A megfogyatkozott lakosság pótlására telepeseket hívott. Újra – ezúttal sikeresen – letelepítette a <b>kunokat</b> és a velük érkező <b>jászokat</b> az Alföldre. Északról szlávok, keletről és délről románok, nyugatról német (szász) telepesek érkeztek; a felvidéki bányatelepek <b>bányavárosi</b> rangot kaptak. A királyi vitézek (<b>szerviensek</b>) a kialakuló nemesség soraiba emelkedhettek.</p><p>Az ország rövidesen visszaszerezte korábbi pozícióját: az <b>1285-ben</b> ismét betörő mongol hadakat a magyarok sikerrel megállították.</p><blockquote>Nekünk is, egész Európának is üdvösebb lesz, ha a Dunát várakkal erősítjük.<cite>IV. Béla levele IV. Ince pápához, 1250</cite></blockquote>',
   terms:[['Jászok','a kunokkal együtt letelepített nép'],['Szerviens','királyi vitéz, a kialakuló köznemesség őse'],['Szent Margit','IV. Béla lánya, domonkos apáca a Nyulak szigetén']]}],
  check:[
- q('Mikor zajlott a muhi csata?',['1241. április 11-én','1242 tavaszán','1222-ben','1285-ben'],'A Sajó folyónál, Muhi mezején.'),
+ q('Mikor zajlott a muhi csata?',['1241. április 11-én','1242 márciusának végén','1222-ben','1285-ben'],'A Sajó folyónál, Muhi mezején.'),
  q('Mi a tankönyv szerint a mongolok kivonulásának legvalószínűbb oka?',['A sikeres magyar ellenállás és a mongolok veszteségei','Ögödej nagykán halála miatt a vezérek hazatértek kánválasztásra gyűlni','A pápa keresztes hadjárata felszabadította az országot a mongol uralom alól','A kunok visszatérése és szövetsége kényszerítette távozásra a mongolokat'],'Ennyi erődített helyre nem készültek, kevés ostromgépet hoztak.'),
  q('Mire kötelezte IV. Béla az új birtokosokat a tatárjárás után?',['Kővár építésére','Keresztes hadjáratra','Tized fizetésére','Kunok befogadására'],'Ő maga Buda és Visegrád várát építtette.')],
  sum:['Dzsingisz kán a 13. század elején egyesítette a mongolokat; Batu kán 1240-ben elfoglalta Kijevet.','II. András (1205–1235) várbirtokokat adományozott, kialakult a bárói réteg; IV. Béla (1235–1270) visszavette a birtokokat.','IV. Béla befogadta Kötöny kunjait; Kötöny meggyilkolása után a kunok elvonultak.','1241. április 11.: muhi csata; a király Trau várába menekült; 1242 tavaszán a mongolok kivonultak.','Újjáépítés: kővárak, telepesek (kunok, jászok, szászok), bányavárosok; 1285: a mongol betörés visszaverése.'],
@@ -115,28 +115,28 @@ const LEVELS={
   q('Hány törzs alkotta az etelközi törzsszövetséget?',['Hét','Öt','Tíz','Három'],'A törzsnevek ma is élnek helységnevekben.'),
   q('A vármegye jövedelmének mekkora része illette az ispánt?',['Egyharmada','Fele','Egytizede','Egésze'],'A többi a királyt illette.'),
   q('Hány püspökség létezett valószínűleg István halálakor?',['Nyolc','Kettő','Huszonöt','Egy'],'A váci és a bihari alapításával rövidesen tízre emelkedett.'),
-  q('Mennyi ideig maradt Horvátország a Magyar Királyság társországa?',['Több mint 800 évig','Kb. 50 évig','Kb. 200 évig','Kb. 10 évig'],'Perszonálunióban egyesültek.'),
+  q('Mennyi ideig maradt Horvátország a Magyar Királyság társországa?',['Több mint 800 évig','Kevesebb mint 50 évig','Kb. 200 évig','Kb. 10 évig'],'Perszonálunióban egyesültek.'),
   q('Hány fős lehetett a Magyarországra törő mongol haderő a tankönyv szerint?',['Kb. 100 ezer','Kb. 10 ezer','Kb. 1 millió','Kb. 20 ezer'],'IV. Béla serege 10–20 ezer fős volt.'),
   q('A népesség hány százaléka pusztult el a tatárjárás következtében?',['15–20 százaléka','1–2 százaléka','50 százaléka','80 százaléka'],'Kb. 300–400 ezer fő a kétmillióból.'),
-  q('Hány év telt el István halála (1038) és szentté avatása (1083) között?',['45','38','83','55'],'1083 − 1038 = 45.'),
-  q('Hány évig uralkodott I. László (1077–1095)?',['18','20','12','77'],'1095 − 1077 = 18.'),
-  q('Hány évvel a muhi csata (1241) után verték vissza a magyarok az újabb mongol betörést (1285)?',['44','24','41','14'],'1285 − 1241 = 44.'),
-  q('Hány év telt el a pozsonyi csata (907) és István koronázása (1000) között?',['93','107','73','100'],'1000 − 907 = 93.')]},
+  q('Melyik évben avatták szentté Istvánt I. László kezdeményezésére?',['1083-ban','1038-ban','1000-ben','1192-ben'],'István 1038-ban halt meg; 1192-ben I. Lászlót avatták szentté.'),
+  q('Melyik királyunk uralkodott 1077 és 1095 között?',['I. (Szent) László','(Könyves) Kálmán','III. Béla','I. András'],'Őt Könyves Kálmán követte a trónon.'),
+  q('Mi történt az újabb mongol betöréskor, 1285-ben?',['A magyarok visszaverték a támadókat','A mongolok Muhinál ismét győztek','A király ismét Dalmáciába menekült','Az ország a mongolok adófizetője lett'],'A tatárjárás után épült kővárak is segítették a védekezést.'),
+  q('Melyik a helyes időrend?',['Pozsonyi csata – Géza követsége Quedlinburgban – István koronázása','Géza követsége Quedlinburgban – pozsonyi csata – István koronázása','Pozsonyi csata – István koronázása – Géza követsége Quedlinburgban','István koronázása – pozsonyi csata – Géza követsége Quedlinburgban'],'907, 973 és 1000.')]},
  v_ok:{t:'Ok és következmény',g:'Miért történt, és mi lett belőle?',type:'quiz',items:[
   q('Mi kedvezett a honfoglaló magyaroknak a Kárpát-medencében?',['Nem alakult ki erős államhatalom a térségben','A frankok meghívták őket','A medence lakatlan volt','A bolgárok szövetséget kötöttek velük'],'Az avar állam összeomlott, a szláv államok gyengék voltak.'),
   q('Miért fordult Géza a nyugati kereszténység felé?',['Felismerte a megváltozott külpolitikai helyzetet (erős Bizánc és Német-római Birodalom)','A pápa erre kényszerítette, miután kiközösítéssel fenyegette meg őt','A kalandozások sikerei miatt szövetségeseket keresett nyugati hódításaihoz','Mert a magyarok többsége már keresztény volt, csak a vezetés maradt pogány'],'973-ban követeket küldött Quedlinburgba.'),
-  q('Mi biztosította a magyar egyház önállóságát?',['Az esztergomi érsekség megalapítása','A tized bevezetése','A bencések érkezése','A székesfehérvári bazilika'],'Más országok püspökségei sokáig német főhatóság alá tartoztak.'),
+  q('Mi biztosította a magyar egyház önállóságát?',['Az esztergomi érsekség megalapítása','A székesfehérvári bazilika felépítése','A bencések érkezése','A székesfehérvári bazilika'],'Más országok püspökségei sokáig német főhatóság alá tartoztak.'),
   q('Mi volt a célja Kálmán öröklési törvényének (adománybirtokok visszaszállása)?',['A királyi birtokállomány védelme','Az egyház gazdagítása','A nemzetségi birtoklás visszaállítása','A kunok letelepítése'],'A későbbi adománybirtokok fiú utód híján visszaszálltak a királyra.'),
   q('Mi lett a következménye II. András birtokadományozási politikájának?',['Csökkent a királyi birtokállomány, kialakult a bárói réteg','Megerősödött a vármegyei katonaság, mert a birtokosok katonát állítottak','Megszűntek a nagybirtokok, és a király visszaszerezte korábbi földjeit','A kunok letelepedtek az Alföldön, és beolvadtak a magyar társadalomba'],'A bárók részt kívántak venni a politikai döntésekben.'),
-  q('Miért fogadta be IV. Béla a kunokat?',['Haderőt remélt tőlük a mongolok ellen','Hogy megtérítse a magyarokat','Hogy elűzze a szászokat','Mert a pápa kérte'],'Kötöny kunjai azonban elhagyták az országot.'),
+  q('Miért fogadta be IV. Béla a kunokat?',['Haderőt remélt tőlük a mongolok ellen','Hogy megszerezze a kunok dél-oroszországi földjeit','Hogy elűzze a szászokat','Mert a pápa kérte'],'Kötöny kunjai azonban elhagyták az országot.'),
   q('Miért kötelezte IV. Béla az új birtokosokat kővár építésére?',['Mert a tatárjáráskor a megerősített helyek ellen tudtak állni','Mert a kőfaragók munkát kerestek, és a király foglalkoztatni akarta őket','Mert a pápa előírta, hogy minden birtokos kőtemplomot és várat építsen','A városok szépítése érdekében, hogy azok méltók legyenek a királysághoz'],'„…üdvösebb lesz, ha a Dunát várakkal erősítjük.”'),
   q('Mi volt a tatárjárás egyik demográfiai következménye?',['Telepesek érkeztek: kunok, jászok, szlávok, románok, németek','Megnőtt a népesség, mert a mongolok sok foglyot telepítettek az országba','Minden telepes elhagyta az országot, és a falvak nagy része üresen maradt','Megszűntek a városok, lakóik pedig a vármegyék falvaiba költöztek szét'],'A népesség 15–20 százaléka elpusztult.')]},
  v_szim:{t:'Döntési helyzetek',g:'Mit tennél a korabeli szereplő helyében?',type:'quiz',items:[
   q('Helyzet: Géza fejedelem vagy 973-ban. Bizánc megerősödött, nyugaton létrejött a Német-római Birodalom. Mit teszel?',['Követeket küldesz a császárhoz, lezárod a kalandozásokat, hittérítőket kérsz','Új kalandozást indítasz nyugatra, hogy zsákmánnyal erősítsd meg hatalmadat','Szövetséget kötsz a besenyőkkel Bizánc ellen, és kelet felé terjeszkedsz','Visszaköltözöl Etelközbe, ahol a törzsek biztonságban élhetnek tovább'],'Géza döntése a Rómához való csatlakozást jelentette.'),
   q('Helyzet: István vagy, Koppány a főhatalmat követeli. Kikre támaszkodsz?',['A feleségem kíséretével érkezett német lovagokra','A pogány törzsfőkre, akik a régi rend fenntartását ígérték cserébe','A besenyőkre, akik lovas segédcsapatokat küldtek a trónviszály idejére','A bizánci császárra, aki sereget ígért a korona elismerése fejében'],'István német lovagok segítségével győzte le Koppányt.'),
-  q('Helyzet: István vagy, fiad, Imre 1031-ben meghalt. Kit jelölsz utódnak?',['Unokaöcsémet, Orseolo Pétert','Vazult','Koppány fiát','Gellért püspököt'],'Vazult, aki ezt nem fogadta el, megvakíttatta.'),
+  q('Helyzet: István vagy, fiad, Imre 1031-ben meghalt. Kit jelölsz utódnak?',['Unokaöcsémet, Orseolo Pétert','Unokatestvéremet, Vazult és a fiait','Koppány fiát','Gellért püspököt'],'Vazult, aki ezt nem fogadta el, megvakíttatta.'),
   q('Helyzet: IV. Béla vagy 1241 tavaszán, a mongolok közelednek. Hogyan erősíted a tábort a Sajó mellett?',['Szekérvárat állítasz','Szétszórtan táboroztatod a sereget','Visszavonulsz Etelközbe','Feloszlatod a sereget'],'B. Szabó János szerint a szekérvár tudatos döntés volt.'),
-  q('Helyzet: IV. Béla vagy 1242 után, az ország elnéptelenedett. Mit teszel?',['Telepeseket hívsz, kővárak építését rendeled el','Visszaveszed a birtokokat a báróktól','Kivonulsz Dalmáciába','Megszünteted a vármegyéket'],'Újra befogadta a kunokat és a jászokat is.')]},
+  q('Helyzet: IV. Béla vagy 1242 után, az ország elnéptelenedett. Mit teszel?',['Telepeseket hívsz, kővárak építését rendeled el','Visszaveszed az összes birtokot a báróktól és az egyháztól','Kivonulsz Dalmáciába','Megszünteted a vármegyéket'],'Újra befogadta a kunokat és a jászokat is.')]},
 
  v_par1:{t:'Párosító: őstörténet',g:'Melyik fogalomhoz melyik magyarázat tartozik?',type:'pair',items:[
   ['Finnugor','Az uráli nyelvcsalád ága'],['Magna Hungaria','A Volga vidéki „Régi Magyarország”'],['Levédia','Szállásterület a Kazár Birodalom fennhatósága alatt'],['Etelköz','Szállásterület a Dnyeper és a Kárpátok között'],['Kabarok','Kazár néptöredék'],['Vérszerződés','A hét törzsfő szövetségkötése'],['Kalandozás','10. századi hadjáratok nyugatra és délre'],['Táltos','A sámán magyar neve']]},
@@ -178,24 +178,24 @@ const LEVELS={
 
  v_kitolt1:{t:'Lyukas szöveg: őstörténet',g:'Egészítsd ki a mondatokat',type:'cloze',items:[
   {t:'A 830-as években a magyarok a [[kabarokkal]] együtt [[Etelközbe]] költöztek.'},
-  {t:'Etelközben a hét törzs fejedelmévé [[Álmost]] választották.'},
-  {t:'A honfoglalók valószínűleg a [[Vereckei-hágón]] át érkeztek.'},
-  {t:'A honfoglalást a [[907]]-es pozsonyi csata zárta le.'}]},
+  {t:'Etelközben a hét törzs fejedelmévé [[Álmost]] választották.',x:['Gézát','Koppányt','Vazult']},
+  {t:'A honfoglalók valószínűleg a [[Vereckei-hágón]] át érkeztek.',x:['Vaskapun','Ojtozi-szoroson','Dévényi-kapun']},
+  {t:'A honfoglalást a [[907]]-es pozsonyi csata zárta le.',x:['895','933','955']}]},
  v_kitolt2:{t:'Lyukas szöveg: államalapítás',g:'Egészítsd ki a mondatokat',type:'cloze',items:[
-  {t:'István a somogyi [[Koppányt]] német lovagok segítségével győzte le.'},
-  {t:'A vármegye élén az [[ispán]] állt.'},
-  {t:'A magyar egyház önállóságát az [[esztergomi]] érsekség biztosította.'},
-  {t:'Az egyház javára a termény tizedrészét, a [[tizedet]] kellett beszolgáltatni.'}]},
+  {t:'István a somogyi [[Koppányt]] német lovagok segítségével győzte le.',x:['Vazult','Gézát','Ajtonyt']},
+  {t:'A vármegye élén az [[ispán]] állt.',x:['nádor','bán','vajda']},
+  {t:'A magyar egyház önállóságát az [[esztergomi]] érsekség biztosította.',x:['mainzi','salzburgi','passaui']},
+  {t:'Az egyház javára a termény tizedrészét, a [[tizedet]] kellett beszolgáltatni.',x:['robotot','kapuadót','urburát']}]},
  v_kitolt3:{t:'Lyukas szöveg: megszilárdulás',g:'Egészítsd ki a mondatokat',type:'cloze',items:[
-  {t:'I. László 1091-ben haddal vonult [[Horvátországba]].'},
-  {t:'Kálmán műveltségéért a [[könyves]] jelzőt kapta.'},
-  {t:'III. Béla az oklevelek kiállítására létrehozta a [[kancelláriát]].'},
-  {t:'A királyi jogon szedett jövedelmek a [[regálék]].'}]},
+  {t:'I. László 1091-ben haddal vonult [[Horvátországba]].',x:['Havasalföldre','Csehországba','Lengyelországba']},
+  {t:'Kálmán műveltségéért a [[könyves]] jelzőt kapta.',x:['vak','nagy','igazságos']},
+  {t:'III. Béla az oklevelek kiállítására létrehozta a [[kancelláriát]].',x:['országgyűlést','egyetemet','vármegyét']},
+  {t:'A királyi jogon szedett jövedelmek a [[regálék]].',x:['tizedek','bandériumok','privilégiumok']}]},
  v_kitolt4:{t:'Lyukas szöveg: tatárjárás',g:'Egészítsd ki a mondatokat',type:'cloze',items:[
-  {t:'A mongol törzseket [[Dzsingisz]] kán egyesítette.'},
-  {t:'II. András 1222-ben kiadta az [[Aranybullát]].'},
-  {t:'A muhi csata a [[Sajó]] folyónál zajlott 1241. április 11-én.'},
-  {t:'IV. Béla az új birtokosokat [[kővár]] építésére kötelezte.'}]},
+  {t:'A mongol törzseket [[Dzsingisz]] kán egyesítette.',x:['Batu','Kuthen','Attila']},
+  {t:'II. András 1222-ben kiadta az [[Aranybullát]].',x:['Tripartitumot','Magna Cartát','Képes Krónikát']},
+  {t:'A muhi csata a [[Sajó]] folyónál zajlott 1241. április 11-én.',x:['Rába','Lajta','Maros']},
+  {t:'IV. Béla az új birtokosokat [[kővár]] építésére kötelezte.',x:['katedrális','kolostor','földvár']}]},
 
  v_csop1:{t:'Nyelvészet vagy régészet?',g:'Melyik vándorlási modellhez tartozik az állítás?',type:'sort',cats:['Nyelvészeti-írásos modell','Régészeti (újabb) modell'],items:[
   ['Több évszázados vándorlás',0],['Huzamosabb tartózkodás a Kazár Birodalomban',0],['Levédia a 8. században',0],['Török jövevényszavak a földművelésből',0],
@@ -212,13 +212,13 @@ const LEVELS={
   ['Kővárak építése',1],['Kunok és jászok letelepítése az Alföldre',1],['Margit a Nyulak szigetén',1],['Az 1285-ös betörés visszaverése',1]]},
 
  v_forras1:{t:'Forrásnyomozó: őstörténet',g:'Olvasd el a forrást, és válaszolj',type:'quiz',items:[
-  q('Milyen életmódra utal a forrás?',['Vándorló, nomád állattartásra','Városi kézművességre','Tengeri kereskedelemre','Kolostori életre'],'Sátraikkal a sarjadó füvet követték.',['A magyar pedig a türkök egyik fajtája. […] Sátraik vannak és együtt vonulnak a sarjadó fűvel és a zöld vegetációval.','Ibn Ruszta és Gardizi, 10. század első fele']),
+  q('Milyen életmódra utal a forrás?',['Vándorló, nomád állattartásra','Városi kézművességre és céhes iparra','Tengeri kereskedelemre','Kolostori életre'],'Sátraikkal a sarjadó füvet követték.',['A magyar pedig a türkök egyik fajtája. […] Sátraik vannak és együtt vonulnak a sarjadó fűvel és a zöld vegetációval.','Ibn Ruszta és Gardizi, 10. század első fele']),
   q('Milyen kettős fejedelemségre utal a forrás?',['A névleges kende és a ténylegesen uralkodó gyula','A király és a pápa kettős hatalmára a keresztény királyság irányításában','A kán és a császár közös uralmára a sztyeppei népek szövetségében','Két egyenrangú királyra, akik felosztották egymás között az országot'],'Egyes történészek feltételezik a kettős fejedelemséget.',['Főnökük neve kende. Ez azonban csak névleges címe királyuknak, minthogy azt az embert, aki királyként uralkodik fölöttük, gyulának hívják.','Ibn Ruszta, 10. század első fele']),
   q('Mivel indokolja a honfoglalást a nyugati forrás?',['A besenyők kiűzték a magyarokat szállásaikról','Attila örökségének visszaszerzésével','A frankok meghívásával','Éhínséggel'],'Anonymus ezzel szemben Attila földjének elfoglalásáról ír.',['[A magyarokat] saját szállásaikból kiűzték a vele szomszédos népek, akiket besenyőknek hívnak…','Regino apát, 908']),
   q('Milyen harcmodort ír le a bizánci császár?',['Távolharcot, lesvetést, színlelt meghátrálást','Gyalogos közelharcot, zárt rendben, pajzsfal mögül előrenyomulva','Várostromot, ostromgépekkel és a falak aláásásával hosszú hónapokig','Tengeri csatát, gyors hajókkal és görögtűzzel az ellenség ellen'],'A nomád lovasíjász taktika.',['Jobbára a távolharcban, a lesvetésekben, az ellenség bekerítésében, a színlelt meghátrálásban és visszafordulásban […] lelik kedvüket.','Bölcs Leó bizánci császár: Taktika'])]},
  v_forras2:{t:'Forrásnyomozó: államalapítás',g:'Olvasd el a forrást, és válaszolj',type:'quiz',items:[
   q('Mit biztosított a törvény?',['A szabad rendelkezést a saját és az adományozott vagyon felett, és annak öröklését','A nemzetségi közös tulajdont, amelyet a nemzetség tagjai együtt birtokoltak','Az egyház minden birtokának elvételét és a királyi kincstárba olvasztását','A királyi birtokok szabad eladását a bárók és a nemesek részére'],'A magántulajdon védelme.',['…mindenki szabadon rendelkezzék mind a saját vagyona, mind a királytól nyert adományok felett, míg él […] és halála után fiai hasonló tulajdonjoggal örököljenek.','István király második törvénykönyve, 1030–1038']),
-  q('Melyik ispáni feladatra utal közvetve a törvény?',['Az adószedésre (a király részének kezelésére)','A papok felszentelésére','A kereskedelem tiltására','A koronázásra'],'A vármegye jövedelmének kétharmada a királyé volt.',['Ha valaki az ispánok közül a király részét elsikkasztja, adja vissza a csalást, és annak kétszeresével adjon elégtételt.','István király első törvénykönyve, 1001 körül']),
+  q('Melyik ispáni feladatra utal közvetve a törvény?',['Az adószedésre (a király részének kezelésére)','A papok felszentelésére és a templomok alapítására','A kereskedelem tiltására','A koronázásra'],'A vármegye jövedelmének kétharmada a királyé volt.',['Ha valaki az ispánok közül a király részét elsikkasztja, adja vissza a csalást, és annak kétszeresével adjon elégtételt.','István király első törvénykönyve, 1001 körül']),
   q('Mekkora részt kellett az egyháznak adni a törvény szerint?',['A tizedet','A felét','Egyharmadot','Semmit'],'Aki elrejti, kilenc részt fizessen.',['Ha valakinek az Isten tízet adott egy évben, a tizedik részt adja Istennek…','István király törvényei']),
   q('Milyen szerepet tulajdonít István a tanácsnak?',['Nagyon jelentőset: királyokat állít, védi a hazát','Csak a vallási ügyekben dönt, a világi kormányzás a király feladata marad','Semmilyet, mert a király egyedül, tanácsadók nélkül hozza meg döntéseit','Csak a kereskedelemmel foglalkozik, a hadügyeket a király intézi egyedül'],'A királyi tanácsot az ispánok és a főpapok alkották.',['A tanács állít királyokat, dönt el királyi sorsokat, védelmezi a hazát, csendesíti a csatát.','Intelmek Szent Imre herceghez, 1010 körül'])]},
  v_forras3:{t:'Forrásnyomozó: megszilárdulás',g:'Olvasd el a forrást, és válaszolj',type:'quiz',items:[
@@ -282,14 +282,14 @@ LEVELS.v_kep1={t:'Képfelismerés: őstörténet és honfoglalás',g:'Mit látsz
  QI('Milyen írás látható a székelyföldi feliraton?',['Rovásírás','Arab írás','Görög írás','Gót betűs latin írás'],'A felirat Énlakáról, a 16. századból való.','v_rovas'),
  QI('Melyik csatát ábrázolja a kép, amelyet eleink 955-ben elveszítettek?',['Az augsburgi csatát','A pozsonyi csatát','A muhi csatát','A merseburgi csatát'],'910-ben ugyanitt győztek.','v_augsburg')]};
 LEVELS.v_kep2={t:'Képfelismerés: államalapítás',g:'Mit látsz a képen?',type:'quiz',items:[
- QI('Kit ábrázol az ópusztaszeri szobor, nyakában kereszttel?',['Géza fejedelmet','Koppányt','Árpádot','Kálmánt'],'Géza felvette a nyugati kereszténységet, de ősi vallását is gyakorolta.','v_geza'),
+ QI('Kit ábrázol az ópusztaszeri szobor, nyakában kereszttel?',['Géza fejedelmet','Koppány somogyi vezért','Árpádot','Kálmánt'],'Géza felvette a nyugati kereszténységet, de ősi vallását is gyakorolta.','v_geza'),
  QI('Milyen tárgyon található Szent István egyetlen korabeli ábrázolása?',['A koronázási paláston (egykori miseruhán)','A Szent Koronán, amelynek zománcképei között István alakja is szerepel','Egy pénzérmén, amelyet István uralkodása alatt vertek a királyi pénzverdében','Egy freskón, amely az esztergomi királyi kápolna falát díszítette egykor'],'A miseruhát Gizella királyné hímezte.','v_palast_istvan'),
  QI('Melyik székesegyház látható a képen?',['A pécsi','Az esztergomi','A kassai','A székesfehérvári'],'Pécs István korában alapított püspökség volt.','v_pecs'),
  QI('Kinek a szobra áll a Gellért-hegy oldalában?',['Szent Gellérté','Szent Istváné','Szent Lászlóé','Julianus baráté'],'Imre herceg nevelője, csanádi püspök volt.','v_gellert'),
  QI('Mely eseményeket ábrázolja a Képes Krónika miniatúrája?',['Vazul megvakítását és Imre herceg temetését','István koronázását és Koppány halálát','A muhi csatát','A vérszerződést'],'Imre 1031-es halála után István Pétert jelölte utódnak.','v_vazul')]};
 LEVELS.v_kep3={t:'Képfelismerés: megszilárdulás',g:'Mit látsz a képen?',type:'quiz',items:[
- QI('Kinek a küzdelmét ábrázolja a kakaslomnici freskó?',['Szent Lászlóét a leányrabló kunnal','Szent Istvánét Koppánnyal','IV. Béláét Batu kánnal','Kálmánét Álmossal'],'Még hercegként, 1068-ban Kerlésnél.','v_laszlo_kun'),
- QI('Milyen tárgy a képen látható aranyozott ezüst mellszobor?',['Ereklyetartó (herma)','Korona','Pecsét','Pénzérme'],'A Szent László-hermát Győrben őrzik.','v_laszlo_herma'),
+ QI('Kinek a küzdelmét ábrázolja a kakaslomnici freskó?',['Szent Lászlóét a leányrabló kunnal','Szent Istvánét a lázadó Koppány vezérrel','IV. Béláét Batu kánnal','Kálmánét Álmossal'],'Még hercegként, 1068-ban Kerlésnél.','v_laszlo_kun'),
+ QI('Milyen tárgy a képen látható aranyozott ezüst mellszobor?',['Ereklyetartó (herma)','Koronázási jogar gombja','Pecsét','Pénzérme'],'A Szent László-hermát Győrben őrzik.','v_laszlo_herma'),
  QI('Melyik király látható a Képes Krónika képén?',['Könyves Kálmán','III. Béla','IV. Béla','Szent István'],'A krónika illusztrátora púposként ábrázolta.','v_kalman'),
  QI('Melyik épület látható a képen, és melyik korból való?',['Kallósd körtemploma, Árpád-kor','A pécsi székesegyház, 19. század','Trencsén vára, 14. század','A budai vár, 15. század'],'Árpád-kori körtemplom a Dunántúlon.','v_kallosd')]};
 LEVELS.v_kep4={t:'Képfelismerés: tatárjárás',g:'Mit látsz a képen?',type:'quiz',items:[
@@ -342,7 +342,7 @@ LEVELS.v_terkepolv={t:'Térképolvasás (atlasz)',g:'Válaszolj a Történelmi a
  Object.assign(q('Kinek az útját jelöli a térkép zöld szaggatott vonallal Magna Hungariába (1235–1236)?',['Julianus baráté','Marco Polóé','Batu káné','Dzsingisz káné'],'Julianus hozta a hírt a mongol veszélyről.'),{img:'img/a_17c.webp'}),
  Object.assign(q('Melyik magyar király hadjáratát jelöli a térkép a Szentföldre (1217)?',['II. Andrásét','III. Béláét','I. Lászlóét','Kálmánét'],'Kék szaggatott vonal: II. András hadjáratai.'),{img:'img/a_18a.webp'}),
  Object.assign(q('Mit jelöl a térkép Fehérvár mellett 1222-vel?',['Az Aranybullát','A muhi csatát','István koronázását','László szentté avatását'],'II. András 1222-ben adta ki.'),{img:'img/a_18b.webp'}),
- Object.assign(q('Mit jelölnek a zöld négyzetek a tatárjárásról szóló térképen?',['A tatárjárás után épült jelentősebb várakat','A tatárok által elfoglalt várakat','A püspökségeket','A kun szállásterületeket'],'IV. Béla kővárak építésére kötelezte a birtokosokat.'),{img:'img/a_18b.webp'})]};
+ Object.assign(q('Mit jelölnek a zöld négyzetek a tatárjárásról szóló térképen?',['A tatárjárás után épült jelentősebb várakat','A mongolok által elfoglalt és felgyújtott várakat','A püspökségeket','A kun szállásterületeket'],'IV. Béla kővárak építésére kötelezte a birtokosokat.'),{img:'img/a_18b.webp'})]};
 
 LESSONS[0].practice=['v_par1','v_kep1','v_terkep1','v_igaz1','v_kitolt1','v_csop1','v_forras1','v_ido','v_kicsoda'];
 LESSONS[1].practice=['v_par2','v_kep2','v_terkep2','v_igaz2','v_kitolt2','v_csop2','v_forras2','v_szamok','v_szim'];
