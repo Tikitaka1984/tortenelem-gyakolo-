@@ -7,6 +7,7 @@ const CS=ctx.window.COURSES,E=ctx.window.ESSZE,hiba=[],ids={},mb={};let mcq=0,ho
 const sw=fs.readFileSync('sw.js','utf8');
 [...html.matchAll(/<script src="([^"]+)"/g)].forEach(m=>{if(!sw.includes("'"+m[1]+"'"))hiba.push('Hiányzik az sw.js listájából: '+m[1])});
 for(const c of CS){
+ if(!html.includes(c.id+":'#"))hiba.push('Nincs témakörszín a KOR táblában: '+c.id);
  const q=(hol,x)=>{db++;if(!x.o||!(x.a in x.o))return hiba.push('Hibás megoldás: '+hol+' – '+x.q);if(new Set(x.o).size<x.o.length)hiba.push('Ismétlődő válasz: '+hol+' – '+x.q);if(x.o.length<3)return;mcq++;if(x.o.every((s,i)=>i===x.a||s.length<x.o[x.a].length))hosszu++};
  for(const l of c.lessons){if(ids[l.id])hiba.push('Ismétlődő leckeazonosító: '+l.id);ids[l.id]=1;if(!E[l.id])hiba.push('Nincs esszéfeladat: '+l.id);
   l.practice.forEach(p=>{if(!c.levels[p])hiba.push('Nincs ilyen pálya: '+c.id+'/'+p)});l.check.forEach(x=>q(c.id+'/'+l.id,x))}
@@ -16,6 +17,7 @@ for(const c of CS){
   if(v.type==='map')v.items.forEach(x=>{const p=v.map.pts[x.n];if(!p||p[0]<0||p[1]<0||p[0]>v.map.W||p[1]>v.map.H)hiba.push('Hibás térképpont: '+hol+' – '+x.n)})}
  const kep=[...new Set(JSON.stringify([c.lessons,c.levels]).match(/img\/[^"\\]+\.(?:webp|png|jpe?g|svg)/g)||[])];
  let b=0;kep.forEach(f=>{if(fs.existsSync(f))b+=fs.statSync(f).size;else hiba.push('Hiányzó kép: '+f)});mb[c.id]=+(b/1e6).toFixed(1)}
+[...sw.matchAll(/'((?:fonts|img)\/[^']+)'/g)].forEach(m=>{if(!fs.existsSync(m[1]))hiba.push('Az sw.js nem létező fájlra hivatkozik: '+m[1])});
 Object.keys(E).forEach(k=>{if(!ids[k])hiba.push('Esszé ismeretlen leckéhez: '+k)});
 fs.writeFileSync('kepmeret.js','/* A tools/ellenorzes.js állítja elő: a témakörök képeinek mérete MB-ban */\nwindow.KEPMB='+JSON.stringify(mb)+';\n');
 const ar=hosszu/mcq*100;if(ar>30)hiba.push('A helyes válasz túl gyakran a leghosszabb: '+ar.toFixed(1)+'%');
