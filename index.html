@@ -2,7 +2,7 @@
 <html lang="hu"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Történelem – Takács Tamás</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#E6EEF0">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1c2438">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Történelem"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="description" content="Leckék és gyakorló feladatok otthoni tanuláshoz: történelmi témakörök gyakorlása.">
 <script>/* a téma az első kirajzolás előtt beáll, hogy ne villanjon */
@@ -296,6 +296,37 @@ h1.lc1{margin:10px 0 14px;font-size:clamp(1.8rem,6vw,2.3rem)}
   #old button[aria-current] b:first-child,#old button:hover b:first-child{color:var(--ac)}
   #old .cs b:first-child{line-height:1.25}
 }
+
+/* ---- „B változat” megjelenés: A monoteista vallások stílusa egy az egyben (2026-12) ---- */
+:root{--r:20px;--cim:Georgia,'Times New Roman',serif;--szoveg:'Segoe UI',Roboto,Arial,sans-serif;
+  --bg:#f4f1e8;--panel:#fffdf7;--p2:#efe9da;--fg:#232a3d;--muted:#5b6478;
+  --line:#ddd3bd;--on:#fff;--head:#1c2438;--gold:#8a6508;--amber:#c89212;color-scheme:light}
+:root[data-theme=dark]{--bg:#f4f1e8;--panel:#fffdf7;--p2:#efe9da;--fg:#232a3d;--muted:#5b6478;
+  --line:#ddd3bd;--on:#fff;--head:#1c2438;--gold:#8a6508;--amber:#c89212;color-scheme:light}
+body{font-size:18px;background:var(--bg)}
+h1,h2,h3{color:#1c2438;font-family:Georgia,'Times New Roman',serif}
+.bar{background:#1c2438;border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.brand{color:#fff;font-size:1.05rem}.tema{color:#fff;border:1.5px solid rgba(255,255,255,.55);border-radius:999px}
+.pill{background:#fff;color:#1c2438;border:0;padding:8px 16px;font-size:.95rem}
+.card,.route,.opt,.pr button,.ocard,.slot,.bk button,.fc,.ev,textarea{border-radius:20px;background:var(--panel);border-color:var(--line)}
+.card{padding:22px;box-shadow:0 2px 10px rgba(28,36,56,.06)}
+.btn{border-radius:999px;border:1.5px solid #b9c2d8;background:var(--panel);color:#1c2438;padding:12px 22px}
+.btn.primary,.btn.nagy.primary{background:#1d3f9e;border-color:#1d3f9e;color:#fff}
+.btn.nagy{border-radius:18px;min-height:62px}
+.tag{background:#efe9da;color:#1d3f9e;border-color:#ddd3bd;text-transform:uppercase;letter-spacing:.04em}
+.pbar{background:#e7dfca;border:0;height:14px}.pbar span{background:#c89212}
+.sav{background:#e7dfca;border-radius:999px}.sav i{background:#c89212;border-radius:999px}
+.szg i{background:#e7dfca;border-radius:999px}.szg .on{background:#c89212}
+.goals,.fact,.hw{background:#f7f2e2;border-color:#ddd3bd;border-radius:20px}
+blockquote,.src{border-left-color:#c89212;background:#f7f2e2;border-radius:0 16px 16px 0}
+.term{background:#efe9da;border-radius:14px}
+.limg img,.qimg,.mapbox,.fej,.nb{border-radius:20px}
+.ev{overflow:hidden}.ev .sz{background:#1c2438}
+.lcard.kor{border-left:8px solid #c89212}
+.no{color:#c89212}
+.fb .btn.primary{background:#1d3f9e;color:#fff}
+#pf.fb{background:var(--panel)}
+@media(max-width:560px){.card{padding:19px}}
 </style></head><body>
 <div class="bar"><div class="wrap"><button class="brand" id="home" type="button"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#142B34"/><path d="M18 31h64" stroke="#D9A441" stroke-width="12"/><path d="M18 50h38" stroke="#7FC1DE" stroke-width="12"/><path d="M47 69h35" stroke="#E2715F" stroke-width="12"/></svg>Történelem</button><span class="jobb"><button class="tema" id="tema" type="button"></button><span class="pill" id="xp">0 pont</span></span></div></div>
 <div class="ket"><nav id="old" aria-label="Az évfolyam témakörei"></nav><main class="wrap" id="app"></main></div>
