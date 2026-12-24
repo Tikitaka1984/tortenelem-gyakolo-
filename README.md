@@ -33,13 +33,13 @@ A „További gyakorlás” alatt elérhető feladattípusok: kvíz, forráselem
 - `img/` – képek és térképek
 - `tools/ellenorzes.js` – tartalomellenőrző
 
-## Megjelenés („Idővonal”)
+## Megjelenés („B változat”)
 
 - Minden témakörnek saját színe van: az `index.html` `KOR` táblájában. Új témakörnél ide is fel kell venni egy színt, amelyen a fehér szöveg olvasható (legalább 4,5:1 kontraszt).
 - Idősávok: a leckék kezdő és záró éve, valamint a képek kivágása az `idosav.js` fájlban van. Új leckénél ide is kell egy sor.
 - „A lényeg” évszámoszlopa automatikus: az `1825: …` alakú pontokból készül.
-- Világos és sötét változat: alapesetben világos, a fejlécben sötétre váltható.
-- Betűtípusok: `fonts/` (Alegreya, Alegreya Sans; SIL Open Font License).
+- A stílus „A monoteista vallások” tanulóalkalmazásé egy az egyben: sötét tengerészkék fejléc, aranysárga hangsúly, krémszínű kártyák nagy lekerekítéssel, Georgia serif címsorok, bézs haladássáv, kék fő gombok. A tartalom és a működés változatlan.
+- Betűtípusok: Georgia és Segoe UI rendszerbetűk; a `fonts/` Alegreya fájljai megmaradtak.
 
 ## Szerkesztés
 
