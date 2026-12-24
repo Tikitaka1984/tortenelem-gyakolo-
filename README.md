@@ -14,7 +14,7 @@ Telepíthető, függőségmentes (HTML/JS) gyakorlóalkalmazás középiskoláso
 
 Fő cél: **gyors ismétlés dolgozat előtt**. A szerkezet része: fejléc-navigáció (Kezdőlap, Közös műhely, Idővonal, Pont, Kevesebb mozgás, Tanári mód), Közös műhely minden feladattípussal típus-/témakörszűrővel és kereséssel, idővonal mind a 91 leckével, témakörönkénti tanulási út állomásokkal, nyomtatási nézet. A leckék oldalán elöl áll a lényeg, a 10 kérdéses gyors gyakorlás és a fogalomkártyák; a gyors gyakorlás témakörönként is elindítható. A végén a hibás kérdések újra gyakorolhatók.
 
-A „További gyakorlás” alatt elérhető feladattípusok: kvíz, forráselemzés, igaz–hamis, párosítás, csoportosítás, lyukas szöveg, idősor, térképes feladat, írásbeli kifejtés (esszé, választható) önértékeléssel.
+A „További gyakorlás” alatt elérhető feladattípusok: kvíz, forráselemzés, igaz–hamis, párosítás, csoportosítás, lyukas szöveg, idősor, térképes feladat (hagyományos feliratos térképpel, vagy választható „Vaktérkép extra” módban: feliratok nélkül, név nélküli pontok közül választva), írásbeli kifejtés (esszé, választható) önértékeléssel.
 
 ## Házi feladat
 
