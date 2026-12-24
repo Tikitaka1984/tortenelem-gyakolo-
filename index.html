@@ -147,6 +147,19 @@ blockquote cite{display:block;font-style:normal;font-size:.85rem;color:var(--mut
   border:4px solid;pointer-events:none;box-sizing:border-box}
 .mdot.ok{border-color:#16A34A;background:rgba(22,163,74,.28)}
 .mdot.bad{border-color:#DC2626;background:rgba(220,38,38,.28)}
+/* vaktérkép extra mód: pontok közül választás, feliratok elmosva */
+.mapmod{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.mapmod .btn[aria-pressed=true]{background:#1d3f9e;border-color:#1d3f9e;color:#fff;font-weight:700}
+.mapin img.vak{filter:blur(6px) saturate(.85);cursor:default}
+.mpt{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border:0;border-radius:50%;
+  background:transparent;cursor:pointer;padding:0;z-index:2}
+.mpt::before{content:'';position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;
+  border-radius:50%;background:#1d3f9e;border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45);box-sizing:border-box}
+.mpt:hover::before,.mpt:focus-visible::before{background:#c89212}
+.mpt.ok::before{background:#16A34A;width:22px;height:22px;margin:-11px 0 0 -11px}
+.mpt.bad::before{background:#DC2626;width:22px;height:22px;margin:-11px 0 0 -11px}
+.mpt .mnev{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);white-space:nowrap;
+  background:#1c2438;color:#fff;font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px;pointer-events:none}
 
 /* párosító, idősor, lyukas szöveg */
 .pr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
@@ -817,29 +830,61 @@ function play(box,items,done,keepAll,miss){
 function mapTask(box,lv,done){
   const M=lv.map,names=Object.keys(M.pts);
   const queue=shuffle(lv.items).map(i=>Object.assign({},i));let idx=0,zoom=1,locked=false;
+  let vak=!!S.vakterkep,answered=false;/* extra mód: pontok közül választás vaktérképen; a hagyományos változat változatlan */
   function render(){
     if(idx>=queue.length){keyH=null;done();return}
     const it=queue[idx];locked=false;
     box.innerHTML=head(idx,queue.length)+
-     '<p class="pq">Koppints a térképen erre: <b>'+esc(it.n)+'</b></p>'+
+     '<div class="mapmod" role="group" aria-label="Térképes feladat módja">'+
+     '<button class="btn" id="mhagy" type="button" aria-pressed="'+(!vak)+'"'+(answered?' disabled':'')+'>Hagyományos</button>'+
+     '<button class="btn" id="mvak" type="button" aria-pressed="'+vak+'"'+(answered?' disabled':'')+'>Vaktérkép extra</button></div>'+
+     '<p class="pq">'+(vak?'Melyik pont jelöli ezt: <b>'+esc(it.n)+'</b>? Koppints a pontra.':'Koppints a térképen erre: <b>'+esc(it.n)+'</b>')+'</p>'+
      '<div class="row" style="margin:0 0 8px"><button class="btn" id="zm" type="button">Nagyítás −</button><button class="btn" id="zp" type="button">Nagyítás +</button><span class="small muted">A térképet ujjal görgetheted.</span></div>'+
-     '<div class="mapbox" id="mb"><div class="mapin" id="mi" style="width:'+(zoom*100)+'%"><img id="mimg" src="'+M.img+'" alt="Történelmi térkép" draggable="false"></div></div><div id="pf" aria-live="polite"></div>';
+     '<div class="mapbox" id="mb"><div class="mapin" id="mi" style="width:'+(zoom*100)+'%"><img id="mimg" src="'+M.img+'" alt="'+(vak?'Vaktérkép feliratok nélkül':'Történelmi térkép')+'" draggable="false"></div></div><div id="pf" aria-live="polite"></div>';
     const mi=$('#mi',box),img=$('#mimg',box);
-    $('#zp',box).onclick=()=>{zoom=Math.min(3,zoom+0.5);mi.style.width=(zoom*100)+'%'};
-    $('#zm',box).onclick=()=>{zoom=Math.max(1,zoom-0.5);mi.style.width=(zoom*100)+'%'};
+    $('#mhagy',box).onclick=()=>{if(!vak||answered)return;vak=false;S.vakterkep=false;save();if(queue.length>1)queue.push(queue.shift());render()};
+    $('#mvak',box).onclick=()=>{if(vak||answered)return;vak=true;S.vakterkep=true;save();if(queue.length>1)queue.push(queue.shift());render()};
+    function blur(){if(vak)img.style.filter='blur('+Math.max(3,(mi.clientWidth||800)/M.W*7).toFixed(1)+'px) saturate(.85)'}
+    if(vak){img.classList.add('vak');blur();img.onload=blur}
+    $('#zp',box).onclick=()=>{zoom=Math.min(3,zoom+0.5);mi.style.width=(zoom*100)+'%';blur()};
+    $('#zm',box).onclick=()=>{zoom=Math.max(1,zoom-0.5);mi.style.width=(zoom*100)+'%';blur()};
     function dot(x,y,cls){const d=document.createElement('span');d.className='mdot '+cls;d.style.left=(x/M.W*100)+'%';d.style.top=(y/M.H*100)+'%';mi.appendChild(d)}
-    img.onclick=e=>{
-      if(locked)return;locked=true;
-      const r=img.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*M.W,py=(e.clientY-r.top)/r.height*M.H;
-      let best=null,bd=1e9;names.forEach(n=>{const d=Math.hypot(M.pts[n][0]-px,M.pts[n][1]-py);if(d<bd){bd=d;best=n}});
-      const t=M.pts[it.n],dt=Math.hypot(t[0]-px,t[1]-py),ok=best===it.n&&dt<=70;
-      G.res[idx]=ok;dot(px,py,ok?'ok':'bad');if(!ok)dot(t[0],t[1],'ok');
+    function answer(ok,show){
+      locked=true;answered=true;G.res[idx]=ok;show();
       let gain=0;if(!it._r){G.total++;if(ok){G.ok++;gain=10}}else if(ok)gain=4;G.xp+=gain;updScore();
       if(!ok&&!it._r){const c=Object.assign({},it);c._r=true;queue.push(c)}
       const fb=$('#pf',box);fb.className='fb '+(ok?'ok':'bad');
-      fb.innerHTML='<div><b>'+(ok?'Helyes!':'Nem egészen.')+(gain?' +'+gain+' pont':'')+'</b>'+(ok?'':' A zöld kör mutatja a helyes helyet: <b>'+esc(it.n)+'</b>.')+'</div>'+(it.f?'<div>'+esc(it.f)+'</div>':'')+'<div style="margin-top:8px"><button class="btn primary" id="pn" type="button">'+(idx>=queue.length-1?'Befejezés':'Tovább')+'</button></div>';
+      fb.innerHTML='<div><b>'+(ok?'Helyes!':'Nem egészen.')+(gain?' +'+gain+' pont':'')+'</b>'+(ok?'':' A zöld jel mutatja a helyes helyet: <b>'+esc(it.n)+'</b>.')+'</div>'+(it.f?'<div>'+esc(it.f)+'</div>':'')+'<div style="margin-top:8px"><button class="btn primary" id="pn" type="button">'+(idx>=queue.length-1?'Befejezés':'Tovább')+'</button></div>';
       $('#pn',box).onclick=()=>{idx++;render()};$('#pn',box).focus();
-    };
+    }
+    if(vak){
+      const btns={};
+      names.forEach(n=>{
+        const b=document.createElement('button');b.type='button';b.className='mpt';
+        b.style.left=(M.pts[n][0]/M.W*100)+'%';b.style.top=(M.pts[n][1]/M.H*100)+'%';
+        b.setAttribute('aria-label','Pont a térképen');
+        b.onclick=()=>{
+          if(locked)return;
+          const ok=n===it.n;
+          answer(ok,()=>{
+            const jo=btns[it.n];jo.classList.add('ok');
+            jo.innerHTML='<span class="mnev">'+esc(it.n)+'</span>';
+            jo.setAttribute('aria-label',it.n);
+            if(!ok){b.classList.add('bad');b.innerHTML='<span class="mnev">'+esc(n)+'</span>';b.setAttribute('aria-label',n)}
+            names.forEach(m=>btns[m].disabled=true);
+          });
+        };
+        btns[n]=b;mi.appendChild(b);
+      });
+    }else{
+      img.onclick=e=>{
+        if(locked)return;
+        const r=img.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*M.W,py=(e.clientY-r.top)/r.height*M.H;
+        let best=null,bd=1e9;names.forEach(n=>{const d=Math.hypot(M.pts[n][0]-px,M.pts[n][1]-py);if(d<bd){bd=d;best=n}});
+        const t=M.pts[it.n],dt=Math.hypot(t[0]-px,t[1]-py),ok=best===it.n&&dt<=70;
+        answer(ok,()=>{dot(px,py,ok?'ok':'bad');if(!ok)dot(t[0],t[1],'ok')});
+      };
+    }
     keyH=e=>{if(locked&&e.key==='Enter'){const n=$('#pn',box);if(n)n.click()}};
   }
   render();
