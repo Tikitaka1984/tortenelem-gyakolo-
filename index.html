@@ -327,8 +327,38 @@ blockquote,.src{border-left-color:#c89212;background:#f7f2e2;border-radius:0 16p
 .fb .btn.primary{background:#1d3f9e;color:#fff}
 #pf.fb{background:var(--panel)}
 @media(max-width:560px){.card{padding:19px}}
+
+/* B szerkezet: navigáció, műhely, tanulási út, idővonal */
+.navp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.navp button{border-radius:999px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;padding:9px 18px;font-weight:700;min-height:44px}
+.navp button.aktiv{background:#d9a40a;border-color:#d9a40a;color:#1c2438}
+.navp button.szaggatott{border-style:dashed}
+.bar .wrap{flex-wrap:wrap}
+.mszuro{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.mszuro button{border-radius:999px;border:1.5px solid #b9c2d8;background:var(--panel);color:#1c2438;padding:10px 18px;font-weight:700;min-height:46px}
+.mszuro button.aktiv{background:#1c2438;color:#fff;border-color:#1c2438}
+.mracs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:16px 0}
+.mkartya{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 2px 10px rgba(28,36,56,.06)}
+.mkartya .cimke{color:#1d3f9e;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:.92rem}
+.mkartya h3{font-size:1.45rem;margin:8px 0}
+.mkartya .al{flex:1}
+.mkartya .btn{margin-top:16px}
+.kereso{width:100%;padding:14px 18px;border-radius:999px;border:1.5px solid #b9c2d8;background:var(--panel);color:var(--fg);font:inherit;margin:10px 0}
+select.kereso{border-radius:16px}
+.ut{display:grid;gap:0;margin:16px 0}
+.allomas{display:flex;gap:16px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;padding:0 0 22px;position:relative;color:inherit}
+.allomas:before{content:'';position:absolute;left:23px;top:52px;bottom:0;width:4px;background:#e7dfca;border-radius:2px}
+.allomas:last-child:before{display:none}
+.allomas .szam{flex:0 0 50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#1c2438;color:#fff;font:800 1.25rem Georgia,serif;position:relative;z-index:1}
+.allomas.kesz .szam{background:#c89212;color:#1c2438}
+.allomas .test{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.allomas h3{font-size:1.3rem}
+.bhero{background:linear-gradient(120deg,#1c2438,#1d3f9e 60%,#14665e);color:#fff;border-radius:24px;padding:28px;margin:18px 0}
+.bhero h1,.bhero h2{color:#fff}.bhero p{color:#e8ecf7}
+body.kevesebb *,body.kevesebb *:before,body.kevesebb *:after{transition:none!important;animation:none!important}
+@media print{.bar,.mszuro,.kereso{display:none}}
 </style></head><body>
-<div class="bar"><div class="wrap"><button class="brand" id="home" type="button"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#142B34"/><path d="M18 31h64" stroke="#D9A441" stroke-width="12"/><path d="M18 50h38" stroke="#7FC1DE" stroke-width="12"/><path d="M47 69h35" stroke="#E2715F" stroke-width="12"/></svg>Történelem</button><span class="jobb"><button class="tema" id="tema" type="button"></button><span class="pill" id="xp">0 pont</span></span></div></div>
+<div class="bar"><div class="wrap"><button class="brand" id="home" type="button"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#142B34"/><path d="M18 31h64" stroke="#D9A441" stroke-width="12"/><path d="M18 50h38" stroke="#7FC1DE" stroke-width="12"/><path d="M47 69h35" stroke="#E2715F" stroke-width="12"/></svg>Történelem</button><nav class="navp" aria-label="Fő navigáció"><button id="nav-kezdo" type="button">⌂ Kezdőlap</button><button id="nav-muhely" type="button">★ Közös műhely</button><button id="nav-ido" type="button">Idővonal</button><span class="pill" id="xp">Pont: 0</span><button id="nav-mozgas" class="szaggatott" type="button">Kevesebb mozgás</button><button id="nav-tanar" type="button">Tanári mód</button><button class="tema" id="tema" type="button"></button></nav></div></div>
 <div class="ket"><nav id="old" aria-label="Az évfolyam témakörei"></nav><main class="wrap" id="app"></main></div>
 <script src="idosav.js"></script>
 <script src="essze.js"></script>
@@ -368,7 +398,7 @@ let S={best:{},stars:{},learn:{},res:{},essze:{},name:''};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}top()}
 function totalXP(){return Object.values(S.best).reduce((a,b)=>a+b,0)}
-function top(){const live=(G&&G.live)?Math.max(0,G.xp-(G.best0||0)):0;$('#xp').textContent=(totalXP()+live)+' pont'}
+function top(){const live=(G&&G.live)?Math.max(0,G.xp-(G.best0||0)):0;$('#xp').textContent='Pont: '+(totalXP()+live)}
 function updScore(){top()}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
@@ -425,6 +455,8 @@ function show(s){
   else if(s.v==='ell'){LS={L:LESSONS.find(l=>l.id===s.l),step:0};lsCheck()}
   else if(s.v==='palya'&&LEVELS[s.p])openLevel(s.p,s.l||null);
   else if(s.v==='gyors')quick(s.l||null);
+  else if(s.v==='muhely')muhely();
+  else if(s.v==='idovonal')idovonal();
   else if(s.v==='hazi')hwPage();
   else if(s.v==='tanar')teacher();
   else landing();
@@ -467,6 +499,49 @@ function lessonStars(l){return Math.max(S.stars['lecke-'+l.id]||0,S.stars['gyors
 let DEFER=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFER=e;if(CUR&&CUR.v==='nyito')landing()});
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+/* ---- B változat szerkezete: Közös műhely, idővonal, tanulási út ---- */
+const TIPUS={quiz:'Kvíz',tf:'Igaz–hamis',pair:'Párosítás',sort:'Csoportosítás',cloze:'Lyukas szöveg',map:'Térképes feladat',order:'Idősor-rakó',flash:'Fogalomkártyák',essay:'Esszé'};
+function navAktiv(v){[['nav-kezdo','nyito'],['nav-muhely','muhely'],['nav-ido','idovonal']].forEach(([id,x])=>{const b=document.getElementById(id);if(b)b.classList.toggle('aktiv',x===v)})}
+const _go=go;go=function(s){_go(s);navAktiv(s.v)};
+function mindenPalya(){const out=[];COURSES.forEach(c=>Object.entries(c.levels).forEach(([id,lv])=>{if(id.indexOf('fog_')===0)return;
+  const l=c.lessons.find(x=>x.practice.includes(id));out.push({c,id,lv,l,n:(lv.items||[]).length})}));return out}
+function muhely(){
+  go({v:'muhely'});keyH=null;C=null;szin();
+  const palyak=mindenPalya();let tipus='',temaId='',keres='';
+  app.innerHTML='<div class="bhero"><h1>Közös műhely</h1><p>Minden feladattípus egy helyen. Szűrj típusra, és gyakorolj célzottan: párosítás, csoportosítás, lyukas szöveg, térkép, idősor.</p></div>'+
+   '<label class="muted" for="mtema"><b>Témakör</b></label><select class="kereso" id="mtema"><option value="">Minden témakör</option>'+COURSES.map(c=>'<option value="'+c.id+'">'+esc(c.title)+'</option>').join('')+'</select>'+
+   '<input class="kereso" id="mkeres" type="search" placeholder="Keresés feladatsor, lecke vagy témakör szerint…" aria-label="Keresés">'+
+   '<div class="mszuro" id="mtipus"><button data-t="" class="aktiv" type="button">Minden típus</button>'+Object.entries(TIPUS).map(([k,v])=>'<button data-t="'+k+'" type="button">'+v+'</button>').join('')+'</div>'+
+   '<p class="muted" id="mszam" role="status"></p><div class="mracs" id="mracs"></div>';
+  const rajz=()=>{const q=keres.toLowerCase();
+    const lista=palyak.filter(x=>(!tipus||x.lv.type===tipus)&&(!temaId||x.c.id===temaId)&&(!q||(x.lv.t+' '+(x.l?x.l.t:'')+' '+x.c.title).toLowerCase().includes(q)));
+    $('#mszam').textContent=lista.length+' feladatsor';
+    $('#mracs').innerHTML=lista.slice(0,120).map((x,i)=>'<article class="mkartya"><span class="cimke">'+esc(TIPUS[x.lv.type]||x.lv.type)+' · '+esc(x.c.title)+'</span><h3>'+esc(x.lv.t)+'</h3><span class="al">'+esc(x.l?x.l.t:x.lv.g||'')+(x.n?' · '+x.n+' feladat':'')+'</span><span class="al">'+(S.res[x.id]||S.stars[x.id]?'Már elkezdted':'Még nem kezdted el')+'</span><button class="btn primary" data-m="'+i+'" type="button">Indítás →</button></article>').join('')||'<p class="muted">Nincs ilyen feladatsor.</p>';
+    $('#mracs').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const x=lista[+b.dataset.m];setCourse(x.c);GR=(x.c.grades||[x.c.grade||9])[0];openLevel(x.id,x.l?x.l.id:null)})};
+  $('#mtema').onchange=e=>{temaId=e.target.value;rajz()};
+  $('#mkeres').oninput=e=>{keres=e.target.value;rajz()};
+  $('#mtipus').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tipus=b.dataset.t;$('#mtipus').querySelectorAll('button').forEach(x=>x.classList.toggle('aktiv',x===b));rajz()});
+  rajz();top();window.scrollTo(0,0);
+}
+function idovonal(){
+  go({v:'idovonal'});keyH=null;C=null;szin();
+  const ls=COURSES.flatMap(c=>c.lessons.map(l=>({c,l}))).sort((a,b)=>ido(a.l.id)[0]-ido(b.l.id)[0]);
+  app.innerHTML='<div class="bhero"><h1>Idővonal</h1><p>Mind a '+ls.length+' lecke időrendben, témakörönként színezve. Koppints egy állomásra a gyakorláshoz!</p></div><div class="ut">'+
+   ls.map((x,i)=>'<button class="allomas'+(lessonStars(x.l)?' kesz':'')+'" data-i="'+i+'" type="button"><span class="szam">'+(i+1)+'</span><span class="test"><span class="cimke" style="color:#1d3f9e;font-weight:800;text-transform:uppercase">'+esc(x.c.title)+' · '+esc(x.l.per)+'</span><h3>'+esc(x.l.t)+'</h3><span class="al">'+(lessonStars(x.l)?'Már gyakoroltad':'Még nem kezdted el')+'</span></span></button>').join('')+'</div>';
+  app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const x=ls[+b.dataset.i];setCourse(x.c);GR=(x.c.grades||[x.c.grade||9])[0];practiceMenu(x.l.id)});
+  top();window.scrollTo(0,0);
+}
+function tanulasiUt(){
+  return '<h2 class="alc">Tanulási út</h2><div class="ut">'+LESSONS.map((l,i)=>'<button class="allomas'+(lessonStars(l)?' kesz':'')+'" data-ut="'+l.id+'" type="button"><span class="szam">'+(i+1)+'</span><span class="test"><span class="cimke" style="color:#1d3f9e;font-weight:800;text-transform:uppercase">'+(i+1)+'. állomás · '+esc(l.per)+'</span><h3>'+esc(l.t)+'</h3><span class="al">'+(lessonStars(l)?'Már gyakoroltad':'Még nem kezdted el')+'</span><span class="pbar" style="display:block;margin-top:10px"><span style="width:'+(lessonStars(l)?100:0)+'%"></span></span></span></button>').join('')+'</div>';
+}
+$('#nav-kezdo').onclick=()=>{if(G)G.live=false;landing()};
+$('#nav-muhely').onclick=()=>{if(G)G.live=false;muhely()};
+$('#nav-ido').onclick=()=>{if(G)G.live=false;idovonal()};
+$('#nav-tanar').onclick=()=>{TANARI_KESZ=!TANARI_KESZ;S.tanar=TANARI_KESZ;save();$('#nav-tanar').classList.toggle('aktiv',TANARI_KESZ);teacher()};
+$('#nav-mozgas').onclick=()=>{S.mozgas=!S.mozgas;document.body.classList.toggle('kevesebb',!!S.mozgas);$('#nav-mozgas').classList.toggle('aktiv',!!S.mozgas);save()};
+if(S.mozgas){document.body.classList.add('kevesebb');$('#nav-mozgas').classList.add('aktiv')}
+if(S.tanar)$('#nav-tanar').classList.add('aktiv');
 function landing(){
   go({v:'nyito'});keyH=null;C=null;szin();
   const byG=g=>COURSES.filter(c=>inGrade(c,g));
@@ -476,10 +551,11 @@ function landing(){
 const [t,k,im,po]=EVF[g],sz='<span class="sz">'+g+'</span>';
     return cs.length?'<button class="ev" style="--k:'+k+'" data-g="'+g+'" type="button">'+sz+'<span class="le"><h3>'+t+'</h3><span>'+g+'. évfolyam, '+cs.length+' témakör, '+n+' lecke</span></span><img src="'+im+'" alt="" style="object-position:'+po+'"></button>'
       :'<div class="ev off" style="--k:'+k+'" aria-disabled="true">'+sz+'<span class="le"><h3>'+g+'. évfolyam</h3><span>Feltöltés alatt</span></span></div>'}).join('');
-  h+='</div>';
+  h+='</div><div class="mracs"><article class="mkartya"><span class="cimke">B változat</span><h3>★ Közös műhely</h3><span class="al">Minden feladattípus egy helyen, típusra és témakörre szűrve, kereséssel.</span><button class="btn primary" id="bmuhely" type="button">Belépés a műhelybe →</button></article><article class="mkartya"><span class="cimke">B változat</span><h3>Idővonal</h3><span class="al">Mind a 91 lecke időrendben, állomásokként.</span><button class="btn primary" id="bido" type="button">Idővonal megnyitása →</button></article><article class="mkartya"><span class="cimke">B változat</span><h3>Nyomtatás</h3><span class="al">A megnyitott oldal nyomtatható nézete.</span><button class="btn" id="bnyom" type="button">Nyomtatás</button></article></div>';
   if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)){h+='<section class="card ins"><h3>Telepítés a telefonra</h3><p>Az oldal appként is használható. A leckék és a feladatok internet nélkül is megnyílnak; a képeket és a térképeket témakörönként töltheted le előre. Androidon: böngészőmenü → „Telepítés” vagy „Hozzáadás a kezdőképernyőhöz”. iPhone-on (Safari): Megosztás → „Főképernyőhöz adás”.</p>'+(DEFER?'<div class="row"><button class="btn primary" id="inst" type="button">Telepítés most</button></div>':'')+'</section>'}
   h+='<div class="back"><button class="btn" id="tn" type="button">Tanári felület'+(TANARI_KESZ?'':' (fejlesztés alatt)')+'</button></div>';
   app.innerHTML=h;$('#tn').onclick=teacher;const fo=$('#fo');if(fo)fo.onclick=()=>{setCourse(last);GR=null;home()};const hz=$('#hz');if(hz)hz.onclick=hwPage;const ib=$('#inst');if(ib)ib.onclick=()=>{DEFER.prompt();DEFER=null;landing()};
+  const bm=$('#bmuhely');if(bm)bm.onclick=muhely;const bi=$('#bido');if(bi)bi.onclick=idovonal;const bn=$('#bnyom');if(bn)bn.onclick=()=>window.print();
   app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{GR=+b.dataset.g;const cs=byG(GR);if(cs.length===1){setCourse(cs[0]);home()}else picker()});
   top();window.scrollTo(0,0);
 }
@@ -504,10 +580,10 @@ function home(){
   let h='<div class="back"><button class="vissza" id="cs" type="button">'+VI+(multi?GR+'. évfolyam':'Évfolyamok')+'</button></div>'+(fk?'<img class="fej" src="'+fk+'" alt="" style="object-position:'+F[1]+'">':'')+
     '<div class="hasab"><div class="hero"><h1>'+esc(PERIOD.title)+'</h1><p>'+esc(PERIOD.sub)+'</p></div><div class="gyh"><button class="btn primary nagy" id="gy" type="button">Dolgozat előtt – 5 perc</button><p class="small muted">Rövid összefoglaló, majd 10 vegyes kérdés az egész témakörből.</p>'+
     (hwHere.length?'<div class="hw"><b>Házi feladat ebből a témakörből:</b> '+hwHere.map(id=>esc(ALL[id].l.t)).join('; ')+'.</div>':'')+'</div>';
-  h+='<div class="lk">'+skala(ax)+'<div class="lista">'+list.map(l=>'<button class="sor lk1" data-h="'+l.id+'" type="button">'+(l.cover?'<img src="'+l.cover+'" alt="" loading="lazy" style="object-position:'+(FOKUSZ[l.id]||'50% 50%')+'">':'')+'<span class="jo"><span class="cs"><h3>'+esc(l.t)+'</h3>'+pontja(l.id)+'</span><span class="al">'+esc(l.per)+(HW.includes(l.id)?' <b class="hz">házi feladat</b>':'')+'</span>'+sav(ido(l.id),ax)+'</span></button>').join('')+'</div></div>';
+  h+='<div class="lk">'+tanulasiUt()+skala(ax)+'<div class="lista">'+list.map(l=>'<button class="sor lk1" data-h="'+l.id+'" type="button">'+(l.cover?'<img src="'+l.cover+'" alt="" loading="lazy" style="object-position:'+(FOKUSZ[l.id]||'50% 50%')+'">':'')+'<span class="jo"><span class="cs"><h3>'+esc(l.t)+'</h3>'+pontja(l.id)+'</span><span class="al">'+esc(l.per)+(HW.includes(l.id)?' <b class="hz">házi feladat</b>':'')+'</span>'+sav(ido(l.id),ax)+'</span></button>').join('')+'</div></div>';
   h+='<div class="tov"><section class="card"><h3>Fogalmak az egész témakörből</h3><div class="row"><button class="btn" data-lv="'+fogId()+'" type="button">Fogalomkártyák ('+TERMS.length+')</button></div></section>'+offlineHTML()+'</div></div>';
   app.innerHTML=h;
-  app.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>practiceMenu(b.dataset.h));
+  app.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>practiceMenu(b.dataset.h));app.querySelectorAll('[data-ut]').forEach(b=>b.onclick=()=>practiceMenu(b.dataset.ut));
   app.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>openLevel(b.dataset.lv,null));
   $('#gy').onclick=()=>quick(null);const cs=$('#cs');if(cs)cs.onclick=()=>multi?up({v:'evf',g:GR},picker):up({v:'nyito'},landing);offlineInit();
   top();window.scrollTo(0,0);
@@ -581,7 +657,7 @@ function hwPage(){
   top();window.scrollTo(0,0);
 }
 /* ---- tanári felület: link összeállítása, beküldött eredmény ellenőrzése ---- */
-const TANARI_KESZ=false;/* true: a tanári felület ismét használható */
+let TANARI_KESZ=!!S.tanar;/* a Tanári mód kapcsoló állítja */
 function teacher(){
   go({v:'tanar'});keyH=null;C=null;szin();
   if(!TANARI_KESZ){
