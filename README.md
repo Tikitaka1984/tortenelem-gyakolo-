@@ -12,7 +12,7 @@ Telepíthető, függőségmentes (HTML/JS) gyakorlóalkalmazás középiskoláso
 | 11. | iparosodás és eszmék, reformkor, szabadságharc, nemzetállamok, dualizmus, első világháború |
 | 12. | első világháború, két világháború között, Horthy-korszak, második világháború, hidegháború, szovjetizálás, 1956, Kádár-korszak, a kétpólusú világ vége, rendszerváltoztatás, globális világ, Magyarország a 21. században, magyarság és nemzetiségek |
 
-Fő cél: **gyors ismétlés dolgozat előtt**. A B változat szerkezete is benne van: fejléc-navigáció (Kezdőlap, Közös műhely, Idővonal, Pont, Kevesebb mozgás, Tanári mód), Közös műhely minden feladattípussal típus-/témakörszűrővel és kereséssel, idővonal mind a 91 leckével, témakörönkénti tanulási út állomásokkal, nyomtatási nézet. A leckék oldalán elöl áll a lényeg, a 10 kérdéses gyors gyakorlás és a fogalomkártyák; a gyors gyakorlás témakörönként is elindítható. A végén a hibás kérdések újra gyakorolhatók.
+Fő cél: **gyors ismétlés dolgozat előtt**. A szerkezet része: fejléc-navigáció (Kezdőlap, Közös műhely, Idővonal, Pont, Kevesebb mozgás, Tanári mód), Közös műhely minden feladattípussal típus-/témakörszűrővel és kereséssel, idővonal mind a 91 leckével, témakörönkénti tanulási út állomásokkal, nyomtatási nézet. A leckék oldalán elöl áll a lényeg, a 10 kérdéses gyors gyakorlás és a fogalomkártyák; a gyors gyakorlás témakörönként is elindítható. A végén a hibás kérdések újra gyakorolhatók.
 
 A „További gyakorlás” alatt elérhető feladattípusok: kvíz, forráselemzés, igaz–hamis, párosítás, csoportosítás, lyukas szöveg, idősor, térképes feladat, írásbeli kifejtés (esszé, választható) önértékeléssel.
 
@@ -33,7 +33,7 @@ A „További gyakorlás” alatt elérhető feladattípusok: kvíz, forráselem
 - `img/` – képek és térképek
 - `tools/ellenorzes.js` – tartalomellenőrző
 
-## Megjelenés („B változat”)
+## Megjelenés
 
 - Minden témakörnek saját színe van: az `index.html` `KOR` táblájában. Új témakörnél ide is fel kell venni egy színt, amelyen a fehér szöveg olvasható (legalább 4,5:1 kontraszt).
 - Idősávok: a leckék kezdő és záró éve, valamint a képek kivágása az `idosav.js` fájlban van. Új leckénél ide is kell egy sor.
