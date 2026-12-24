@@ -297,7 +297,7 @@ h1.lc1{margin:10px 0 14px;font-size:clamp(1.8rem,6vw,2.3rem)}
   #old .cs b:first-child{line-height:1.25}
 }
 
-/* ---- „B változat” megjelenés: A monoteista vallások stílusa egy az egyben (2026-12) ---- */
+/* ---- Megjelenés: A monoteista vallások stílusa egy az egyben (2026-12) ---- */
 :root{--r:20px;--cim:Georgia,'Times New Roman',serif;--szoveg:'Segoe UI',Roboto,Arial,sans-serif;
   --bg:#f4f1e8;--panel:#fffdf7;--p2:#efe9da;--fg:#232a3d;--muted:#5b6478;
   --line:#ddd3bd;--on:#fff;--head:#1c2438;--gold:#8a6508;--amber:#c89212;color-scheme:light}
@@ -500,7 +500,7 @@ let DEFER=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFER=e;if(CUR&&CUR.v==='nyito')landing()});
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
-/* ---- B változat szerkezete: Közös műhely, idővonal, tanulási út ---- */
+/* ---- Szerkezet: Közös műhely, idővonal, tanulási út ---- */
 const TIPUS={quiz:'Kvíz',tf:'Igaz–hamis',pair:'Párosítás',sort:'Csoportosítás',cloze:'Lyukas szöveg',map:'Térképes feladat',order:'Idősor-rakó',flash:'Fogalomkártyák',essay:'Esszé'};
 function navAktiv(v){[['nav-kezdo','nyito'],['nav-muhely','muhely'],['nav-ido','idovonal']].forEach(([id,x])=>{const b=document.getElementById(id);if(b)b.classList.toggle('aktiv',x===v)})}
 const _go=go;go=function(s){_go(s);navAktiv(s.v)};
@@ -551,7 +551,7 @@ function landing(){
 const [t,k,im,po]=EVF[g],sz='<span class="sz">'+g+'</span>';
     return cs.length?'<button class="ev" style="--k:'+k+'" data-g="'+g+'" type="button">'+sz+'<span class="le"><h3>'+t+'</h3><span>'+g+'. évfolyam, '+cs.length+' témakör, '+n+' lecke</span></span><img src="'+im+'" alt="" style="object-position:'+po+'"></button>'
       :'<div class="ev off" style="--k:'+k+'" aria-disabled="true">'+sz+'<span class="le"><h3>'+g+'. évfolyam</h3><span>Feltöltés alatt</span></span></div>'}).join('');
-  h+='</div><div class="mracs"><article class="mkartya"><span class="cimke">B változat</span><h3>★ Közös műhely</h3><span class="al">Minden feladattípus egy helyen, típusra és témakörre szűrve, kereséssel.</span><button class="btn primary" id="bmuhely" type="button">Belépés a műhelybe →</button></article><article class="mkartya"><span class="cimke">B változat</span><h3>Idővonal</h3><span class="al">Mind a 91 lecke időrendben, állomásokként.</span><button class="btn primary" id="bido" type="button">Idővonal megnyitása →</button></article><article class="mkartya"><span class="cimke">B változat</span><h3>Nyomtatás</h3><span class="al">A megnyitott oldal nyomtatható nézete.</span><button class="btn" id="bnyom" type="button">Nyomtatás</button></article></div>';
+  h+='</div><div class="mracs"><article class="mkartya"><span class="cimke">Gyakorlás</span><h3>★ Közös műhely</h3><span class="al">Minden feladattípus egy helyen, típusra és témakörre szűrve, kereséssel.</span><button class="btn primary" id="bmuhely" type="button">Belépés a műhelybe →</button></article><article class="mkartya"><span class="cimke">Áttekintés</span><h3>Idővonal</h3><span class="al">Mind a 91 lecke időrendben, állomásokként.</span><button class="btn primary" id="bido" type="button">Idővonal megnyitása →</button></article><article class="mkartya"><span class="cimke">Eszközök</span><h3>Nyomtatás</h3><span class="al">A megnyitott oldal nyomtatható nézete.</span><button class="btn" id="bnyom" type="button">Nyomtatás</button></article></div>';
   if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)){h+='<section class="card ins"><h3>Telepítés a telefonra</h3><p>Az oldal appként is használható. A leckék és a feladatok internet nélkül is megnyílnak; a képeket és a térképeket témakörönként töltheted le előre. Androidon: böngészőmenü → „Telepítés” vagy „Hozzáadás a kezdőképernyőhöz”. iPhone-on (Safari): Megosztás → „Főképernyőhöz adás”.</p>'+(DEFER?'<div class="row"><button class="btn primary" id="inst" type="button">Telepítés most</button></div>':'')+'</section>'}
   h+='<div class="back"><button class="btn" id="tn" type="button">Tanári felület'+(TANARI_KESZ?'':' (fejlesztés alatt)')+'</button></div>';
   app.innerHTML=h;$('#tn').onclick=teacher;const fo=$('#fo');if(fo)fo.onclick=()=>{setCourse(last);GR=null;home()};const hz=$('#hz');if(hz)hz.onclick=hwPage;const ib=$('#inst');if(ib)ib.onclick=()=>{DEFER.prompt();DEFER=null;landing()};
